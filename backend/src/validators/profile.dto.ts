@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { commaSeparatedList } from '@utils/query-parsing';
+import { objectIdSchema } from '@validators/shared.dto';
 
 const urlSchema = z.string().url('Must be a valid URL');
 const phoneSchema = z.string().regex(/^[0-9+\-\s()]{7,20}$/, 'Invalid phone number');
@@ -97,5 +98,5 @@ export const usernameParamSchema = z.object({
 });
 
 export const userIdParamSchema = z.object({
-  userId: z.string().regex(/^[a-f0-9]{24}$/i, 'Invalid user id'),
+  userId: objectIdSchema,
 });

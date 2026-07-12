@@ -43,6 +43,9 @@ export interface IPortfolioProjectRepository {
   setThumbnail(id: string, mediaId: string | null, thumbnailUrl: string | null): Promise<void>;
   updateAggregateAiTags(id: string, tags: IAggregateAiTags): Promise<void>;
   listByOwner(ownerId: string, pagination: NormalizedPagination): Promise<ProjectListResult>;
+  /** Unbounded (but capped) fetch of every project a designer owns — used by
+   *  TalentMatch's scoring engine, which needs the whole portfolio, not a page of it. */
+  findAllByOwner(ownerId: string): Promise<PortfolioProjectDocument[]>;
   listPublic(
     filters: PublicProjectFilters,
     pagination: NormalizedPagination,

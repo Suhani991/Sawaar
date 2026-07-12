@@ -51,6 +51,12 @@ export class PortfolioProjectRepository implements IPortfolioProjectRepository {
     await PortfolioProjectModel.updateOne({ _id: id }, { $set: { aggregateAiTags: tags } });
   }
 
+  async findAllByOwner(ownerId: string): Promise<PortfolioProjectDocument[]> {
+    // A designer's own portfolio is inherently small; the cap is a defensive
+    // ceiling, not an expected limit in practice.
+    return PortfolioProjectModel.find({ ownerId }).limit(200);
+  }
+
   async listByOwner(ownerId: string, pagination: NormalizedPagination): Promise<ProjectListResult> {
     const query = { ownerId };
 

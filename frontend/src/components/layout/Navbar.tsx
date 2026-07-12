@@ -22,9 +22,15 @@ export function Navbar() {
         <nav className="flex items-center gap-4">
           {isAuthenticated && user ? (
             <>
-              <Link to={ROUTES.PORTFOLIO_MY} className="text-sm text-ivory-200 hover:text-gold-400">
-                Portfolio
-              </Link>
+              {user.role === 'recruiter' ? (
+                <Link to={ROUTES.JOBS_MY} className="text-sm text-ivory-200 hover:text-gold-400">
+                  My Jobs
+                </Link>
+              ) : (
+                <Link to={ROUTES.PORTFOLIO_MY} className="text-sm text-ivory-200 hover:text-gold-400">
+                  Portfolio
+                </Link>
+              )}
               <Link to={ROUTES.PROFILE_ME} className="text-sm text-ivory-200 hover:text-gold-400">
                 {user.name}
               </Link>

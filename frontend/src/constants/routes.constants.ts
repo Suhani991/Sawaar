@@ -17,4 +17,8 @@ export const ROUTES = {
   PORTFOLIO_EDIT: (id: string) => `/portfolio/${id}/edit`,
   PORTFOLIO_DETAIL: (id: string) => `/portfolio/${id}`,
   PORTFOLIO_BY_USERNAME: (username: string) => `/portfolio/of/${username}`,
+
+  JOBS_MY: '/jobs',
+  JOBS_NEW: '/jobs/new',
+  JOB_CANDIDATES: (jobId: string) => `/jobs/${jobId}/candidates`,
 } as const;

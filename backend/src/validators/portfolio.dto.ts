@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { commaSeparatedList } from '@utils/query-parsing';
-
-const objectIdSchema = z.string().regex(/^[a-f0-9]{24}$/i, 'Invalid id');
+import { objectIdSchema } from '@validators/shared.dto';
 
 /** .strict() prevents a client from setting service-managed fields (mediaCount, aggregateAiTags, likesCount, ...). */
 export const createProjectSchema = z

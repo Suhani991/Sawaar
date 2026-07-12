@@ -39,6 +39,23 @@ export interface ProfileSearchResult {
   totalItems: number;
 }
 
+/**
+ * A lean projection for TalentMatch's candidate prefilter — deliberately not
+ * a full ProfileDocument, since aggregation-pipeline results are plain
+ * objects, not hydrated Mongoose documents, and the scoring engine only
+ * needs these fields anyway.
+ */
+export interface CandidateProfile {
+  userId: string;
+  displayName: string;
+  headline: string | null;
+  skills: string[];
+  softwareSkills: string[];
+  hasEducation: boolean;
+  experienceYears: number;
+  overlapCount: number;
+}
+
 export interface IProfileRepository {
   create(input: CreateProfileInput): Promise<ProfileDocument>;
   findByUserId(userId: string): Promise<ProfileDocument | null>;
@@ -51,4 +68,13 @@ export interface IProfileRepository {
     filters: ProfileSearchFilters,
     pagination: NormalizedPagination,
   ): Promise<ProfileSearchResult>;
+  /**
+   * TalentMatch's candidate prefilter (docs/BACKEND_SPEC.md § 4.3): a cheap,
+   * indexed query on the `skills` multikey index — never a full designer
+   * scan — capped at `limit` and pre-ranked by raw skill-overlap count so
+   * the expensive AI-scoring step only ever runs against a bounded pool.
+   */
+  findCandidatesBySkills(skills: string[], limit: number): Promise<CandidateProfile[]>;
+  /** Batch lookup by owning userId — avoids N+1 when enriching a list of recommendations with designer display info. */
+  findByUserIds(userIds: string[]): Promise<ProfileDocument[]>;
 }

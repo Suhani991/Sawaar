@@ -12,6 +12,9 @@ import { PublicPortfolioPage } from '@pages/PublicPortfolioPage';
 import { CreatePortfolioProjectPage } from '@pages/CreatePortfolioProjectPage';
 import { EditPortfolioProjectPage } from '@pages/EditPortfolioProjectPage';
 import { PortfolioDetailPage } from '@pages/PortfolioDetailPage';
+import { MyJobsPage } from '@pages/MyJobsPage';
+import { CreateJobPage } from '@pages/CreateJobPage';
+import { JobCandidatesPage } from '@pages/JobCandidatesPage';
 import { ProtectedRoute } from '@routes/ProtectedRoute';
 import { ROUTES } from '@constants/routes.constants';
 
@@ -73,6 +76,31 @@ export function AppRoutes() {
           }
         />
         <Route path="/portfolio/:id" element={<PortfolioDetailPage />} />
+
+        <Route
+          path={ROUTES.JOBS_NEW}
+          element={
+            <ProtectedRoute roles={['recruiter']}>
+              <CreateJobPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={ROUTES.JOBS_MY}
+          element={
+            <ProtectedRoute roles={['recruiter']}>
+              <MyJobsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/jobs/:jobId/candidates"
+          element={
+            <ProtectedRoute roles={['recruiter']}>
+              <JobCandidatesPage />
+            </ProtectedRoute>
+          }
+        />
 
         <Route path="*" element={<NotFoundPage />} />
       </Route>

@@ -1,5 +1,8 @@
+import type { Types } from 'mongoose';
 import { ProfileModel, type ProfileDocument } from '@models/profile.model';
+import type { IExperienceEntry, IEducationEntry } from '@models/profile.model';
 import type {
+  CandidateProfile,
   CreateProfileInput,
   IProfileRepository,
   ProfileSearchFilters,
@@ -7,6 +10,18 @@ import type {
   UpdateProfileInput,
 } from '@interfaces/profile-repository.interface';
 import type { NormalizedPagination } from '@utils/pagination';
+import { computeExperienceYears } from '@utils/experience';
+
+interface CandidateAggregationRow {
+  userId: Types.ObjectId;
+  displayName: string;
+  headline: string | null;
+  skills: string[];
+  softwareSkills: string[];
+  education: IEducationEntry[];
+  experience: IExperienceEntry[];
+  overlapCount: number;
+}
 
 export class ProfileRepository implements IProfileRepository {
   async create(input: CreateProfileInput): Promise<ProfileDocument> {
@@ -15,6 +30,13 @@ export class ProfileRepository implements IProfileRepository {
 
   async findByUserId(userId: string): Promise<ProfileDocument | null> {
     return ProfileModel.findOne({ userId });
+  }
+
+  async findByUserIds(userIds: string[]): Promise<ProfileDocument[]> {
+    if (userIds.length === 0) {
+      return [];
+    }
+    return ProfileModel.find({ userId: { $in: userIds } });
   }
 
   async updateByUserId(userId: string, input: UpdateProfileInput): Promise<ProfileDocument | null> {
@@ -68,6 +90,43 @@ export class ProfileRepository implements IProfileRepository {
     ]);
 
     return { items, totalItems };
+  }
+
+  async findCandidatesBySkills(skills: string[], limit: number): Promise<CandidateProfile[]> {
+    if (skills.length === 0) {
+      return [];
+    }
+
+    const rows = await ProfileModel.aggregate<CandidateAggregationRow>([
+      { $match: { profileType: 'designer', skills: { $in: skills } } },
+      { $addFields: { overlapCount: { $size: { $setIntersection: ['$skills', skills] } } } },
+      { $sort: { overlapCount: -1 } },
+      { $limit: limit },
+      {
+        $project: {
+          _id: 0,
+          userId: 1,
+          displayName: 1,
+          headline: 1,
+          skills: 1,
+          softwareSkills: 1,
+          education: 1,
+          experience: 1,
+          overlapCount: 1,
+        },
+      },
+    ]);
+
+    return rows.map((row) => ({
+      userId: row.userId.toString(),
+      displayName: row.displayName,
+      headline: row.headline,
+      skills: row.skills,
+      softwareSkills: row.softwareSkills,
+      hasEducation: row.education.length > 0,
+      experienceYears: computeExperienceYears(row.experience),
+      overlapCount: row.overlapCount,
+    }));
   }
 }
 

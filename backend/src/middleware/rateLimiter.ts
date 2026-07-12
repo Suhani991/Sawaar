@@ -62,3 +62,20 @@ export const aiRetryRateLimiter = rateLimit({
     message: 'Too many analysis retries, please try again later.',
   },
 });
+
+/**
+ * A single TalentMatch generate/refresh call can trigger up to
+ * MAX_CANDIDATES_PER_GENERATION Gemini calls internally — much heavier per
+ * request than a single StyleSense retry, so this is deliberately the
+ * tightest limiter in the app.
+ */
+export const talentMatchGenerateRateLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many recommendation generation requests, please try again later.',
+  },
+});

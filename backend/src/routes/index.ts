@@ -3,11 +3,13 @@ import healthRoutes from '@routes/health.routes';
 import authRoutes from '@routes/auth.routes';
 import profileRoutes from '@routes/profile.routes';
 import portfolioRoutes, { mediaByIdRouter } from '@routes/portfolio.routes';
+import jobRoutes from '@routes/job.routes';
+import { recommendationByIdRouter } from '@routes/job-recommendation.routes';
 
 /**
  * Aggregates every module's route file under the API prefix mounted in app.ts.
- * Future modules (jobs, feed, messaging, ...) each add one line here as
- * they're built — this file is never a place for route logic itself.
+ * Future modules (feed, messaging, ...) each add one line here as they're
+ * built — this file is never a place for route logic itself.
  */
 const router = Router();
 
@@ -16,5 +18,7 @@ router.use('/auth', authRoutes);
 router.use('/profiles', profileRoutes);
 router.use('/portfolio-projects', portfolioRoutes);
 router.use('/portfolio-media', mediaByIdRouter);
+router.use('/jobs', jobRoutes);
+router.use('/job-recommendations', recommendationByIdRouter);
 
 export default router;

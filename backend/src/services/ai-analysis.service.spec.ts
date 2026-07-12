@@ -54,6 +54,7 @@ function createMockProjectRepo(
     updateAggregateAiTags: vi.fn(),
     listByOwner: vi.fn(),
     listPublic: vi.fn(),
+    findAllByOwner: vi.fn().mockResolvedValue([]),
     ...overrides,
   };
 }
