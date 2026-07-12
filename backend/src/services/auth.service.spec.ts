@@ -16,6 +16,7 @@ function createMockUserRepo(overrides: Partial<IUserRepository> = {}): IUserRepo
     findByEmailWithSecrets: vi.fn(),
     findByEmail: vi.fn(),
     findByUsername: vi.fn(),
+    findByIds: vi.fn(),
     setRefreshTokenHash: vi.fn(),
     findByRefreshTokenHash: vi.fn(),
     setPasswordResetToken: vi.fn(),
@@ -34,6 +35,12 @@ function createMockProfileRepo(overrides: Partial<IProfileRepository> = {}): IPr
   return {
     create: vi.fn().mockResolvedValue({} as ProfileDocument),
     findByUserId: vi.fn(),
+    updateByUserId: vi.fn(),
+    deleteByUserId: vi.fn(),
+    setPhoto: vi.fn(),
+    setCover: vi.fn(),
+    incrementPortfolioProjectsCount: vi.fn(),
+    search: vi.fn(),
     ...overrides,
   };
 }

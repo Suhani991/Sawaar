@@ -1,0 +1,49 @@
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '@hooks/useAuth';
+import { Button } from '@components/ui/Button';
+import { ROUTES } from '@constants/routes.constants';
+
+export function Navbar() {
+  const { isAuthenticated, isLoading, user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleLogout(): Promise<void> {
+    await logout();
+    navigate(ROUTES.HOME);
+  }
+
+  return (
+    <header className="glass-panel sticky top-0 z-10 flex items-center justify-between px-6 py-3">
+      <Link to={ROUTES.HOME} className="font-display text-lg font-semibold text-gold-400">
+        SAWAAR
+      </Link>
+
+      {!isLoading && (
+        <nav className="flex items-center gap-4">
+          {isAuthenticated && user ? (
+            <>
+              <Link to={ROUTES.PORTFOLIO_MY} className="text-sm text-ivory-200 hover:text-gold-400">
+                Portfolio
+              </Link>
+              <Link to={ROUTES.PROFILE_ME} className="text-sm text-ivory-200 hover:text-gold-400">
+                {user.name}
+              </Link>
+              <Button variant="ghost" onClick={handleLogout}>
+                Log out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Link to={ROUTES.LOGIN} className="text-sm text-ivory-200 hover:text-gold-400">
+                Sign in
+              </Link>
+              <Link to={ROUTES.REGISTER}>
+                <Button>Join</Button>
+              </Link>
+            </>
+          )}
+        </nav>
+      )}
+    </header>
+  );
+}

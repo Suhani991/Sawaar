@@ -21,6 +21,7 @@
        this file directly, and baseUrl is deprecated as of TypeScript 6.0. */
     "paths": {
       "@/*": ["./src/*"],
+      "@api/*": ["./src/api/*"],
       "@assets/*": ["./src/assets/*"],
       "@components/*": ["./src/components/*"],
       "@pages/*": ["./src/pages/*"],

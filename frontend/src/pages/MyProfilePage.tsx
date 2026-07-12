@@ -1,0 +1,71 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { profileApi } from '@/api/profile.api';
+import { ProfileHeader } from '@components/profile/ProfileHeader';
+import { ProfileDetailsSection } from '@components/profile/ProfileDetailsSection';
+import { Button } from '@components/ui/Button';
+import { Spinner } from '@components/ui/Spinner';
+import { ROUTES } from '@constants/routes.constants';
+import { getApiErrorMessage } from '@utils/apiError';
+import type { OwnerProfile } from '@/types/profile.types';
+
+export function MyProfilePage() {
+  const [profile, setProfile] = useState<OwnerProfile | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    let isMounted = true;
+    profileApi
+      .getMyProfile()
+      .then((result) => {
+        if (isMounted) setProfile(result);
+      })
+      .catch((err: unknown) => {
+        if (isMounted) setError(getApiErrorMessage(err, 'Could not load your profile.'));
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <Spinner label="Loading your profile…" />
+      </div>
+    );
+  }
+
+  if (error || !profile) {
+    return (
+      <div className="flex min-h-screen items-center justify-center text-sm text-red-400">
+        {error ?? 'Profile not found.'}
+      </div>
+    );
+  }
+
+  return (
+    <section className="mx-auto max-w-5xl px-4 py-10">
+      <ProfileHeader
+        profile={profile}
+        actions={
+          <div className="flex gap-2">
+            <Link to={ROUTES.PORTFOLIO_MY}>
+              <Button variant="secondary">My Portfolio</Button>
+            </Link>
+            <Link to={ROUTES.PROFILE_EDIT}>
+              <Button>Edit Profile</Button>
+            </Link>
+          </div>
+        }
+      />
+      <div className="mt-8">
+        <ProfileDetailsSection profile={profile} />
+      </div>
+    </section>
+  );
+}

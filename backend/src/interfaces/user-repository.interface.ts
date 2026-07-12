@@ -14,6 +14,8 @@ export interface IUserRepository {
   findByEmailWithSecrets(email: string): Promise<UserDocument | null>;
   findByEmail(email: string): Promise<UserDocument | null>;
   findByUsername(username: string): Promise<UserDocument | null>;
+  /** Batch lookup — used to join usernames/names into profile search results without an N+1 query per row. */
+  findByIds(ids: string[]): Promise<UserDocument[]>;
 
   setRefreshTokenHash(userId: string, refreshTokenHash: string | null): Promise<void>;
   findByRefreshTokenHash(refreshTokenHash: string): Promise<UserDocument | null>;

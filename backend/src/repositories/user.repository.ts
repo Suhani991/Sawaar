@@ -25,6 +25,13 @@ export class UserRepository implements IUserRepository {
     return UserModel.findOne({ username: username.toLowerCase() });
   }
 
+  async findByIds(ids: string[]): Promise<UserDocument[]> {
+    if (ids.length === 0) {
+      return [];
+    }
+    return UserModel.find({ _id: { $in: ids } });
+  }
+
   async setRefreshTokenHash(userId: string, refreshTokenHash: string | null): Promise<void> {
     await UserModel.updateOne({ _id: userId }, { $set: { refreshTokenHash } });
   }

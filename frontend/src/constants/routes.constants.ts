@@ -5,4 +5,16 @@
  */
 export const ROUTES = {
   HOME: '/',
+  LOGIN: '/login',
+  REGISTER: '/register',
+
+  PROFILE_ME: '/profile/me',
+  PROFILE_EDIT: '/profile/me/edit',
+  PROFILE_BY_USERNAME: (username: string) => `/profile/${username}`,
+
+  PORTFOLIO_MY: '/portfolio',
+  PORTFOLIO_NEW: '/portfolio/new',
+  PORTFOLIO_EDIT: (id: string) => `/portfolio/${id}/edit`,
+  PORTFOLIO_DETAIL: (id: string) => `/portfolio/${id}`,
+  PORTFOLIO_BY_USERNAME: (username: string) => `/portfolio/of/${username}`,
 } as const;

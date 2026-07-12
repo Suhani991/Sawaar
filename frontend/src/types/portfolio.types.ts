@@ -1,0 +1,84 @@
+export type ProjectVisibility = 'public' | 'private' | 'draft';
+export type MediaType = 'image' | 'video';
+export type MediaAiStatus = 'pending' | 'analyzed' | 'failed' | 'not_applicable';
+
+export interface AggregateAiTags {
+  garmentTypes: string[];
+  styles: string[];
+  colorPalette: string[];
+  fabrics: string[];
+  keywords: string[];
+}
+
+export interface LatestTrendScore {
+  score: number;
+  confidence: number;
+  computedAt: string;
+}
+
+export interface PortfolioProject {
+  id: string;
+  ownerId: string;
+  title: string;
+  description: string | null;
+  category: string;
+  subcategory: string | null;
+  tags: string[];
+  designProcess: string | null;
+  materialsUsed: string[];
+  projectDate: string | null;
+  visibility: ProjectVisibility;
+  thumbnailMediaId: string | null;
+  thumbnailUrl: string | null;
+  mediaCount: number;
+  aggregateAiTags: AggregateAiTags;
+  latestTrendScore: LatestTrendScore | null;
+  likesCount: number;
+  commentsCount: number;
+  bookmarksCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PortfolioMedia {
+  id: string;
+  projectId: string;
+  type: MediaType;
+  url: string;
+  thumbnailUrl: string | null;
+  order: number;
+  width: number | null;
+  height: number | null;
+  duration: number | null;
+  aiStatus: MediaAiStatus;
+  createdAt: string;
+}
+
+export interface ProjectWithMedia {
+  project: PortfolioProject;
+  media: PortfolioMedia[];
+}
+
+export interface CreateProjectPayload {
+  title: string;
+  description?: string;
+  category: string;
+  subcategory?: string;
+  tags?: string[];
+  designProcess?: string;
+  materialsUsed?: string[];
+  projectDate?: string;
+  visibility?: ProjectVisibility;
+}
+
+export type UpdateProjectPayload = Partial<CreateProjectPayload>;
+
+export interface ListPublicProjectsQuery {
+  q?: string;
+  category?: string;
+  subcategory?: string;
+  tags?: string;
+  ownerUsername?: string;
+  page?: number;
+  limit?: number;
+}

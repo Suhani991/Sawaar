@@ -2,19 +2,78 @@ import { Route, Routes } from 'react-router-dom';
 import { MainLayout } from '@layouts/MainLayout';
 import { HomePage } from '@pages/HomePage';
 import { NotFoundPage } from '@pages/NotFoundPage';
+import { LoginPage } from '@pages/LoginPage';
+import { RegisterPage } from '@pages/RegisterPage';
+import { MyProfilePage } from '@pages/MyProfilePage';
+import { EditProfilePage } from '@pages/EditProfilePage';
+import { PublicProfilePage } from '@pages/PublicProfilePage';
+import { MyPortfolioPage } from '@pages/MyPortfolioPage';
+import { PublicPortfolioPage } from '@pages/PublicPortfolioPage';
+import { CreatePortfolioProjectPage } from '@pages/CreatePortfolioProjectPage';
+import { EditPortfolioProjectPage } from '@pages/EditPortfolioProjectPage';
+import { PortfolioDetailPage } from '@pages/PortfolioDetailPage';
+import { ProtectedRoute } from '@routes/ProtectedRoute';
 import { ROUTES } from '@constants/routes.constants';
 
 /**
- * Root route tree. As each epic lands, its routes are added here following
- * the table in docs/ARCHITECTURE.md § 11.1 (auth, profile, portfolio, jobs, ...).
- * Route guarding (<ProtectedRoute roles={...}>) is introduced in Epic 1 once
- * AuthContext exists.
+ * Root route tree — see the full table in docs/ARCHITECTURE.md § 11.1.
+ * Static-segment routes (e.g. /portfolio/new) are declared before dynamic
+ * ones (/portfolio/:id) for readability; React Router ranks static segments
+ * above dynamic params automatically, so ordering doesn't affect matching.
  */
 export function AppRoutes() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
         <Route path={ROUTES.HOME} element={<HomePage />} />
+        <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+        <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+
+        <Route
+          path={ROUTES.PROFILE_ME}
+          element={
+            <ProtectedRoute>
+              <MyProfilePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={ROUTES.PROFILE_EDIT}
+          element={
+            <ProtectedRoute>
+              <EditProfilePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/profile/:username" element={<PublicProfilePage />} />
+
+        <Route
+          path={ROUTES.PORTFOLIO_NEW}
+          element={
+            <ProtectedRoute>
+              <CreatePortfolioProjectPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={ROUTES.PORTFOLIO_MY}
+          element={
+            <ProtectedRoute>
+              <MyPortfolioPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/portfolio/of/:username" element={<PublicPortfolioPage />} />
+        <Route
+          path="/portfolio/:id/edit"
+          element={
+            <ProtectedRoute>
+              <EditPortfolioProjectPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/portfolio/:id" element={<PortfolioDetailPage />} />
+
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

@@ -1,0 +1,114 @@
+import { Router } from 'express';
+import { asyncHandler } from '@utils/asyncHandler';
+import { validateRequest } from '@middleware/validateRequest';
+import { authGuard } from '@middleware/authGuard';
+import { optionalAuth } from '@middleware/optionalAuth';
+import { permissionGuard } from '@middleware/permissionGuard';
+import { uploadPortfolioMedia, uploadSingleMedia } from '@middleware/upload';
+import { uploadRateLimiter } from '@middleware/rateLimiter';
+import {
+  createProjectSchema,
+  listMyProjectsQuerySchema,
+  listPublicProjectsQuerySchema,
+  mediaIdParamSchema,
+  projectIdParamSchema,
+  reorderMediaSchema,
+  setThumbnailSchema,
+  updateProjectSchema,
+} from '@validators/portfolio.dto';
+import * as portfolioController from '@controllers/portfolio.controller';
+import * as mediaController from '@controllers/media.controller';
+
+const router = Router();
+
+router.post(
+  '/',
+  authGuard,
+  permissionGuard('portfolio:create'),
+  validateRequest(createProjectSchema, 'body'),
+  asyncHandler(portfolioController.createProject),
+);
+
+router.get(
+  '/',
+  validateRequest(listPublicProjectsQuerySchema, 'query'),
+  asyncHandler(portfolioController.listPublicProjects),
+);
+
+// /me must be registered before the generic /:id catch-all.
+router.get(
+  '/me',
+  authGuard,
+  validateRequest(listMyProjectsQuerySchema, 'query'),
+  asyncHandler(portfolioController.listMyProjects),
+);
+
+router.get(
+  '/:id',
+  validateRequest(projectIdParamSchema, 'params'),
+  optionalAuth,
+  asyncHandler(portfolioController.getProject),
+);
+
+router.patch(
+  '/:id',
+  authGuard,
+  validateRequest(projectIdParamSchema, 'params'),
+  validateRequest(updateProjectSchema, 'body'),
+  asyncHandler(portfolioController.updateProject),
+);
+
+router.delete(
+  '/:id',
+  authGuard,
+  validateRequest(projectIdParamSchema, 'params'),
+  asyncHandler(portfolioController.deleteProject),
+);
+
+router.patch(
+  '/:id/thumbnail',
+  authGuard,
+  validateRequest(projectIdParamSchema, 'params'),
+  validateRequest(setThumbnailSchema, 'body'),
+  asyncHandler(portfolioController.setThumbnail),
+);
+
+router.post(
+  '/:id/media',
+  authGuard,
+  permissionGuard('portfolio:edit:own'),
+  uploadRateLimiter,
+  validateRequest(projectIdParamSchema, 'params'),
+  uploadPortfolioMedia,
+  asyncHandler(mediaController.uploadMedia),
+);
+
+router.patch(
+  '/:id/media/reorder',
+  authGuard,
+  validateRequest(projectIdParamSchema, 'params'),
+  validateRequest(reorderMediaSchema, 'body'),
+  asyncHandler(portfolioController.reorderMedia),
+);
+
+export default router;
+
+// Exported separately so routes/index.ts can mount it at /portfolio-media —
+// a distinct resource path from /portfolio-projects.
+export const mediaByIdRouter = Router();
+
+mediaByIdRouter.put(
+  '/:mediaId',
+  authGuard,
+  uploadRateLimiter,
+  validateRequest(mediaIdParamSchema, 'params'),
+  uploadSingleMedia,
+  asyncHandler(mediaController.replaceMedia),
+);
+
+mediaByIdRouter.delete(
+  '/:mediaId',
+  authGuard,
+  validateRequest(mediaIdParamSchema, 'params'),
+  asyncHandler(mediaController.deleteMedia),
+);

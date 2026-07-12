@@ -1,11 +1,11 @@
 import { Schema, model, type HydratedDocument, type Types } from 'mongoose';
 
 /**
- * Full schema per docs/BACKEND_SPEC.md § 1.2, defined now even though the
- * Authentication epic only populates userId/profileType/displayName on
- * registration — the richer fields (bio, skills, experience, ...) are edited
- * via Epic 2 (Profile) endpoints, not built in this sprint. Defining the whole
- * shape up front means Epic 2 adds behavior, not a schema migration.
+ * Full schema per docs/BACKEND_SPEC.md § 1.2, extended in Sprint 4 (Epic 2 —
+ * Profile & Portfolio) with fields that sprint's requirements call for but the
+ * original spec table didn't enumerate: `phone` and `softwareSkills` for
+ * designers, and a richer `company` shape (logo, description) for recruiters.
+ * Additive only — nothing already-speced was renamed or removed.
  */
 export type ProfileType = 'designer' | 'recruiter' | 'brand';
 
@@ -35,6 +35,9 @@ export interface ICompanyInfo {
   name?: string;
   industry?: string;
   website?: string;
+  description?: string;
+  logoUrl?: string;
+  logoPublicId?: string;
 }
 
 export interface IProfile {
@@ -43,11 +46,15 @@ export interface IProfile {
   displayName: string;
   headline: string | null;
   bio: string | null;
+  phone: string | null;
   photoUrl: string | null;
   photoPublicId: string | null;
   coverUrl: string | null;
   coverPublicId: string | null;
+  /** Domain/craft skills (e.g. "Pattern Making", "Sustainable Design"). */
   skills: string[];
+  /** Tools/software proficiency (e.g. "Adobe Illustrator", "CLO3D") — kept distinct from `skills`. */
+  softwareSkills: string[];
   experience: IExperienceEntry[];
   education: IEducationEntry[];
   socialLinks: ISocialLinks;
@@ -81,6 +88,46 @@ const educationEntrySchema = new Schema<IEducationEntry>(
   { _id: false },
 );
 
+function maxArrayLength(max: number) {
+  return {
+    validator: (value: string[]) => value.length <= max,
+    message: `Exceeds the maximum of ${max} entries`,
+  };
+}
+
+// Proper Schema instances (not the `type: {...}` shorthand) so `_id: false`
+// is honored — Mongoose gives single-nested objects an auto _id by default,
+// which the shorthand's TS typings don't let you disable.
+const socialLinksSchema = new Schema<ISocialLinks>(
+  {
+    website: String,
+    instagram: String,
+    linkedin: String,
+    behance: String,
+  },
+  { _id: false },
+);
+
+const locationSchema = new Schema<{ city?: string; country?: string }>(
+  {
+    city: String,
+    country: String,
+  },
+  { _id: false },
+);
+
+const companyInfoSchema = new Schema<ICompanyInfo>(
+  {
+    name: String,
+    industry: String,
+    website: String,
+    description: String,
+    logoUrl: String,
+    logoPublicId: String,
+  },
+  { _id: false },
+);
+
 const profileSchema = new Schema<IProfile>(
   {
     userId: {
@@ -102,6 +149,7 @@ const profileSchema = new Schema<IProfile>(
     },
     headline: { type: String, default: null },
     bio: { type: String, maxlength: 1000, default: null },
+    phone: { type: String, default: null },
     photoUrl: { type: String, default: null },
     photoPublicId: { type: String, default: null },
     coverUrl: { type: String, default: null },
@@ -109,30 +157,18 @@ const profileSchema = new Schema<IProfile>(
     skills: {
       type: [String],
       default: [],
-      validate: {
-        validator: (value: string[]) => value.length <= 30,
-        message: 'A profile may list at most 30 skills',
-      },
+      validate: maxArrayLength(30),
+    },
+    softwareSkills: {
+      type: [String],
+      default: [],
+      validate: maxArrayLength(30),
     },
     experience: { type: [experienceEntrySchema], default: [] },
     education: { type: [educationEntrySchema], default: [] },
-    socialLinks: {
-      type: {
-        website: String,
-        instagram: String,
-        linkedin: String,
-        behance: String,
-      },
-      default: {},
-    },
-    location: {
-      type: { city: String, country: String },
-      default: null,
-    },
-    company: {
-      type: { name: String, industry: String, website: String },
-      default: null,
-    },
+    socialLinks: { type: socialLinksSchema, default: {} },
+    location: { type: locationSchema, default: null },
+    company: { type: companyInfoSchema, default: null },
     followersCount: { type: Number, default: 0, min: 0 },
     followingCount: { type: Number, default: 0, min: 0 },
     portfolioProjectsCount: { type: Number, default: 0, min: 0 },
@@ -141,9 +177,11 @@ const profileSchema = new Schema<IProfile>(
 );
 
 profileSchema.index({ skills: 1 });
+profileSchema.index({ softwareSkills: 1 });
 profileSchema.index({ profileType: 1 });
+profileSchema.index({ 'location.city': 1, 'location.country': 1 });
 profileSchema.index(
-  { displayName: 'text', bio: 'text', skills: 'text' },
+  { displayName: 'text', bio: 'text', skills: 'text', softwareSkills: 'text' },
   { name: 'profile_search_index' },
 );
 

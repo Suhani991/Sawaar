@@ -30,3 +30,19 @@ export const authRateLimiter = rateLimit({
     message: 'Too many attempts, please try again later.',
   },
 });
+
+/**
+ * Upload endpoints (profile photo/cover, portfolio media) cost real money and
+ * bandwidth per call to Cloudinary — a stricter limiter than the global one,
+ * looser than auth's, bounds abuse from an already-authenticated account.
+ */
+export const uploadRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many uploads, please try again later.',
+  },
+});
