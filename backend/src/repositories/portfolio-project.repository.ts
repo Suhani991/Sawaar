@@ -1,5 +1,6 @@
 import {
   PortfolioProjectModel,
+  type IAggregateAiTags,
   type PortfolioProjectDocument,
 } from '@models/portfolio-project.model';
 import type {
@@ -44,6 +45,10 @@ export class PortfolioProjectRepository implements IPortfolioProjectRepository {
       { _id: id },
       { $set: { thumbnailMediaId: mediaId, thumbnailUrl } },
     );
+  }
+
+  async updateAggregateAiTags(id: string, tags: IAggregateAiTags): Promise<void> {
+    await PortfolioProjectModel.updateOne({ _id: id }, { $set: { aggregateAiTags: tags } });
   }
 
   async listByOwner(ownerId: string, pagination: NormalizedPagination): Promise<ProjectListResult> {

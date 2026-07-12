@@ -66,3 +66,13 @@ export function assertValidImageFile(file: UploadedFileLike): void {
     throw ApiError.badRequest('Only image files are allowed here (JPEG, PNG, or WEBP)');
   }
 }
+
+/**
+ * Reverses getMediaTypeFromMime for the one place that needs it: a manual
+ * AI-analysis retry, which only has Cloudinary's stored `format` (e.g. "jpg")
+ * to work with, not the original upload's mimetype.
+ */
+export function formatToImageMimeType(format: string | null): string {
+  const normalized = format === 'jpg' ? 'jpeg' : (format ?? 'jpeg');
+  return `image/${normalized}`;
+}

@@ -1,5 +1,9 @@
 import type { Types } from 'mongoose';
-import type { PortfolioProjectDocument, ProjectVisibility } from '@models/portfolio-project.model';
+import type {
+  IAggregateAiTags,
+  PortfolioProjectDocument,
+  ProjectVisibility,
+} from '@models/portfolio-project.model';
 import type { NormalizedPagination } from '@utils/pagination';
 
 export interface CreateProjectInput {
@@ -37,6 +41,7 @@ export interface IPortfolioProjectRepository {
   deleteById(id: string): Promise<void>;
   incrementMediaCount(id: string, delta: number): Promise<void>;
   setThumbnail(id: string, mediaId: string | null, thumbnailUrl: string | null): Promise<void>;
+  updateAggregateAiTags(id: string, tags: IAggregateAiTags): Promise<void>;
   listByOwner(ownerId: string, pagination: NormalizedPagination): Promise<ProjectListResult>;
   listPublic(
     filters: PublicProjectFilters,

@@ -8,9 +8,10 @@ import { Card } from '@components/ui/Card';
 import { Spinner } from '@components/ui/Spinner';
 import { ImagePreview } from '@components/portfolio/ImagePreview';
 import { VideoPreview } from '@components/portfolio/VideoPreview';
+import { AIAnalysisCard } from '@components/portfolio/AIAnalysisCard';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
-import type { ProjectWithMedia } from '@/types/portfolio.types';
+import type { AiAnalysis, ProjectWithMedia } from '@/types/portfolio.types';
 
 export function PortfolioDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -36,6 +37,17 @@ export function PortfolioDetailPage() {
     }
     await portfolioApi.deleteProject(id);
     navigate(ROUTES.PORTFOLIO_MY);
+  }
+
+  function handleAnalysisRetried(mediaId: string, analysis: AiAnalysis): void {
+    setData((current) =>
+      current
+        ? {
+            ...current,
+            media: current.media.map((item) => (item.id === mediaId ? { ...item, analysis } : item)),
+          }
+        : current,
+    );
   }
 
   if (isLoading) {
@@ -99,7 +111,7 @@ export function PortfolioDetailPage() {
         </div>
       )}
 
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {media.length === 0 ? (
           <p className="col-span-full text-sm text-ivory-500">No media uploaded yet.</p>
         ) : (
@@ -107,7 +119,15 @@ export function PortfolioDetailPage() {
             item.type === 'video' ? (
               <VideoPreview key={item.id} src={item.url} posterUrl={item.thumbnailUrl} />
             ) : (
-              <ImagePreview key={item.id} src={item.url} alt={project.title} />
+              <div key={item.id}>
+                <ImagePreview src={item.url} alt={project.title} />
+                <AIAnalysisCard
+                  mediaId={item.id}
+                  analysis={item.analysis}
+                  isOwner={isOwner}
+                  onRetried={(analysis) => handleAnalysisRetried(item.id, analysis)}
+                />
+              </div>
             ),
           )
         )}

@@ -5,6 +5,7 @@ import type { PortfolioProjectDocument } from '@models/portfolio-project.model';
 import type { PortfolioMediaDocument } from '@models/portfolio-media.model';
 import type { IPortfolioProjectRepository } from '@interfaces/portfolio-project-repository.interface';
 import type { IPortfolioMediaRepository } from '@interfaces/portfolio-media-repository.interface';
+import type { IAIAnalysisRepository } from '@interfaces/ai-analysis-repository.interface';
 import type { IProfileRepository } from '@interfaces/profile-repository.interface';
 import type { IUserRepository } from '@interfaces/user-repository.interface';
 import type { ICloudinaryService } from '@interfaces/cloudinary-service.interface';
@@ -19,6 +20,7 @@ function createMockProjectRepo(
     deleteById: vi.fn(),
     incrementMediaCount: vi.fn(),
     setThumbnail: vi.fn(),
+    updateAggregateAiTags: vi.fn(),
     listByOwner: vi.fn(),
     listPublic: vi.fn(),
     ...overrides,
@@ -35,8 +37,24 @@ function createMockMediaRepo(
     countByProject: vi.fn().mockResolvedValue(0),
     replaceById: vi.fn(),
     setOrder: vi.fn(),
+    updateAiStatus: vi.fn(),
     deleteById: vi.fn(),
     deleteByProjectId: vi.fn(),
+    ...overrides,
+  };
+}
+
+function createMockAnalysisRepo(
+  overrides: Partial<IAIAnalysisRepository> = {},
+): IAIAnalysisRepository {
+  return {
+    create: vi.fn(),
+    findById: vi.fn(),
+    findByMediaId: vi.fn(),
+    findByMediaIds: vi.fn().mockResolvedValue([]),
+    markCompleted: vi.fn(),
+    markFailed: vi.fn(),
+    deleteByMediaId: vi.fn(),
     ...overrides,
   };
 }
@@ -122,6 +140,7 @@ describe('PortfolioProjectService.getProject (visibility)', () => {
       createMockProfileRepo(),
       createMockUserRepo(),
       createMockCloudinary(),
+      createMockAnalysisRepo(),
     );
 
     const result = await service.getProject('project-1', undefined);
@@ -138,6 +157,7 @@ describe('PortfolioProjectService.getProject (visibility)', () => {
       createMockProfileRepo(),
       createMockUserRepo(),
       createMockCloudinary(),
+      createMockAnalysisRepo(),
     );
 
     await expect(service.getProject('project-1', otherUserId)).rejects.toMatchObject({
@@ -155,6 +175,7 @@ describe('PortfolioProjectService.getProject (visibility)', () => {
       createMockProfileRepo(),
       createMockUserRepo(),
       createMockCloudinary(),
+      createMockAnalysisRepo(),
     );
 
     const result = await service.getProject('project-1', ownerId.toString());
@@ -173,6 +194,7 @@ describe('PortfolioProjectService.updateProject (ownership)', () => {
       createMockProfileRepo(),
       createMockUserRepo(),
       createMockCloudinary(),
+      createMockAnalysisRepo(),
     );
 
     await expect(
@@ -202,6 +224,7 @@ describe('PortfolioProjectService.deleteProject (cascade)', () => {
       profileRepo,
       createMockUserRepo(),
       cloudinary,
+      createMockAnalysisRepo(),
     );
 
     await service.deleteProject(ownerId.toString(), 'project-1');

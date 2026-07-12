@@ -5,10 +5,13 @@ import type {
 } from '@models/portfolio-media.model';
 import type { IPortfolioMediaRepository } from '@interfaces/portfolio-media-repository.interface';
 import type { IPortfolioProjectRepository } from '@interfaces/portfolio-project-repository.interface';
+import type { IAIAnalysisRepository } from '@interfaces/ai-analysis-repository.interface';
 import type { ICloudinaryService } from '@interfaces/cloudinary-service.interface';
 import { portfolioMediaRepository } from '@repositories/portfolio-media.repository';
 import { portfolioProjectRepository } from '@repositories/portfolio-project.repository';
+import { aiAnalysisRepository } from '@repositories/ai-image-analysis.repository';
 import { cloudinaryService } from '@services/cloudinary.service';
+import { aiAnalysisService, toAnalysisDto, type AnalysisDto } from '@services/ai-analysis.service';
 import { ApiError } from '@utils/ApiError';
 import { assertValidMediaFile } from '@utils/media-validation';
 import { assertOwnership } from '@services/validation.service';
@@ -25,11 +28,12 @@ export interface MediaDto {
   height: number | null;
   duration: number | null;
   aiStatus: MediaAiStatus;
+  analysis: AnalysisDto | null;
   createdAt: Date;
 }
 
 /** publicId is a Cloudinary implementation detail — deliberately never exposed to the client. */
-export function toMediaDto(media: PortfolioMediaDocument): MediaDto {
+export function toMediaDto(media: PortfolioMediaDocument, analysis: AnalysisDto | null = null): MediaDto {
   return {
     id: media.id as string,
     projectId: media.projectId.toString(),
@@ -41,6 +45,7 @@ export function toMediaDto(media: PortfolioMediaDocument): MediaDto {
     height: media.height,
     duration: media.duration,
     aiStatus: media.aiStatus,
+    analysis,
     createdAt: media.createdAt,
   };
 }
@@ -60,11 +65,22 @@ export function resolveThumbnailUrl(media: PortfolioMediaDocument): string | nul
   return media.type === 'image' ? media.url : media.thumbnailUrl;
 }
 
+/** The slice of AIAnalysisService this file actually calls — kept as a
+ *  structural type (rather than importing the concrete class as the default)
+ *  so tests can substitute a mock without booting Gemini. Exported so specs
+ *  can annotate their mock's return type and get proper vi.fn() inference. */
+export type AiAnalysisPort = {
+  analyzeMedia: typeof aiAnalysisService.analyzeMedia;
+  resetAnalysis: typeof aiAnalysisService.resetAnalysis;
+};
+
 export class PortfolioMediaService {
   constructor(
     private readonly mediaRepo: IPortfolioMediaRepository = portfolioMediaRepository,
     private readonly projectRepo: IPortfolioProjectRepository = portfolioProjectRepository,
     private readonly cloudinary: ICloudinaryService = cloudinaryService,
+    private readonly analysisRepo: IAIAnalysisRepository = aiAnalysisRepository,
+    private readonly aiAnalysis: AiAnalysisPort = aiAnalysisService,
   ) {}
 
   async uploadMedia(
@@ -129,7 +145,23 @@ export class PortfolioMediaService {
       );
     }
 
-    return created.map(toMediaDto);
+    // StyleSense: analyze every freshly-uploaded image inline, using the
+    // multer buffer already in memory (no re-download from Cloudinary needed
+    // for this, the common, path). Each call swallows its own errors — a
+    // Gemini outage must never fail the upload itself (aiStatus just stays
+    // 'failed' with a record the owner can retry).
+    const analyses = await Promise.all(
+      created.map((item, index) =>
+        item.type === 'image'
+          ? this.aiAnalysis.analyzeMedia(item, {
+              buffer: files[index].buffer,
+              mimeType: files[index].mimetype,
+            })
+          : Promise.resolve(null),
+      ),
+    );
+
+    return created.map((item, index) => toMediaDto(item, analyses[index]));
   }
 
   async deleteMedia(userId: string, mediaId: string): Promise<void> {
@@ -138,6 +170,7 @@ export class PortfolioMediaService {
 
     await this.cloudinary.deleteAsset(media.publicId, media.type);
     await this.mediaRepo.deleteById(mediaId);
+    await this.analysisRepo.deleteByMediaId(mediaId);
     await this.projectRepo.incrementMediaCount(media.projectId.toString(), -1);
 
     const project = await this.projectRepo.findById(media.projectId.toString());
@@ -198,7 +231,16 @@ export class PortfolioMediaService {
       );
     }
 
-    return toMediaDto(updated);
+    // The old analysis (if any) describes an asset that no longer exists at
+    // this mediaId — discard it before re-analyzing so a completed record
+    // for the previous image doesn't get treated as still valid.
+    await this.aiAnalysis.resetAnalysis(mediaId);
+    const analysis =
+      type === 'image'
+        ? await this.aiAnalysis.analyzeMedia(updated, { buffer: file.buffer, mimeType: file.mimetype })
+        : null;
+
+    return toMediaDto(updated, analysis);
   }
 
   async reorderMedia(userId: string, projectId: string, mediaIds: string[]): Promise<MediaDto[]> {
@@ -220,7 +262,16 @@ export class PortfolioMediaService {
     await Promise.all(mediaIds.map((id, index) => this.mediaRepo.setOrder(id, index)));
 
     const reordered = await this.mediaRepo.listByProject(projectId);
-    return reordered.map(toMediaDto);
+    return this.attachAnalyses(reordered);
+  }
+
+  /** Batch-fetches analyses for a list of media so a grid/list view never does one query per item. */
+  private async attachAnalyses(mediaList: PortfolioMediaDocument[]): Promise<MediaDto[]> {
+    const analyses = await this.analysisRepo.findByMediaIds(
+      mediaList.map((item) => item.id as string),
+    );
+    const byMediaId = new Map(analyses.map((doc) => [doc.mediaId.toString(), toAnalysisDto(doc)]));
+    return mediaList.map((item) => toMediaDto(item, byMediaId.get(item.id as string) ?? null));
   }
 
   private async requireMedia(mediaId: string): Promise<PortfolioMediaDocument> {

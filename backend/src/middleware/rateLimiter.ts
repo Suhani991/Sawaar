@@ -46,3 +46,19 @@ export const uploadRateLimiter = rateLimit({
     message: 'Too many uploads, please try again later.',
   },
 });
+
+/**
+ * Manual StyleSense retries call a paid external API (Gemini) per request —
+ * tighter than uploadRateLimiter since a retry loop costs quota with no
+ * Cloudinary bandwidth ceiling to naturally slow it down.
+ */
+export const aiRetryRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many analysis retries, please try again later.',
+  },
+});

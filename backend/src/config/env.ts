@@ -32,6 +32,14 @@ const envSchema = z.object({
   CLOUDINARY_CLOUD_NAME: z.string().optional().default(''),
   CLOUDINARY_API_KEY: z.string().optional().default(''),
   CLOUDINARY_API_SECRET: z.string().optional().default(''),
+
+  // StyleSense AI (Epic 4) — see backend/src/services/ai/gemini-vision.service.ts.
+  // Optional at the env-parsing level so the app still boots without it (analysis
+  // then always fails closed, per the "upload must still succeed" requirement).
+  GEMINI_API_KEY: z.string().optional().default(''),
+  GEMINI_MODEL: z.string().default('gemini-2.0-flash'),
+  AI_ANALYSIS_MAX_RETRIES: z.coerce.number().int().min(0).default(2),
+  AI_ANALYSIS_TIMEOUT_MS: z.coerce.number().int().positive().default(15000),
 });
 
 function loadEnv() {

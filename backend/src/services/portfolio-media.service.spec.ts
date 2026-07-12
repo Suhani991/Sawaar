@@ -1,10 +1,11 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Types } from 'mongoose';
-import { PortfolioMediaService } from '@services/portfolio-media.service';
+import { PortfolioMediaService, type AiAnalysisPort } from '@services/portfolio-media.service';
 import type { PortfolioMediaDocument } from '@models/portfolio-media.model';
 import type { PortfolioProjectDocument } from '@models/portfolio-project.model';
 import type { IPortfolioMediaRepository } from '@interfaces/portfolio-media-repository.interface';
 import type { IPortfolioProjectRepository } from '@interfaces/portfolio-project-repository.interface';
+import type { IAIAnalysisRepository } from '@interfaces/ai-analysis-repository.interface';
 import type { ICloudinaryService } from '@interfaces/cloudinary-service.interface';
 
 function createMockMediaRepo(
@@ -17,6 +18,7 @@ function createMockMediaRepo(
     countByProject: vi.fn().mockResolvedValue(0),
     replaceById: vi.fn(),
     setOrder: vi.fn(),
+    updateAiStatus: vi.fn(),
     deleteById: vi.fn(),
     deleteByProjectId: vi.fn(),
     ...overrides,
@@ -33,9 +35,35 @@ function createMockProjectRepo(
     deleteById: vi.fn(),
     incrementMediaCount: vi.fn(),
     setThumbnail: vi.fn(),
+    updateAggregateAiTags: vi.fn(),
     listByOwner: vi.fn(),
     listPublic: vi.fn(),
     ...overrides,
+  };
+}
+
+function createMockAnalysisRepo(
+  overrides: Partial<IAIAnalysisRepository> = {},
+): IAIAnalysisRepository {
+  return {
+    create: vi.fn(),
+    findById: vi.fn(),
+    findByMediaId: vi.fn(),
+    findByMediaIds: vi.fn().mockResolvedValue([]),
+    markCompleted: vi.fn(),
+    markFailed: vi.fn(),
+    deleteByMediaId: vi.fn(),
+    ...overrides,
+  };
+}
+
+/** analyzeMedia/resetAnalysis are stubbed as no-ops by default — most of
+ *  this file's tests care about the upload/delete/reorder mechanics, not
+ *  StyleSense itself, which has its own spec. */
+function createMockAiAnalysis(): AiAnalysisPort {
+  return {
+    analyzeMedia: vi.fn().mockResolvedValue(null),
+    resetAnalysis: vi.fn().mockResolvedValue(undefined),
   };
 }
 
@@ -93,7 +121,13 @@ describe('PortfolioMediaService.uploadMedia', () => {
         ),
     });
     const cloudinary = createMockCloudinary();
-    const service = new PortfolioMediaService(mediaRepo, projectRepo, cloudinary);
+    const service = new PortfolioMediaService(
+      mediaRepo,
+      projectRepo,
+      cloudinary,
+      createMockAnalysisRepo(),
+      createMockAiAnalysis(),
+    );
 
     const result = await service.uploadMedia(ownerId.toString(), projectId.toString(), [
       fakeFile('image/jpeg'),
@@ -114,7 +148,13 @@ describe('PortfolioMediaService.uploadMedia', () => {
       create: vi.fn().mockImplementation((input) => Promise.resolve({ id: 'media-0', ...input })),
     });
     const cloudinary = createMockCloudinary();
-    const service = new PortfolioMediaService(mediaRepo, projectRepo, cloudinary);
+    const service = new PortfolioMediaService(
+      mediaRepo,
+      projectRepo,
+      cloudinary,
+      createMockAnalysisRepo(),
+      createMockAiAnalysis(),
+    );
 
     await service.uploadMedia(ownerId.toString(), projectId.toString(), [fakeFile('video/mp4')]);
 
@@ -140,7 +180,13 @@ describe('PortfolioMediaService.uploadMedia', () => {
         projectId,
       }),
     });
-    const service = new PortfolioMediaService(mediaRepo, projectRepo, createMockCloudinary());
+    const service = new PortfolioMediaService(
+      mediaRepo,
+      projectRepo,
+      createMockCloudinary(),
+      createMockAnalysisRepo(),
+      createMockAiAnalysis(),
+    );
 
     await service.uploadMedia(ownerId.toString(), projectId.toString(), [fakeFile('image/png')]);
 
@@ -158,7 +204,13 @@ describe('PortfolioMediaService.uploadMedia', () => {
     const mediaRepo = createMockMediaRepo({
       create: vi.fn().mockResolvedValue({ id: 'media-new', type: 'image', projectId }),
     });
-    const service = new PortfolioMediaService(mediaRepo, projectRepo, createMockCloudinary());
+    const service = new PortfolioMediaService(
+      mediaRepo,
+      projectRepo,
+      createMockCloudinary(),
+      createMockAnalysisRepo(),
+      createMockAiAnalysis(),
+    );
 
     await service.uploadMedia(ownerId.toString(), projectId.toString(), [fakeFile('image/png')]);
 
@@ -170,7 +222,13 @@ describe('PortfolioMediaService.uploadMedia', () => {
       findById: vi.fn().mockResolvedValue(fakeProject()),
     });
     const cloudinary = createMockCloudinary();
-    const service = new PortfolioMediaService(createMockMediaRepo(), projectRepo, cloudinary);
+    const service = new PortfolioMediaService(
+      createMockMediaRepo(),
+      projectRepo,
+      cloudinary,
+      createMockAnalysisRepo(),
+      createMockAiAnalysis(),
+    );
 
     const intruder = new Types.ObjectId().toString();
     await expect(
@@ -184,7 +242,13 @@ describe('PortfolioMediaService.uploadMedia', () => {
       findById: vi.fn().mockResolvedValue(fakeProject()),
     });
     const cloudinary = createMockCloudinary();
-    const service = new PortfolioMediaService(createMockMediaRepo(), projectRepo, cloudinary);
+    const service = new PortfolioMediaService(
+      createMockMediaRepo(),
+      projectRepo,
+      cloudinary,
+      createMockAnalysisRepo(),
+      createMockAiAnalysis(),
+    );
 
     await expect(
       service.uploadMedia(ownerId.toString(), projectId.toString(), [fakeFile('application/pdf')]),
@@ -198,7 +262,13 @@ describe('PortfolioMediaService.uploadMedia', () => {
       findById: vi.fn().mockResolvedValue(fakeProject()),
     });
     const cloudinary = createMockCloudinary();
-    const service = new PortfolioMediaService(createMockMediaRepo(), projectRepo, cloudinary);
+    const service = new PortfolioMediaService(
+      createMockMediaRepo(),
+      projectRepo,
+      cloudinary,
+      createMockAnalysisRepo(),
+      createMockAiAnalysis(),
+    );
 
     // First file is valid, second is not — if validation ran one-at-a-time
     // interleaved with upload, the first would already be on Cloudinary by
@@ -239,7 +309,13 @@ describe('PortfolioMediaService.deleteMedia', () => {
     });
 
     const cloudinary = createMockCloudinary();
-    const service = new PortfolioMediaService(mediaRepo, projectRepo, cloudinary);
+    const service = new PortfolioMediaService(
+      mediaRepo,
+      projectRepo,
+      cloudinary,
+      createMockAnalysisRepo(),
+      createMockAiAnalysis(),
+    );
 
     await service.deleteMedia(ownerId.toString(), deletedMediaId);
 
@@ -266,6 +342,8 @@ describe('PortfolioMediaService.deleteMedia', () => {
       mediaRepo,
       createMockProjectRepo(),
       createMockCloudinary(),
+      createMockAnalysisRepo(),
+      createMockAiAnalysis(),
     );
 
     const intruder = new Types.ObjectId().toString();
@@ -282,7 +360,13 @@ describe('PortfolioMediaService.reorderMedia', () => {
       findById: vi.fn().mockResolvedValue(fakeProject()),
     });
     const mediaRepo = createMockMediaRepo({ listByProject: vi.fn().mockResolvedValue(existing) });
-    const service = new PortfolioMediaService(mediaRepo, projectRepo, createMockCloudinary());
+    const service = new PortfolioMediaService(
+      mediaRepo,
+      projectRepo,
+      createMockCloudinary(),
+      createMockAnalysisRepo(),
+      createMockAiAnalysis(),
+    );
 
     await expect(
       service.reorderMedia(ownerId.toString(), projectId.toString(), ['media-1']),
@@ -300,7 +384,13 @@ describe('PortfolioMediaService.reorderMedia', () => {
     const mediaRepo = createMockMediaRepo({
       listByProject: vi.fn().mockResolvedValue(existing),
     });
-    const service = new PortfolioMediaService(mediaRepo, projectRepo, createMockCloudinary());
+    const service = new PortfolioMediaService(
+      mediaRepo,
+      projectRepo,
+      createMockCloudinary(),
+      createMockAnalysisRepo(),
+      createMockAiAnalysis(),
+    );
 
     await service.reorderMedia(ownerId.toString(), projectId.toString(), ['media-2', 'media-1']);
 

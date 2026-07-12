@@ -41,6 +41,11 @@ export interface IPortfolioMediaRepository {
   countByProject(projectId: string): Promise<number>;
   replaceById(id: string, input: ReplaceMediaInput): Promise<PortfolioMediaDocument | null>;
   setOrder(id: string, order: number): Promise<void>;
+  updateAiStatus(
+    id: string,
+    aiStatus: MediaAiStatus,
+    aiAnalysisId: string | null,
+  ): Promise<void>;
   deleteById(id: string): Promise<void>;
   deleteByProjectId(projectId: string): Promise<void>;
 }

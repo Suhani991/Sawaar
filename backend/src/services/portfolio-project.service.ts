@@ -10,12 +10,15 @@ import type { IPortfolioMediaRepository } from '@interfaces/portfolio-media-repo
 import type { IProfileRepository } from '@interfaces/profile-repository.interface';
 import type { IUserRepository } from '@interfaces/user-repository.interface';
 import type { ICloudinaryService } from '@interfaces/cloudinary-service.interface';
+import type { IAIAnalysisRepository } from '@interfaces/ai-analysis-repository.interface';
 import { portfolioProjectRepository } from '@repositories/portfolio-project.repository';
 import { portfolioMediaRepository } from '@repositories/portfolio-media.repository';
 import { profileRepository } from '@repositories/profile.repository';
 import { userRepository } from '@repositories/user.repository';
+import { aiAnalysisRepository } from '@repositories/ai-image-analysis.repository';
 import { cloudinaryService } from '@services/cloudinary.service';
 import { resolveThumbnailUrl, toMediaDto, type MediaDto } from '@services/portfolio-media.service';
+import { toAnalysisDto } from '@services/ai-analysis.service';
 import { ApiError } from '@utils/ApiError';
 import { normalizePagination } from '@utils/pagination';
 import { assertOwnership, assertVisible } from '@services/validation.service';
@@ -106,6 +109,7 @@ export class PortfolioProjectService {
     private readonly profileRepo: IProfileRepository = profileRepository,
     private readonly userRepo: IUserRepository = userRepository,
     private readonly cloudinary: ICloudinaryService = cloudinaryService,
+    private readonly analysisRepo: IAIAnalysisRepository = aiAnalysisRepository,
   ) {}
 
   async createProject(userId: string, dto: CreateProjectDto): Promise<ProjectDto> {
@@ -127,7 +131,19 @@ export class PortfolioProjectService {
     );
 
     const media = await this.mediaRepo.listByProject(projectId);
-    return { project: toProjectDto(project), media: media.map(toMediaDto) };
+
+    // Batch-fetch every image's analysis in one query rather than one per
+    // media item, so a project detail view stays a fixed number of round-trips
+    // regardless of gallery size.
+    const analyses = await this.analysisRepo.findByMediaIds(media.map((item) => item.id as string));
+    const analysisByMediaId = new Map(
+      analyses.map((doc) => [doc.mediaId.toString(), toAnalysisDto(doc)]),
+    );
+
+    return {
+      project: toProjectDto(project),
+      media: media.map((item) => toMediaDto(item, analysisByMediaId.get(item.id as string) ?? null)),
+    };
   }
 
   async listMyProjects(

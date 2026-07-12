@@ -40,6 +40,35 @@ export interface PortfolioProject {
   updatedAt: string;
 }
 
+export type AiAnalysisStatus = 'pending' | 'completed' | 'failed';
+
+export interface AiAnalysis {
+  id: string;
+  mediaId: string;
+  status: AiAnalysisStatus;
+  provider: string;
+  garmentType: string | null;
+  style: string | null;
+  colorPalette: string[];
+  primaryColor: string | null;
+  secondaryColors: string[];
+  fabric: string | null;
+  pattern: string | null;
+  fit: string | null;
+  sleeveType: string | null;
+  neckline: string | null;
+  occasion: string | null;
+  season: string | null;
+  genderCategory: string | null;
+  fashionCategory: string | null;
+  keywords: string[];
+  confidenceScore: number | null;
+  summary: string | null;
+  errorMessage: string | null;
+  retryCount: number;
+  analyzedAt: string | null;
+}
+
 export interface PortfolioMedia {
   id: string;
   projectId: string;
@@ -51,6 +80,7 @@ export interface PortfolioMedia {
   height: number | null;
   duration: number | null;
   aiStatus: MediaAiStatus;
+  analysis: AiAnalysis | null;
   createdAt: string;
 }
 

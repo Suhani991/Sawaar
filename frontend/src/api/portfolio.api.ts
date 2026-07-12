@@ -1,6 +1,7 @@
 import { axiosClient } from '@services/axiosClient';
 import type { ApiSuccessResponse, PaginatedResult } from '@sawaar/shared';
 import type {
+  AiAnalysis,
   CreateProjectPayload,
   ListPublicProjectsQuery,
   PortfolioMedia,
@@ -95,6 +96,20 @@ export const portfolioApi = {
     const { data } = await axiosClient.patch<ApiSuccessResponse<PortfolioMedia[]>>(
       `/portfolio-projects/${projectId}/media/reorder`,
       { mediaIds },
+    );
+    return data.data;
+  },
+
+  async getAnalysis(mediaId: string): Promise<AiAnalysis | null> {
+    const { data } = await axiosClient.get<ApiSuccessResponse<AiAnalysis | null>>(
+      `/portfolio-media/${mediaId}/analysis`,
+    );
+    return data.data;
+  },
+
+  async retryAnalysis(mediaId: string): Promise<AiAnalysis> {
+    const { data } = await axiosClient.post<ApiSuccessResponse<AiAnalysis>>(
+      `/portfolio-media/${mediaId}/analysis/retry`,
     );
     return data.data;
   },

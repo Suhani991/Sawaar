@@ -5,7 +5,7 @@ import { authGuard } from '@middleware/authGuard';
 import { optionalAuth } from '@middleware/optionalAuth';
 import { permissionGuard } from '@middleware/permissionGuard';
 import { uploadPortfolioMedia, uploadSingleMedia } from '@middleware/upload';
-import { uploadRateLimiter } from '@middleware/rateLimiter';
+import { uploadRateLimiter, aiRetryRateLimiter } from '@middleware/rateLimiter';
 import {
   createProjectSchema,
   listMyProjectsQuerySchema,
@@ -18,6 +18,7 @@ import {
 } from '@validators/portfolio.dto';
 import * as portfolioController from '@controllers/portfolio.controller';
 import * as mediaController from '@controllers/media.controller';
+import * as aiAnalysisController from '@controllers/ai-analysis.controller';
 
 const router = Router();
 
@@ -111,4 +112,20 @@ mediaByIdRouter.delete(
   authGuard,
   validateRequest(mediaIdParamSchema, 'params'),
   asyncHandler(mediaController.deleteMedia),
+);
+
+// StyleSense AI analysis for a single media item — see docs/BACKEND_SPEC.md § 10.2.
+mediaByIdRouter.get(
+  '/:mediaId/analysis',
+  optionalAuth,
+  validateRequest(mediaIdParamSchema, 'params'),
+  asyncHandler(aiAnalysisController.getAnalysis),
+);
+
+mediaByIdRouter.post(
+  '/:mediaId/analysis/retry',
+  authGuard,
+  aiRetryRateLimiter,
+  validateRequest(mediaIdParamSchema, 'params'),
+  asyncHandler(aiAnalysisController.retryAnalysis),
 );

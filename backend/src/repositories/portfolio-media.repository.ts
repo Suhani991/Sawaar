@@ -1,4 +1,8 @@
-import { PortfolioMediaModel, type PortfolioMediaDocument } from '@models/portfolio-media.model';
+import {
+  PortfolioMediaModel,
+  type MediaAiStatus,
+  type PortfolioMediaDocument,
+} from '@models/portfolio-media.model';
 import type {
   CreateMediaInput,
   IPortfolioMediaRepository,
@@ -41,6 +45,14 @@ export class PortfolioMediaRepository implements IPortfolioMediaRepository {
 
   async setOrder(id: string, order: number): Promise<void> {
     await PortfolioMediaModel.updateOne({ _id: id }, { $set: { order } });
+  }
+
+  async updateAiStatus(
+    id: string,
+    aiStatus: MediaAiStatus,
+    aiAnalysisId: string | null,
+  ): Promise<void> {
+    await PortfolioMediaModel.updateOne({ _id: id }, { $set: { aiStatus, aiAnalysisId } });
   }
 
   async deleteById(id: string): Promise<void> {
