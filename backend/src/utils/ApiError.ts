@@ -35,4 +35,9 @@ export class ApiError extends Error {
   static internal(message = 'Internal server error'): ApiError {
     return new ApiError(500, message);
   }
+
+  /** An upstream dependency (e.g. the AI provider) is unavailable — not our bug, and retryable. */
+  static serviceUnavailable(message = 'Service temporarily unavailable'): ApiError {
+    return new ApiError(503, message);
+  }
 }

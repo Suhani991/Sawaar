@@ -95,3 +95,20 @@ export const trendAnalysisRateLimiter = rateLimit({
     message: 'Too many trend analysis requests, please try again later.',
   },
 });
+
+/**
+ * Style Mentor is conversational, so it's the one AI surface a user will invoke
+ * repeatedly in a single sitting — the limit is correspondingly higher than the
+ * batch epics, but it still exists: every cache *miss* is a paid model call, and
+ * chat always misses by nature.
+ */
+export const mentorRateLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many Style Mentor requests, please try again later.',
+  },
+});

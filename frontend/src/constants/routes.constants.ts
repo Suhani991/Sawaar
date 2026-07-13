@@ -23,4 +23,5 @@ export const ROUTES = {
   JOB_CANDIDATES: (jobId: string) => `/jobs/${jobId}/candidates`,
 
   TRENDS: '/trends',
+  MENTOR: '/mentor',
 } as const;

@@ -78,6 +78,8 @@ export const updateProfileSchema = z
     education: z.array(educationEntrySchema).max(20).optional(),
     socialLinks: socialLinksSchema.optional(),
     company: companyInfoSchema.optional(),
+    careerGoals: z.string().max(1000).optional(),
+    jobInterests: z.array(z.string().min(1).max(100)).max(10).optional(),
   })
   .strict();
 export type UpdateProfileDto = z.infer<typeof updateProfileSchema>;

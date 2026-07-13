@@ -60,6 +60,10 @@ export interface IProfile {
   socialLinks: ISocialLinks;
   location: { city?: string; country?: string } | null;
   company: ICompanyInfo | null;
+  /** Free-text career ambition — grounds Style Mentor's roadmap/interview advice (Epic 9). Additive. */
+  careerGoals: string | null;
+  /** Roles/areas the designer is targeting (e.g. "Luxury Womenswear", "Sustainable Design"). Additive. */
+  jobInterests: string[];
   followersCount: number;
   followingCount: number;
   portfolioProjectsCount: number;
@@ -169,6 +173,12 @@ const profileSchema = new Schema<IProfile>(
     socialLinks: { type: socialLinksSchema, default: {} },
     location: { type: locationSchema, default: null },
     company: { type: companyInfoSchema, default: null },
+    careerGoals: { type: String, maxlength: 1000, default: null },
+    jobInterests: {
+      type: [String],
+      default: [],
+      validate: maxArrayLength(10),
+    },
     followersCount: { type: Number, default: 0, min: 0 },
     followingCount: { type: Number, default: 0, min: 0 },
     portfolioProjectsCount: { type: Number, default: 0, min: 0 },

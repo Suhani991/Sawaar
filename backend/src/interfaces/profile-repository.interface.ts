@@ -23,6 +23,8 @@ export type UpdateProfileInput = Partial<
     | 'socialLinks'
     | 'location'
     | 'company'
+    | 'careerGoals'
+    | 'jobInterests'
   >
 >;
 

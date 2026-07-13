@@ -44,6 +44,8 @@ export interface OwnerProfileDto {
   socialLinks: ISocialLinks;
   location: { city?: string; country?: string } | null;
   company: ICompanyInfo | null;
+  careerGoals: string | null;
+  jobInterests: string[];
   followersCount: number;
   followingCount: number;
   portfolioProjectsCount: number;
@@ -74,6 +76,8 @@ function toOwnerProfileDto(user: UserDocument, profile: ProfileDocument): OwnerP
     socialLinks: profile.socialLinks,
     location: profile.location,
     company: profile.company,
+    careerGoals: profile.careerGoals,
+    jobInterests: profile.jobInterests,
     followersCount: profile.followersCount,
     followingCount: profile.followingCount,
     portfolioProjectsCount: profile.portfolioProjectsCount,

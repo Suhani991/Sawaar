@@ -16,6 +16,7 @@ import { MyJobsPage } from '@pages/MyJobsPage';
 import { CreateJobPage } from '@pages/CreateJobPage';
 import { JobCandidatesPage } from '@pages/JobCandidatesPage';
 import { TrendDashboardPage } from '@pages/TrendDashboardPage';
+import { MentorDashboardPage } from '@pages/MentorDashboardPage';
 import { ProtectedRoute } from '@routes/ProtectedRoute';
 import { ROUTES } from '@constants/routes.constants';
 
@@ -108,6 +109,15 @@ export function AppRoutes() {
           element={
             <ProtectedRoute roles={['designer']}>
               <TrendDashboardPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path={ROUTES.MENTOR}
+          element={
+            <ProtectedRoute roles={['designer']}>
+              <MentorDashboardPage />
             </ProtectedRoute>
           }
         />
