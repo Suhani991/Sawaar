@@ -19,6 +19,7 @@ function createMockAnalysisRepo(
     findByMediaIds: vi.fn().mockResolvedValue([]),
     markCompleted: vi.fn(),
     markFailed: vi.fn(),
+    findCompletedByOwner: vi.fn().mockResolvedValue([]),
     deleteByMediaId: vi.fn(),
     ...overrides,
   };
@@ -52,6 +53,7 @@ function createMockProjectRepo(
     incrementMediaCount: vi.fn(),
     setThumbnail: vi.fn(),
     updateAggregateAiTags: vi.fn(),
+    updateLatestTrendScore: vi.fn(),
     listByOwner: vi.fn(),
     listPublic: vi.fn(),
     findAllByOwner: vi.fn().mockResolvedValue([]),

@@ -27,6 +27,7 @@ import {
 import { mapWithConcurrency } from '@utils/concurrency';
 import { assertOwnership } from '@services/validation.service';
 import { ApiError } from '@utils/ApiError';
+import { clamp } from '@utils/math';
 import { logger } from '@utils/logger';
 import { normalizePagination } from '@utils/pagination';
 import type { PaginatedResult, PaginationQuery } from '@sawaar/shared';
@@ -93,10 +94,6 @@ export interface GenerateRecommendationsOptions {
 export interface GenerateRecommendationsResult {
   generated: number;
   skipped: boolean;
-}
-
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
 }
 
 function toRecommendationDto(

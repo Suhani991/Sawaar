@@ -17,6 +17,9 @@
  *   Portfolio Quality/Activity   5  — project/media count + engagement, normalized
  *   Education presence           5  — conservative presence-only signal
  */
+import { clamp } from '@utils/math';
+import { normalizeTag as normalize } from '@utils/text';
+
 export type ExperienceLevel = 'entry' | 'mid' | 'senior';
 
 export interface ScoringJobInput {
@@ -81,10 +84,6 @@ const WEIGHTS = {
   education: 5,
 } as const;
 
-function normalize(value: string): string {
-  return value.trim().toLowerCase();
-}
-
 function normalizeSet(values: string[]): Set<string> {
   const set = new Set<string>();
   for (const value of values) {
@@ -124,10 +123,6 @@ function computeOverlap(requirement: string[], pool: Set<string>): OverlapResult
   const total = matched.length + missing.length;
   const ratio = total === 0 ? 1 : matched.length / total;
   return { matched, missing, ratio };
-}
-
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
 }
 
 const EXPERIENCE_BAND_ORDER: ExperienceLevel[] = ['entry', 'mid', 'senior'];

@@ -5,6 +5,7 @@ import profileRoutes from '@routes/profile.routes';
 import portfolioRoutes, { mediaByIdRouter } from '@routes/portfolio.routes';
 import jobRoutes from '@routes/job.routes';
 import { recommendationByIdRouter } from '@routes/job-recommendation.routes';
+import trendRoutes from '@routes/trend.routes';
 
 /**
  * Aggregates every module's route file under the API prefix mounted in app.ts.
@@ -20,5 +21,6 @@ router.use('/portfolio-projects', portfolioRoutes);
 router.use('/portfolio-media', mediaByIdRouter);
 router.use('/jobs', jobRoutes);
 router.use('/job-recommendations', recommendationByIdRouter);
+router.use('/trends', trendRoutes);
 
 export default router;

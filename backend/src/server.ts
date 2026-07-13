@@ -3,10 +3,15 @@ import { env } from '@config/env';
 import { createApp } from './app';
 import { connectDatabase, disconnectDatabase } from '@database/index';
 import { initSocket } from '@socket/index';
+import { trendDatasetService } from '@services/trend-dataset.service';
 import { logger } from '@utils/logger';
 
 async function bootstrap(): Promise<void> {
   await connectDatabase();
+
+  // Idempotent — publishes the built-in curated trend set on a fresh database so
+  // TrendPulse has a reference to score against. A no-op once seeded.
+  await trendDatasetService.seed();
 
   const app = createApp();
   const httpServer = http.createServer(app);

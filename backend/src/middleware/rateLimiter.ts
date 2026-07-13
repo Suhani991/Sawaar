@@ -79,3 +79,19 @@ export const talentMatchGenerateRateLimiter = rateLimit({
     message: 'Too many recommendation generation requests, please try again later.',
   },
 });
+
+/**
+ * A TrendPulse analyze/refresh triggers one Gemini call plus a full portfolio
+ * re-score. Cheaper than a TalentMatch generation (which fans out per
+ * candidate) but still an AI call, so it gets its own bound.
+ */
+export const trendAnalysisRateLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many trend analysis requests, please try again later.',
+  },
+});

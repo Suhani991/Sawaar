@@ -55,6 +55,10 @@ export class AIImageAnalysisRepository implements IAIAnalysisRepository {
     );
   }
 
+  async findCompletedByOwner(ownerId: string): Promise<AIImageAnalysisDocument[]> {
+    return AIImageAnalysisModel.find({ ownerId, status: 'completed' }).limit(500);
+  }
+
   async deleteByMediaId(mediaId: string): Promise<void> {
     await AIImageAnalysisModel.deleteOne({ mediaId });
   }

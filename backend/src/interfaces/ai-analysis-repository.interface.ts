@@ -24,5 +24,12 @@ export interface IAIAnalysisRepository {
     errorMessage: string,
     isRetryAttempt: boolean,
   ): Promise<AIImageAnalysisDocument | null>;
+  /**
+   * Every *completed* StyleSense analysis a designer owns — TrendPulse's raw
+   * input. Uses the denormalized `ownerId` (no join through media/projects) and
+   * only returns completed records, since pending/failed ones carry no tags to
+   * score against. Capped defensively; a designer's own portfolio is small.
+   */
+  findCompletedByOwner(ownerId: string): Promise<AIImageAnalysisDocument[]>;
   deleteByMediaId(mediaId: string): Promise<void>;
 }

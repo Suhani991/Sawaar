@@ -1,6 +1,7 @@
 import type { Types } from 'mongoose';
 import type {
   IAggregateAiTags,
+  ILatestTrendScore,
   PortfolioProjectDocument,
   ProjectVisibility,
 } from '@models/portfolio-project.model';
@@ -42,6 +43,12 @@ export interface IPortfolioProjectRepository {
   incrementMediaCount(id: string, delta: number): Promise<void>;
   setThumbnail(id: string, mediaId: string | null, thumbnailUrl: string | null): Promise<void>;
   updateAggregateAiTags(id: string, tags: IAggregateAiTags): Promise<void>;
+  /**
+   * Writes the embedded per-project trend snapshot (docs/BACKEND_SPEC.md § 1.3).
+   * TrendPulse refreshes this on every portfolio analysis so TalentMatch — which
+   * reads `latestTrendScore.score` per project — keeps working unchanged.
+   */
+  updateLatestTrendScore(id: string, snapshot: ILatestTrendScore): Promise<void>;
   listByOwner(ownerId: string, pagination: NormalizedPagination): Promise<ProjectListResult>;
   /** Unbounded (but capped) fetch of every project a designer owns — used by
    *  TalentMatch's scoring engine, which needs the whole portfolio, not a page of it. */

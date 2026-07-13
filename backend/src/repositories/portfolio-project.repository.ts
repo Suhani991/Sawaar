@@ -1,6 +1,7 @@
 import {
   PortfolioProjectModel,
   type IAggregateAiTags,
+  type ILatestTrendScore,
   type PortfolioProjectDocument,
 } from '@models/portfolio-project.model';
 import type {
@@ -49,6 +50,10 @@ export class PortfolioProjectRepository implements IPortfolioProjectRepository {
 
   async updateAggregateAiTags(id: string, tags: IAggregateAiTags): Promise<void> {
     await PortfolioProjectModel.updateOne({ _id: id }, { $set: { aggregateAiTags: tags } });
+  }
+
+  async updateLatestTrendScore(id: string, snapshot: ILatestTrendScore): Promise<void> {
+    await PortfolioProjectModel.updateOne({ _id: id }, { $set: { latestTrendScore: snapshot } });
   }
 
   async findAllByOwner(ownerId: string): Promise<PortfolioProjectDocument[]> {

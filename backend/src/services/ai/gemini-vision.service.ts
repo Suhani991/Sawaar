@@ -1,6 +1,7 @@
-import { GoogleGenerativeAI, SchemaType, type Schema } from '@google/generative-ai';
+import { SchemaType, type Schema } from '@google/generative-ai';
 import { env } from '@config/env';
 import type { IVisionService, VisionAnalysisInput } from '@interfaces/vision-service.interface';
+import { createGeminiJsonModel } from '@services/ai/gemini-client';
 import { buildFashionAnalysisPrompt } from '@services/ai/prompt-builder';
 import { parseVisionAnalysisResponse } from '@services/ai/response-parser';
 import type { AnalysisResultFields } from '@interfaces/vision-service.interface';
@@ -71,18 +72,7 @@ async function toInlineImage(input: VisionAnalysisInput): Promise<{ data: string
  */
 export class GeminiVisionService implements IVisionService {
   async analyzeFashionImage(input: VisionAnalysisInput): Promise<AnalysisResultFields> {
-    if (!env.GEMINI_API_KEY) {
-      throw new Error('GEMINI_API_KEY is not configured');
-    }
-
-    const client = new GoogleGenerativeAI(env.GEMINI_API_KEY);
-    const model = client.getGenerativeModel({
-      model: env.GEMINI_MODEL,
-      generationConfig: {
-        responseMimeType: 'application/json',
-        responseSchema: analysisResponseSchema,
-      },
-    });
+    const model = createGeminiJsonModel(analysisResponseSchema);
 
     const { data, mimeType } = await toInlineImage(input);
 

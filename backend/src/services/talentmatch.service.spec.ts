@@ -52,6 +52,7 @@ function createMockPortfolioProjectRepo(
     incrementMediaCount: vi.fn(),
     setThumbnail: vi.fn(),
     updateAggregateAiTags: vi.fn(),
+    updateLatestTrendScore: vi.fn(),
     listByOwner: vi.fn(),
     listPublic: vi.fn(),
     findAllByOwner: vi.fn().mockResolvedValue([]),
