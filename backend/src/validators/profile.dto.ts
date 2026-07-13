@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { commaSeparatedList } from '@utils/query-parsing';
-import { objectIdSchema } from '@validators/shared.dto';
+import { objectIdSchema, paginationQueryFields } from '@validators/shared.dto';
 
 const urlSchema = z.string().url('Must be a valid URL');
 const phoneSchema = z.string().regex(/^[0-9+\-\s()]{7,20}$/, 'Invalid phone number');
@@ -88,8 +88,7 @@ export const searchProfilesQuerySchema = z.object({
   skills: z.string().optional().transform(commaSeparatedList),
   city: z.string().max(100).optional(),
   country: z.string().max(100).optional(),
-  page: z.coerce.number().int().positive().optional(),
-  limit: z.coerce.number().int().positive().max(100).optional(),
+  ...paginationQueryFields,
 });
 export type SearchProfilesQueryDto = z.infer<typeof searchProfilesQuerySchema>;
 

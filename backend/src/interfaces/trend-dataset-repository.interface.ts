@@ -12,5 +12,4 @@ export interface ITrendDatasetRepository {
   findByVersion(version: string): Promise<TrendDatasetDocument | null>;
   findActive(): Promise<TrendDatasetDocument | null>;
   create(input: CreateTrendDatasetInput): Promise<TrendDatasetDocument>;
-  countAll(): Promise<number>;
 }

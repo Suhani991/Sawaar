@@ -1,15 +1,8 @@
 import type { Request, Response } from 'express';
 import { jobService } from '@services/job.service';
 import { ApiResponse } from '@utils/ApiResponse';
-import { ApiError } from '@utils/ApiError';
+import { requireUserId } from '@utils/request-context';
 import type { CreateJobDto, ListPublicJobsQueryDto, UpdateJobDto } from '@validators/job.dto';
-
-function requireUserId(req: Request): string {
-  if (!req.user) {
-    throw ApiError.unauthorized('Authentication required');
-  }
-  return req.user.id;
-}
 
 export async function createJob(req: Request, res: Response): Promise<void> {
   const recruiterId = requireUserId(req);

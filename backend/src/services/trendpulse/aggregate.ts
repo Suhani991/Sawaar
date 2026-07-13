@@ -1,4 +1,5 @@
 import type { DimensionSignal, PortfolioSignals } from '@services/trendpulse/scoring';
+import { normalizeTag } from '@utils/text';
 
 /**
  * The slice of a StyleSense AIImageAnalysis record TrendPulse actually reads.
@@ -28,7 +29,9 @@ class SignalCounter {
     if (!label) {
       return;
     }
-    const key = label.toLowerCase();
+    // Must be the SAME normalization the scoring engine matches with, or the
+    // aggregator would bucket a tag under a key the scorer never looks up.
+    const key = normalizeTag(label);
     const existing = this.counts.get(key);
     if (existing) {
       existing.count += 1;

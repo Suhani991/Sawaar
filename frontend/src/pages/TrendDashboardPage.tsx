@@ -8,6 +8,7 @@ import { TrendScoreMeter } from '@components/trend/TrendScoreMeter';
 import { TrendBars } from '@components/trend/TrendBars';
 import { TrendTimeline } from '@components/trend/TrendTimeline';
 import { TrendDimensionCards, TrendInsightLists } from '@components/trend/TrendInsightLists';
+import { TREND_FACTOR_LABELS, TREND_FACTOR_WEIGHTS, type TrendFactorKey } from '@sawaar/shared';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { DistributionSlice, TrendHistoryPoint, TrendReport } from '@/types/trend.types';
 
@@ -15,31 +16,6 @@ import type { DistributionSlice, TrendHistoryPoint, TrendReport } from '@/types/
 function toBarData(slices: DistributionSlice[]) {
   return slices.map((slice) => ({ label: slice.label, value: slice.percentage }));
 }
-
-/** Max points per scoring factor — mirrors the backend WEIGHTS in trendpulse/scoring.ts. */
-const FACTOR_MAX: Record<string, number> = {
-  style: 22,
-  color: 18,
-  garmentType: 15,
-  fabric: 15,
-  pattern: 8,
-  season: 7,
-  occasion: 5,
-  diversity: 5,
-  consistency: 5,
-};
-
-const FACTOR_LABEL: Record<string, string> = {
-  style: 'Style',
-  color: 'Color',
-  garmentType: 'Garment',
-  fabric: 'Fabric',
-  pattern: 'Pattern',
-  season: 'Season',
-  occasion: 'Occasion',
-  diversity: 'Diversity',
-  consistency: 'Consistency',
-};
 
 export function TrendDashboardPage() {
   const [report, setReport] = useState<TrendReport | null>(null);
@@ -87,11 +63,13 @@ export function TrendDashboardPage() {
     );
   }
 
+  // Labels and per-factor maxima come from @sawaar/shared — the same constants the
+  // backend engine scores against, so the bars can never drift from the model.
   const breakdownData = report
     ? Object.entries(report.breakdown).map(([key, value]) => ({
-        label: FACTOR_LABEL[key] ?? key,
+        label: TREND_FACTOR_LABELS[key as TrendFactorKey] ?? key,
         value,
-        max: FACTOR_MAX[key] ?? 100,
+        max: TREND_FACTOR_WEIGHTS[key as TrendFactorKey] ?? 100,
       }))
     : [];
 

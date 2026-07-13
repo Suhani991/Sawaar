@@ -1,3 +1,4 @@
+import { TREND_FACTOR_WEIGHTS } from '@sawaar/shared';
 import type { TrendReferenceSet } from '@services/ai/trendpulse/trend-reference-data';
 import { clamp } from '@utils/math';
 import { normalizeTag as normalize } from '@utils/text';
@@ -90,17 +91,11 @@ export interface TrendScoringResult {
   dataCompleteness: number;
 }
 
-const WEIGHTS = {
-  style: 22,
-  color: 18,
-  garmentType: 15,
-  fabric: 15,
-  pattern: 8,
-  season: 7,
-  occasion: 5,
-  diversity: 5,
-  consistency: 5,
-} as const;
+/**
+ * Single source of truth, shared with the frontend dashboard (which renders each
+ * factor's bar against the same maximum) — see @sawaar/shared. Sums to 100.
+ */
+const WEIGHTS = TREND_FACTOR_WEIGHTS;
 
 const DIVERSITY_TARGET_ELEMENTS = 18;
 const HIGH_TREND_THRESHOLD = 0.8;

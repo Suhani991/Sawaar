@@ -16,10 +16,6 @@ export class TrendDatasetRepository implements ITrendDatasetRepository {
   async create(input: CreateTrendDatasetInput): Promise<TrendDatasetDocument> {
     return TrendDatasetModel.create(input);
   }
-
-  async countAll(): Promise<number> {
-    return TrendDatasetModel.countDocuments();
-  }
 }
 
 export const trendDatasetRepository = new TrendDatasetRepository();

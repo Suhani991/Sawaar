@@ -8,6 +8,7 @@ import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
 import { TextArea } from '@components/ui/TextArea';
 import { Card } from '@components/ui/Card';
+import { Select } from '@components/ui/Select';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import { parseCommaList } from '@utils/parseCommaList';
@@ -88,17 +89,11 @@ export function CreatePortfolioProjectPage() {
             {...register('materialsUsed')}
           />
 
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-ivory-200">Visibility</label>
-            <select
-              className="rounded-lg border border-obsidian-500 bg-obsidian-800/80 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500"
-              {...register('visibility')}
-            >
-              <option value="public">Public — visible to everyone</option>
-              <option value="private">Private — only you</option>
-              <option value="draft">Draft — work in progress</option>
-            </select>
-          </div>
+          <Select label="Visibility" {...register('visibility')}>
+            <option value="public">Public — visible to everyone</option>
+            <option value="private">Private — only you</option>
+            <option value="draft">Draft — work in progress</option>
+          </Select>
 
           {formError && <p className="text-sm text-red-400">{formError}</p>}
 

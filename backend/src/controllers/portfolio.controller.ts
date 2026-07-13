@@ -2,7 +2,7 @@ import type { Request, Response } from 'express';
 import { portfolioProjectService } from '@services/portfolio-project.service';
 import { portfolioMediaService } from '@services/portfolio-media.service';
 import { ApiResponse } from '@utils/ApiResponse';
-import { ApiError } from '@utils/ApiError';
+import { requireUserId } from '@utils/request-context';
 import type {
   CreateProjectDto,
   ListPublicProjectsQueryDto,
@@ -10,13 +10,6 @@ import type {
   SetThumbnailDto,
   UpdateProjectDto,
 } from '@validators/portfolio.dto';
-
-function requireUserId(req: Request): string {
-  if (!req.user) {
-    throw ApiError.unauthorized('Authentication required');
-  }
-  return req.user.id;
-}
 
 export async function createProject(req: Request, res: Response): Promise<void> {
   const userId = requireUserId(req);

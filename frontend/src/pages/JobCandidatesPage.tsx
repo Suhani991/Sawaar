@@ -5,6 +5,7 @@ import { talentMatchApi } from '@/api/talentmatch.api';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
+import { Select } from '@components/ui/Select';
 import { Spinner } from '@components/ui/Spinner';
 import { CandidateCard } from '@components/talentmatch/CandidateCard';
 import { getApiErrorMessage } from '@utils/apiError';
@@ -140,31 +141,27 @@ export function JobCandidatesPage() {
             onChange={(event) => setMinScore(event.target.value)}
           />
         </div>
-        <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-medium text-ivory-200">Interview priority</label>
-          <select
-            className="rounded-lg border border-obsidian-500 bg-obsidian-800/80 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500"
-            value={priority}
-            onChange={(event) => setPriority(event.target.value as InterviewPriority | '')}
-          >
-            <option value="">Any</option>
-            <option value="high">High</option>
-            <option value="medium">Medium</option>
-            <option value="low">Low</option>
-          </select>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-medium text-ivory-200">Sort by</label>
-          <select
-            className="rounded-lg border border-obsidian-500 bg-obsidian-800/80 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500"
-            value={sort}
-            onChange={(event) => setSort(event.target.value as SortOption)}
-          >
-            <option value="score">Score</option>
-            <option value="rank">Rank</option>
-            <option value="computedAt">Recently computed</option>
-          </select>
-        </div>
+        <Select
+          label="Interview priority"
+          name="interviewPriority"
+          value={priority}
+          onChange={(event) => setPriority(event.target.value as InterviewPriority | '')}
+        >
+          <option value="">Any</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </Select>
+        <Select
+          label="Sort by"
+          name="sort"
+          value={sort}
+          onChange={(event) => setSort(event.target.value as SortOption)}
+        >
+          <option value="score">Score</option>
+          <option value="rank">Rank</option>
+          <option value="computedAt">Recently computed</option>
+        </Select>
       </div>
 
       <div className="mt-6 flex flex-col gap-4">

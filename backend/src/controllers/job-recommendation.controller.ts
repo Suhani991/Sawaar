@@ -1,15 +1,8 @@
 import type { Request, Response } from 'express';
 import { talentMatchService } from '@services/talentmatch.service';
 import { ApiResponse } from '@utils/ApiResponse';
-import { ApiError } from '@utils/ApiError';
+import { requireUserId } from '@utils/request-context';
 import type { ListRecommendationsQueryDto } from '@validators/job-recommendation.dto';
-
-function requireUserId(req: Request): string {
-  if (!req.user) {
-    throw ApiError.unauthorized('Authentication required');
-  }
-  return req.user.id;
-}
 
 export async function generateRecommendations(req: Request, res: Response): Promise<void> {
   const recruiterId = requireUserId(req);

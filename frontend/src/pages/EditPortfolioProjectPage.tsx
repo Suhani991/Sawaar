@@ -6,6 +6,7 @@ import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
 import { TextArea } from '@components/ui/TextArea';
 import { Card } from '@components/ui/Card';
+import { Select } from '@components/ui/Select';
 import { Spinner } from '@components/ui/Spinner';
 import { Badge } from '@components/ui/Badge';
 import { MediaUpload } from '@components/portfolio/MediaUpload';
@@ -162,17 +163,11 @@ export function EditPortfolioProjectPage() {
           <TextArea label="Design process" {...register('designProcess')} />
           <Input label="Materials used (comma-separated)" {...register('materialsUsed')} />
 
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-ivory-200">Visibility</label>
-            <select
-              className="rounded-lg border border-obsidian-500 bg-obsidian-800/80 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500"
-              {...register('visibility')}
-            >
-              <option value="public">Public</option>
-              <option value="private">Private</option>
-              <option value="draft">Draft</option>
-            </select>
-          </div>
+          <Select label="Visibility" {...register('visibility')}>
+            <option value="public">Public</option>
+            <option value="private">Private</option>
+            <option value="draft">Draft</option>
+          </Select>
 
           {actionError && <p className="text-sm text-red-400">{actionError}</p>}
 

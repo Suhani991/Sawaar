@@ -88,7 +88,11 @@ const aiImageAnalysisSchema = new Schema<IAIImageAnalysis>(
 );
 
 aiImageAnalysisSchema.index({ projectId: 1 });
-aiImageAnalysisSchema.index({ ownerId: 1 });
+// Compound, not two single-field indexes: TrendPulse's hot path
+// (findCompletedByOwner) filters on BOTH ownerId and status, and this index's
+// {ownerId} prefix still serves any owner-only query — so a separate
+// { ownerId: 1 } would be redundant write cost for no read benefit.
+aiImageAnalysisSchema.index({ ownerId: 1, status: 1 });
 aiImageAnalysisSchema.index({ status: 1 });
 aiImageAnalysisSchema.index({ garmentType: 1 });
 aiImageAnalysisSchema.index({ style: 1 });

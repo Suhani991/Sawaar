@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { commaSeparatedList } from '@utils/query-parsing';
-import { objectIdSchema } from '@validators/shared.dto';
+import { objectIdSchema, paginationQueryFields } from '@validators/shared.dto';
 
 /** .strict() prevents a client from setting service-managed fields (mediaCount, aggregateAiTags, likesCount, ...). */
 export const createProjectSchema = z
@@ -30,14 +30,12 @@ export const listPublicProjectsQuerySchema = z.object({
     .string()
     .regex(/^[a-z0-9_]{3,30}$/)
     .optional(),
-  page: z.coerce.number().int().positive().optional(),
-  limit: z.coerce.number().int().positive().max(100).optional(),
+  ...paginationQueryFields,
 });
 export type ListPublicProjectsQueryDto = z.infer<typeof listPublicProjectsQuerySchema>;
 
 export const listMyProjectsQuerySchema = z.object({
-  page: z.coerce.number().int().positive().optional(),
-  limit: z.coerce.number().int().positive().max(100).optional(),
+  ...paginationQueryFields,
 });
 
 export const projectIdParamSchema = z.object({

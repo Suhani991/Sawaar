@@ -1,14 +1,7 @@
 import type { Request, Response } from 'express';
 import { aiAnalysisService } from '@services/ai-analysis.service';
 import { ApiResponse } from '@utils/ApiResponse';
-import { ApiError } from '@utils/ApiError';
-
-function requireUserId(req: Request): string {
-  if (!req.user) {
-    throw ApiError.unauthorized('Authentication required');
-  }
-  return req.user.id;
-}
+import { requireUserId } from '@utils/request-context';
 
 export async function getAnalysis(req: Request, res: Response): Promise<void> {
   const { mediaId } = req.validated?.params as { mediaId: string };

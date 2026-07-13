@@ -1,19 +1,13 @@
 import type { Request, Response } from 'express';
 import { profileService } from '@services/profile.service';
 import { ApiResponse } from '@utils/ApiResponse';
+import { requireUserId } from '@utils/request-context';
 import { ApiError } from '@utils/ApiError';
 import type {
   CreateProfileDto,
   SearchProfilesQueryDto,
   UpdateProfileDto,
 } from '@validators/profile.dto';
-
-function requireUserId(req: Request): string {
-  if (!req.user) {
-    throw ApiError.unauthorized('Authentication required');
-  }
-  return req.user.id;
-}
 
 export async function createProfile(req: Request, res: Response): Promise<void> {
   const userId = requireUserId(req);

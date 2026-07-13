@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'vitest';
+import { TREND_FACTOR_WEIGHTS } from '@sawaar/shared';
 import { computeTrendScore, trendBand, type PortfolioSignals } from '@services/trendpulse/scoring';
 import { TREND_REFERENCE_V1 } from '@services/ai/trendpulse/trend-reference-data';
+
+describe('TREND_FACTOR_WEIGHTS', () => {
+  it('sums to exactly 100 — the invariant the whole 0-100 score depends on', () => {
+    const total = Object.values(TREND_FACTOR_WEIGHTS).reduce((sum, w) => sum + w, 0);
+    expect(total).toBe(100);
+  });
+});
 
 function signal(label: string, count = 1) {
   return { label, count };

@@ -2,14 +2,7 @@ import type { Request, Response } from 'express';
 import { trendPulseService } from '@services/trendpulse.service';
 import { trendDatasetService } from '@services/trend-dataset.service';
 import { ApiResponse } from '@utils/ApiResponse';
-import { ApiError } from '@utils/ApiError';
-
-function requireUserId(req: Request): string {
-  if (!req.user) {
-    throw ApiError.unauthorized('Authentication required');
-  }
-  return req.user.id;
-}
+import { requireUserId } from '@utils/request-context';
 
 export async function analyzePortfolio(req: Request, res: Response): Promise<void> {
   const ownerId = requireUserId(req);

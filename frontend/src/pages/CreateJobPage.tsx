@@ -8,6 +8,7 @@ import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
 import { TextArea } from '@components/ui/TextArea';
 import { Card } from '@components/ui/Card';
+import { Select } from '@components/ui/Select';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import { parseCommaList } from '@utils/parseCommaList';
@@ -98,30 +99,18 @@ export function CreateJobPage() {
           />
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-ivory-200">Experience level</label>
-              <select
-                className="rounded-lg border border-obsidian-500 bg-obsidian-800/80 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500"
-                {...register('experienceLevel')}
-              >
-                <option value="">Any</option>
-                <option value="entry">Entry</option>
-                <option value="mid">Mid</option>
-                <option value="senior">Senior</option>
-              </select>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-ivory-200">Employment type</label>
-              <select
-                className="rounded-lg border border-obsidian-500 bg-obsidian-800/80 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500"
-                {...register('type')}
-              >
-                <option value="full-time">Full-time</option>
-                <option value="part-time">Part-time</option>
-                <option value="freelance">Freelance</option>
-                <option value="internship">Internship</option>
-              </select>
-            </div>
+            <Select label="Experience level" {...register('experienceLevel')}>
+              <option value="">Any</option>
+              <option value="entry">Entry</option>
+              <option value="mid">Mid</option>
+              <option value="senior">Senior</option>
+            </Select>
+            <Select label="Employment type" {...register('type')}>
+              <option value="full-time">Full-time</option>
+              <option value="part-time">Part-time</option>
+              <option value="freelance">Freelance</option>
+              <option value="internship">Internship</option>
+            </Select>
           </div>
 
           <div className="grid grid-cols-2 items-end gap-4">

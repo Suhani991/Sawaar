@@ -1,4 +1,15 @@
-export type UserRole = 'designer' | 'recruiter' | 'admin';
+import type { UserRole as SharedUserRole } from '@sawaar/shared';
+
+/**
+ * Derived from the shared enum's values rather than hand-written, so the two can
+ * never drift (it was independently re-declared as a string union before this).
+ *
+ * A template-literal type over the string enum yields the union of its values —
+ * 'designer' | 'recruiter' | 'admin' — which keeps plain string literals
+ * assignable at call sites (`roles={['designer']}`) where the nominal enum type
+ * itself would not be.
+ */
+export type UserRole = `${SharedUserRole}`;
 
 export interface AuthUser {
   id: string;

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { objectIdSchema } from '@validators/shared.dto';
+import { objectIdSchema, paginationQueryFields } from '@validators/shared.dto';
 
 const locationSchema = z
   .object({
@@ -46,14 +46,12 @@ export const listPublicJobsQuerySchema = z.object({
   type: z.enum(['full-time', 'part-time', 'freelance', 'internship']).optional(),
   city: z.string().max(100).optional(),
   remote: z.coerce.boolean().optional(),
-  page: z.coerce.number().int().positive().optional(),
-  limit: z.coerce.number().int().positive().max(100).optional(),
+  ...paginationQueryFields,
 });
 export type ListPublicJobsQueryDto = z.infer<typeof listPublicJobsQuerySchema>;
 
 export const listMyJobsQuerySchema = z.object({
-  page: z.coerce.number().int().positive().optional(),
-  limit: z.coerce.number().int().positive().max(100).optional(),
+  ...paginationQueryFields,
 });
 
 export const jobIdParamSchema = z.object({
