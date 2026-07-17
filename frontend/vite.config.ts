@@ -28,6 +28,15 @@ export default defineConfig({
   server: {
     port: 5173,
   },
+  optimizeDeps: {
+    // @sawaar/shared is a symlinked npm-workspace package, so Vite serves its
+    // CommonJS build raw via /@fs/ instead of pre-bundling it — and its dev-serve
+    // CJS→ESM interop fails to statically detect names re-exported through
+    // TypeScript's nested `__exportStar` helper (index.js -> constants/trend-weights.js),
+    // throwing "does not provide an export named ..." at runtime. Forcing it through
+    // esbuild's dependency optimizer (which handles this correctly) fixes it.
+    include: ['@sawaar/shared'],
+  },
   test: {
     environment: 'jsdom',
     globals: false,
