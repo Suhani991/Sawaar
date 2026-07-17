@@ -66,6 +66,8 @@ export interface IProfileRepository {
   setPhoto(userId: string, url: string | null, publicId: string | null): Promise<void>;
   setCover(userId: string, url: string | null, publicId: string | null): Promise<void>;
   incrementPortfolioProjectsCount(userId: string, delta: number): Promise<void>;
+  incrementFollowersCount(userId: string, delta: number): Promise<void>;
+  incrementFollowingCount(userId: string, delta: number): Promise<void>;
   search(
     filters: ProfileSearchFilters,
     pagination: NormalizedPagination,

@@ -59,6 +59,14 @@ export class ProfileRepository implements IProfileRepository {
     await ProfileModel.updateOne({ userId }, { $inc: { portfolioProjectsCount: delta } });
   }
 
+  async incrementFollowersCount(userId: string, delta: number): Promise<void> {
+    await ProfileModel.updateOne({ userId }, { $inc: { followersCount: delta } });
+  }
+
+  async incrementFollowingCount(userId: string, delta: number): Promise<void> {
+    await ProfileModel.updateOne({ userId }, { $inc: { followingCount: delta } });
+  }
+
   async search(
     filters: ProfileSearchFilters,
     pagination: NormalizedPagination,

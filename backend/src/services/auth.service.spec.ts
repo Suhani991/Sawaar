@@ -40,6 +40,8 @@ function createMockProfileRepo(overrides: Partial<IProfileRepository> = {}): IPr
     setPhoto: vi.fn(),
     setCover: vi.fn(),
     incrementPortfolioProjectsCount: vi.fn(),
+    incrementFollowersCount: vi.fn(),
+    incrementFollowingCount: vi.fn(),
     search: vi.fn(),
     findCandidatesBySkills: vi.fn(),
     findByUserIds: vi.fn(),

@@ -112,3 +112,35 @@ export const mentorRateLimiter = rateLimit({
     message: 'Too many Style Mentor requests, please try again later.',
   },
 });
+
+/**
+ * Post creation can carry Cloudinary media uploads just like portfolio media —
+ * same bound as uploadRateLimiter, kept as its own export so the Community
+ * Feed's limit can be tuned independently as usage patterns emerge.
+ */
+export const postCreateRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many posts created, please try again later.',
+  },
+});
+
+/**
+ * Like/bookmark/follow toggles and comments are cheap single-document writes,
+ * but still bounded against a scripted engagement-farming loop — much looser
+ * than upload/AI limiters since there's no external API cost per call.
+ */
+export const engagementRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 300,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many requests, please slow down.',
+  },
+});

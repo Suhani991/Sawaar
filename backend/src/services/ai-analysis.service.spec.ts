@@ -51,6 +51,7 @@ function createMockProjectRepo(
     updateById: vi.fn(),
     deleteById: vi.fn(),
     incrementMediaCount: vi.fn(),
+    incrementEngagementCount: vi.fn(),
     setThumbnail: vi.fn(),
     updateAggregateAiTags: vi.fn(),
     updateLatestTrendScore: vi.fn(),

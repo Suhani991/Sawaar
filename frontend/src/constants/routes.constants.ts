@@ -24,4 +24,6 @@ export const ROUTES = {
 
   TRENDS: '/trends',
   MENTOR: '/mentor',
+
+  FEED: '/feed',
 } as const;

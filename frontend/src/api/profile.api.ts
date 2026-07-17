@@ -52,6 +52,12 @@ export const profileApi = {
     return data.data;
   },
 
+  /** Used by the Community Feed to resolve a post/comment author's display name and photo from their userId. */
+  async getPublicProfileById(userId: string): Promise<PublicProfile> {
+    const { data } = await axiosClient.get<ApiSuccessResponse<PublicProfile>>(`/profiles/${userId}`);
+    return data.data;
+  },
+
   async searchProfiles(query: ProfileSearchQuery): Promise<PaginatedResult<PublicProfile>> {
     const { data } = await axiosClient.get<ApiSuccessResponse<PaginatedResult<PublicProfile>>>(
       '/profiles/search',

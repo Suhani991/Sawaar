@@ -41,6 +41,16 @@ export interface IPortfolioProjectRepository {
   updateById(id: string, input: UpdateProjectInput): Promise<PortfolioProjectDocument | null>;
   deleteById(id: string): Promise<void>;
   incrementMediaCount(id: string, delta: number): Promise<void>;
+  /**
+   * likesCount/commentsCount/bookmarksCount existed on the model as placeholder
+   * counters since Epic 2 (docs/BACKEND_SPEC.md § 1.3) — never incremented until
+   * the Community Feed's polymorphic Like/Comment/Bookmark now exist to drive them.
+   */
+  incrementEngagementCount(
+    id: string,
+    field: 'likesCount' | 'commentsCount' | 'bookmarksCount',
+    delta: number,
+  ): Promise<void>;
   setThumbnail(id: string, mediaId: string | null, thumbnailUrl: string | null): Promise<void>;
   updateAggregateAiTags(id: string, tags: IAggregateAiTags): Promise<void>;
   /**

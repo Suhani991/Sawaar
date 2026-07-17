@@ -37,6 +37,14 @@ export class PortfolioProjectRepository implements IPortfolioProjectRepository {
     await PortfolioProjectModel.updateOne({ _id: id }, { $inc: { mediaCount: delta } });
   }
 
+  async incrementEngagementCount(
+    id: string,
+    field: 'likesCount' | 'commentsCount' | 'bookmarksCount',
+    delta: number,
+  ): Promise<void> {
+    await PortfolioProjectModel.updateOne({ _id: id }, { $inc: { [field]: delta } });
+  }
+
   async setThumbnail(
     id: string,
     mediaId: string | null,

@@ -7,6 +7,11 @@ import jobRoutes from '@routes/job.routes';
 import { recommendationByIdRouter } from '@routes/job-recommendation.routes';
 import trendRoutes from '@routes/trend.routes';
 import mentorRoutes from '@routes/mentor.routes';
+import postRoutes from '@routes/post.routes';
+import commentRoutes from '@routes/comment.routes';
+import followRoutes from '@routes/follow.routes';
+import bookmarkRoutes from '@routes/bookmark.routes';
+import reportRoutes from '@routes/report.routes';
 
 /**
  * Aggregates every module's route file under the API prefix mounted in app.ts.
@@ -24,5 +29,10 @@ router.use('/jobs', jobRoutes);
 router.use('/job-recommendations', recommendationByIdRouter);
 router.use('/trends', trendRoutes);
 router.use('/mentor', mentorRoutes);
+router.use('/posts', postRoutes);
+router.use('/comments', commentRoutes);
+router.use('/follows', followRoutes);
+router.use('/bookmarks', bookmarkRoutes);
+router.use('/reports', reportRoutes);
 
 export default router;

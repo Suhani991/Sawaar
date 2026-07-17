@@ -5,7 +5,7 @@ import { authGuard } from '@middleware/authGuard';
 import { optionalAuth } from '@middleware/optionalAuth';
 import { permissionGuard } from '@middleware/permissionGuard';
 import { uploadPortfolioMedia, uploadSingleMedia } from '@middleware/upload';
-import { uploadRateLimiter, aiRetryRateLimiter } from '@middleware/rateLimiter';
+import { uploadRateLimiter, aiRetryRateLimiter, engagementRateLimiter } from '@middleware/rateLimiter';
 import {
   createProjectSchema,
   listMyProjectsQuerySchema,
@@ -16,11 +16,23 @@ import {
   setThumbnailSchema,
   updateProjectSchema,
 } from '@validators/portfolio.dto';
+import { createCommentSchema, commentFeedQuerySchema, targetIdParamSchema } from '@validators/interaction.dto';
 import * as portfolioController from '@controllers/portfolio.controller';
 import * as mediaController from '@controllers/media.controller';
 import * as aiAnalysisController from '@controllers/ai-analysis.controller';
+import {
+  createCreateCommentHandler,
+  createListCommentsHandler,
+  createToggleBookmarkHandler,
+  createToggleLikeHandler,
+} from '@controllers/interaction.controller';
 
 const router = Router();
+
+const toggleProjectLike = createToggleLikeHandler('portfolioProject');
+const toggleProjectBookmark = createToggleBookmarkHandler('portfolioProject');
+const createProjectComment = createCreateCommentHandler('portfolioProject');
+const listProjectComments = createListCommentsHandler('portfolioProject');
 
 router.post(
   '/',
@@ -90,6 +102,38 @@ router.patch(
   validateRequest(projectIdParamSchema, 'params'),
   validateRequest(reorderMediaSchema, 'body'),
   asyncHandler(portfolioController.reorderMedia),
+);
+
+router.post(
+  '/:id/like',
+  authGuard,
+  engagementRateLimiter,
+  validateRequest(targetIdParamSchema, 'params'),
+  asyncHandler(toggleProjectLike),
+);
+
+router.post(
+  '/:id/bookmark',
+  authGuard,
+  engagementRateLimiter,
+  validateRequest(targetIdParamSchema, 'params'),
+  asyncHandler(toggleProjectBookmark),
+);
+
+router.get(
+  '/:id/comments',
+  validateRequest(targetIdParamSchema, 'params'),
+  validateRequest(commentFeedQuerySchema, 'query'),
+  asyncHandler(listProjectComments),
+);
+
+router.post(
+  '/:id/comments',
+  authGuard,
+  engagementRateLimiter,
+  validateRequest(targetIdParamSchema, 'params'),
+  validateRequest(createCommentSchema, 'body'),
+  asyncHandler(createProjectComment),
 );
 
 export default router;

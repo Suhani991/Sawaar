@@ -18,3 +18,15 @@ export const paginationQueryFields = {
   page: z.coerce.number().int().positive().optional(),
   limit: z.coerce.number().int().positive().max(100).optional(),
 };
+
+/**
+ * The `cursor`/`limit` pair every cursor-paginated feed endpoint accepts —
+ * the Community Feed's additive pagination style alongside the offset-based
+ * `paginationQueryFields` above (see utils/cursor-pagination.ts). `cursor` is
+ * an opaque encoded string, validated for shape only; `decodeCursor` is what
+ * actually rejects a malformed one.
+ */
+export const cursorPaginationQueryFields = {
+  cursor: z.string().min(1).optional(),
+  limit: z.coerce.number().int().positive().max(50).optional(),
+};
