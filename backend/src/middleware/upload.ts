@@ -2,9 +2,12 @@ import multer, { type FileFilterCallback } from 'multer';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import { ApiError } from '@utils/ApiError';
 import {
+  ALLOWED_DOCUMENT_MIME_TYPES,
   ALLOWED_IMAGE_MIME_TYPES,
   ALLOWED_RESUME_MIME_TYPES,
   ALLOWED_VIDEO_MIME_TYPES,
+  MAX_ATTACHMENTS_PER_UPLOAD,
+  MAX_ATTACHMENT_SIZE_BYTES,
   MAX_MEDIA_FILES_PER_UPLOAD,
   MAX_RESUME_SIZE_BYTES,
   MAX_VIDEO_SIZE_BYTES,
@@ -32,6 +35,26 @@ const resumeUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: MAX_RESUME_SIZE_BYTES, files: 1 },
   fileFilter: resumeFileFilter,
+});
+
+const ALLOWED_ATTACHMENT_MIME_TYPES: readonly string[] = [
+  ...ALLOWED_IMAGE_MIME_TYPES,
+  ...ALLOWED_VIDEO_MIME_TYPES,
+  ...ALLOWED_DOCUMENT_MIME_TYPES,
+];
+
+function attachmentFileFilter(_req: Request, file: Express.Multer.File, callback: FileFilterCallback): void {
+  if (!ALLOWED_ATTACHMENT_MIME_TYPES.includes(file.mimetype)) {
+    callback(new Error(`Unsupported file type "${file.mimetype}". Allowed: ${ALLOWED_ATTACHMENT_MIME_TYPES.join(', ')}`));
+    return;
+  }
+  callback(null, true);
+}
+
+const attachmentUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_ATTACHMENT_SIZE_BYTES, files: MAX_ATTACHMENTS_PER_UPLOAD },
+  fileFilter: attachmentFileFilter,
 });
 
 const baseUpload = multer({
@@ -75,3 +98,14 @@ export const uploadSingleMedia = wrap(baseUpload.single('file'));
 
 /** Single PDF field named "resume" — job application resume upload (Sprint 10). */
 export const uploadResume = wrap(resumeUpload.single('resume'));
+
+/** Multiple image/video/document files field named "files" — task attachment upload (Sprint 11). */
+export const uploadTaskAttachments = wrap(attachmentUpload.array('files', MAX_ATTACHMENTS_PER_UPLOAD));
+
+/** Collaboration create/update — an optional single "moodBoard" image plus up to 10 "referenceImages". */
+export const uploadCollaborationMedia = wrap(
+  baseUpload.fields([
+    { name: 'moodBoard', maxCount: 1 },
+    { name: 'referenceImages', maxCount: MAX_MEDIA_FILES_PER_UPLOAD },
+  ]),
+);

@@ -14,6 +14,9 @@ import bookmarkRoutes from '@routes/bookmark.routes';
 import reportRoutes from '@routes/report.routes';
 import { applicationByIdRouter } from '@routes/job-application.routes';
 import recruiterRoutes from '@routes/recruiter.routes';
+import collaborationRoutes from '@routes/collaboration.routes';
+import { invitationByIdRouter } from '@routes/collaboration-invitation.routes';
+import { taskByIdRouter, taskCommentByIdRouter, taskAttachmentByIdRouter } from '@routes/task.routes';
 
 /**
  * Aggregates every module's route file under the API prefix mounted in app.ts.
@@ -38,5 +41,10 @@ router.use('/bookmarks', bookmarkRoutes);
 router.use('/reports', reportRoutes);
 router.use('/applications', applicationByIdRouter);
 router.use('/recruiter', recruiterRoutes);
+router.use('/collaborations', collaborationRoutes);
+router.use('/invitations', invitationByIdRouter);
+router.use('/tasks', taskByIdRouter);
+router.use('/task-comments', taskCommentByIdRouter);
+router.use('/task-attachments', taskAttachmentByIdRouter);
 
 export default router;

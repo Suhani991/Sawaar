@@ -1,0 +1,176 @@
+import { useEffect, useState } from 'react';
+import { collaborationInvitationApi } from '@/api/collaboration-invitation.api';
+import { profileApi } from '@/api/profile.api';
+import { Badge } from '@components/ui/Badge';
+import { Button } from '@components/ui/Button';
+import { Card } from '@components/ui/Card';
+import { Input } from '@components/ui/Input';
+import { Select } from '@components/ui/Select';
+import { getApiErrorMessage } from '@utils/apiError';
+import { INVITABLE_ROLES, COLLABORATION_ROLE_LABELS, type CollaborationRole } from '@/types/collaboration.types';
+import type { Invitation } from '@/types/collaboration-invitation.types';
+import type { PublicProfile } from '@/types/profile.types';
+
+const STATUS_TONE: Record<string, 'gold' | 'neutral' | 'success' | 'danger'> = {
+  pending: 'gold',
+  accepted: 'success',
+  rejected: 'danger',
+  withdrawn: 'neutral',
+};
+
+interface InvitationPanelProps {
+  collaborationId: string;
+  canManage: boolean;
+}
+
+export function InvitationPanel({ collaborationId, canManage }: InvitationPanelProps) {
+  const [invitations, setInvitations] = useState<Invitation[]>([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<PublicProfile[]>([]);
+  const [selectedInviteeId, setSelectedInviteeId] = useState('');
+  const [role, setRole] = useState<CollaborationRole>('designer');
+  const [message, setMessage] = useState('');
+  const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!canManage) return;
+    collaborationInvitationApi
+      .listCollaborationInvitations(collaborationId)
+      .then(setInvitations)
+      .catch(() => {
+        // Non-fatal — the send form still works even if the panel history fails to load.
+      });
+  }, [collaborationId, canManage]);
+
+  useEffect(() => {
+    if (!searchQuery.trim() || !canManage) {
+      setSearchResults([]);
+      return;
+    }
+    const timeout = setTimeout(() => {
+      profileApi
+        .searchProfiles({ q: searchQuery, limit: 5 })
+        .then((result) => setSearchResults(result.items))
+        .catch(() => setSearchResults([]));
+    }, 300);
+    return () => clearTimeout(timeout);
+  }, [searchQuery, canManage]);
+
+  async function handleSend(): Promise<void> {
+    if (!selectedInviteeId) {
+      setError('Search for and select a designer to invite.');
+      return;
+    }
+    setIsSending(true);
+    setError(null);
+    try {
+      const invitation = await collaborationInvitationApi.sendInvitation(collaborationId, {
+        inviteeId: selectedInviteeId,
+        role,
+        message: message.trim() || undefined,
+      });
+      setInvitations((current) => [invitation, ...current]);
+      setSelectedInviteeId('');
+      setSearchQuery('');
+      setMessage('');
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Could not send the invitation.'));
+    } finally {
+      setIsSending(false);
+    }
+  }
+
+  async function handleWithdraw(invitationId: string): Promise<void> {
+    try {
+      await collaborationInvitationApi.withdrawInvitation(invitationId);
+      setInvitations((current) =>
+        current.map((invitation) =>
+          invitation.id === invitationId ? { ...invitation, status: 'withdrawn' } : invitation,
+        ),
+      );
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Could not withdraw the invitation.'));
+    }
+  }
+
+  if (!canManage) {
+    return <p className="text-sm text-ivory-500">Only the project owner or a co-owner can manage invitations.</p>;
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Card>
+        <h3 className="font-display text-base text-ivory-50">Invite a Designer</h3>
+        <div className="mt-3 flex flex-col gap-3">
+          <Input
+            placeholder="Search by name or username…"
+            value={searchQuery}
+            onChange={(event) => {
+              setSearchQuery(event.target.value);
+              setSelectedInviteeId('');
+            }}
+          />
+          {searchResults.length > 0 && !selectedInviteeId && (
+            <div className="flex flex-col gap-1 rounded-lg border border-obsidian-600/60 p-2">
+              {searchResults.map((profile) => (
+                <button
+                  key={profile.userId}
+                  type="button"
+                  onClick={() => {
+                    setSelectedInviteeId(profile.userId);
+                    setSearchQuery(profile.displayName);
+                  }}
+                  className="rounded px-2 py-1 text-left text-sm text-ivory-200 hover:bg-obsidian-700"
+                >
+                  {profile.displayName} <span className="text-ivory-500">@{profile.username}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          <Select label="Role" value={role} onChange={(event) => setRole(event.target.value as CollaborationRole)}>
+            {INVITABLE_ROLES.map((r) => (
+              <option key={r} value={r}>
+                {COLLABORATION_ROLE_LABELS[r]}
+              </option>
+            ))}
+          </Select>
+          <Input placeholder="Optional message" value={message} onChange={(event) => setMessage(event.target.value)} />
+          {error && <p className="text-sm text-red-400">{error}</p>}
+          <Button onClick={handleSend} isLoading={isSending} disabled={!selectedInviteeId}>
+            Send Invitation
+          </Button>
+        </div>
+      </Card>
+
+      <div>
+        <h3 className="font-display text-base text-ivory-50">Invitations</h3>
+        {invitations.length === 0 ? (
+          <p className="mt-2 text-sm text-ivory-500">No invitations sent yet.</p>
+        ) : (
+          <ul className="mt-2 flex flex-col gap-2">
+            {invitations.map((invitation) => (
+              <li key={invitation.id} className="flex items-center justify-between rounded-lg bg-obsidian-800/50 px-3 py-2 text-sm">
+                <span className="text-ivory-200">
+                  {invitation.invitee.displayName} — {COLLABORATION_ROLE_LABELS[invitation.role]}
+                </span>
+                <div className="flex items-center gap-2">
+                  <Badge tone={STATUS_TONE[invitation.status]}>{invitation.status}</Badge>
+                  {invitation.status === 'pending' && (
+                    <button
+                      type="button"
+                      onClick={() => handleWithdraw(invitation.id)}
+                      className="text-xs text-ivory-500 hover:text-red-400"
+                    >
+                      Withdraw
+                    </button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}

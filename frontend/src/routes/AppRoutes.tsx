@@ -25,6 +25,11 @@ import { RecruiterDashboardPage } from '@pages/RecruiterDashboardPage';
 import { TrendDashboardPage } from '@pages/TrendDashboardPage';
 import { MentorDashboardPage } from '@pages/MentorDashboardPage';
 import { FeedPage } from '@pages/FeedPage';
+import { CollaborationsBoardPage } from '@pages/CollaborationsBoardPage';
+import { CreateCollaborationPage } from '@pages/CreateCollaborationPage';
+import { MyCollaborationsPage } from '@pages/MyCollaborationsPage';
+import { CollaborationDetailPage } from '@pages/CollaborationDetailPage';
+import { MyInvitationsPage } from '@pages/MyInvitationsPage';
 import { ProtectedRoute } from '@routes/ProtectedRoute';
 import { ROUTES } from '@constants/routes.constants';
 
@@ -181,6 +186,33 @@ export function AppRoutes() {
             </ProtectedRoute>
           }
         />
+
+        <Route
+          path={ROUTES.COLLABORATION_NEW}
+          element={
+            <ProtectedRoute roles={['designer']}>
+              <CreateCollaborationPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={ROUTES.COLLABORATIONS_MY}
+          element={
+            <ProtectedRoute>
+              <MyCollaborationsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={ROUTES.MY_INVITATIONS}
+          element={
+            <ProtectedRoute>
+              <MyInvitationsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path={ROUTES.COLLABORATIONS_BROWSE} element={<CollaborationsBoardPage />} />
+        <Route path="/collaborations/:id" element={<CollaborationDetailPage />} />
 
         <Route path="*" element={<NotFoundPage />} />
       </Route>

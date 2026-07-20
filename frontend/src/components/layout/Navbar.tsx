@@ -57,6 +57,9 @@ export function Navbar() {
                   <Link to={ROUTES.MENTOR} className="text-sm text-ivory-200 hover:text-gold-400">
                     Mentor
                   </Link>
+                  <Link to={ROUTES.COLLABORATIONS_BROWSE} className="text-sm text-ivory-200 hover:text-gold-400">
+                    Collaborate
+                  </Link>
                 </>
               )}
               <Link to={ROUTES.PROFILE_ME} className="text-sm text-ivory-200 hover:text-gold-400">

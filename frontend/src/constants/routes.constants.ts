@@ -35,4 +35,10 @@ export const ROUTES = {
   MENTOR: '/mentor',
 
   FEED: '/feed',
+
+  COLLABORATIONS_BROWSE: '/collaborations',
+  COLLABORATIONS_MY: '/collaborations/mine',
+  COLLABORATION_NEW: '/collaborations/new',
+  COLLABORATION_DETAIL: (id: string) => `/collaborations/${id}`,
+  MY_INVITATIONS: '/invitations/me',
 } as const;

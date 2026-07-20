@@ -20,7 +20,10 @@ function createMockJobRepo(overrides: Partial<IJobRepository> = {}): IJobReposit
     updateById: vi.fn(),
     deleteById: vi.fn(),
     listByRecruiter: vi.fn(),
+    listAllByRecruiter: vi.fn().mockResolvedValue([]),
     listPublic: vi.fn(),
+    incrementCount: vi.fn(),
+    setStatus: vi.fn(),
     ...overrides,
   };
 }
@@ -92,6 +95,7 @@ function createMockRecommendationRepo(
     upsert: vi.fn().mockImplementation((input) => ({ id: 'rec-1', ...input })),
     findById: vi.fn(),
     existsFreshByJob: vi.fn().mockResolvedValue(false),
+    countFreshByJobs: vi.fn().mockResolvedValue(0),
     listByJob: vi.fn().mockResolvedValue({ items: [], totalItems: 0 }),
     ...overrides,
   };

@@ -3,7 +3,7 @@ import type { JobDocument } from '@models/job.model';
 import type { IScoreBreakdown, InterviewPriority, JobRecommendationDocument } from '@models/job-recommendation.model';
 import type { PortfolioProjectDocument } from '@models/portfolio-project.model';
 import type { IJobRepository } from '@interfaces/job-repository.interface';
-import type { CandidateProfile, IProfileRepository } from '@interfaces/profile-repository.interface';
+import type { IProfileRepository } from '@interfaces/profile-repository.interface';
 import type { IPortfolioProjectRepository } from '@interfaces/portfolio-project-repository.interface';
 import type { IUserRepository } from '@interfaces/user-repository.interface';
 import type {
@@ -21,9 +21,10 @@ import { geminiExplanationService } from '@services/ai/talentmatch/gemini-explan
 import {
   computeDeterministicScore,
   interviewPriorityFromScore,
-  type ScoringDesignerInput,
   type ScoringJobInput,
 } from '@services/talentmatch/scoring';
+import { buildScoringDesignerInput } from '@services/talentmatch/designer-input';
+import { enrichDesigners, UNKNOWN_DESIGNER, type DesignerSummary } from '@services/designer-summary';
 import { mapWithConcurrency } from '@utils/concurrency';
 import { assertOwnership } from '@services/validation.service';
 import { ApiError } from '@utils/ApiError';
@@ -36,22 +37,6 @@ const MAX_CANDIDATES_PER_GENERATION = 50;
 const AI_CONCURRENCY = 5;
 const RECOMMENDATION_TTL_DAYS = 14;
 const ADJUSTMENT_CLAMP_DELTA = 8;
-
-const UNKNOWN_DESIGNER: DesignerSummary = {
-  userId: '',
-  username: '',
-  displayName: 'Unknown designer',
-  headline: null,
-  photoUrl: null,
-};
-
-export interface DesignerSummary {
-  userId: string;
-  username: string;
-  displayName: string;
-  headline: string | null;
-  photoUrl: string | null;
-}
 
 export interface TopProjectSummary {
   id: string;
@@ -154,48 +139,6 @@ function buildFallbackExplanation(
   }
   reasons.push(`Portfolio strength: ${portfolioStrength}/100.`);
   return { summary, reasons };
-}
-
-function buildScoringDesignerInput(
-  candidate: CandidateProfile,
-  projects: PortfolioProjectDocument[],
-): ScoringDesignerInput {
-  const categories = new Set<string>();
-  const keywords = new Set<string>();
-  let trendSum = 0;
-  let trendCount = 0;
-  let mediaCount = 0;
-  let engagementScore = 0;
-
-  for (const project of projects) {
-    if (project.category) {
-      categories.add(project.category);
-    }
-    for (const keyword of project.aggregateAiTags.keywords) keywords.add(keyword);
-    for (const keyword of project.aggregateAiTags.garmentTypes) keywords.add(keyword);
-    for (const keyword of project.aggregateAiTags.styles) keywords.add(keyword);
-    for (const keyword of project.aggregateAiTags.fabrics) keywords.add(keyword);
-
-    if (project.latestTrendScore) {
-      trendSum += project.latestTrendScore.score;
-      trendCount += 1;
-    }
-    mediaCount += project.mediaCount;
-    engagementScore += project.likesCount + project.commentsCount + project.bookmarksCount;
-  }
-
-  return {
-    skills: candidate.skills,
-    softwareSkills: candidate.softwareSkills,
-    hasEducation: candidate.hasEducation,
-    experienceYears: candidate.experienceYears,
-    portfolioCategories: Array.from(categories),
-    aggregateKeywords: Array.from(keywords),
-    avgTrendScore: trendCount > 0 ? trendSum / trendCount : null,
-    projectCount: projects.length,
-    mediaCount,
-    engagementScore,
-  };
 }
 
 /** Only ever previews a PUBLIC project — a private/draft project isn't the designer's to show a recruiter without them choosing to publish it. */
@@ -369,7 +312,11 @@ export class TalentMatchService {
       sort,
       normalized,
     );
-    const designers = await this.enrichDesigners(items.map((item) => item.designerId.toString()));
+    const designers = await enrichDesigners(
+      items.map((item) => item.designerId.toString()),
+      this.profileRepo,
+      this.userRepo,
+    );
 
     return {
       items: items.map((item) =>
@@ -387,7 +334,11 @@ export class TalentMatchService {
     const job = await this.requireJob(recommendation.jobId.toString());
     assertOwnership(job.recruiterId, recruiterId);
 
-    const designers = await this.enrichDesigners([recommendation.designerId.toString()]);
+    const designers = await enrichDesigners(
+      [recommendation.designerId.toString()],
+      this.profileRepo,
+      this.userRepo,
+    );
     const designer = designers.get(recommendation.designerId.toString()) ?? UNKNOWN_DESIGNER;
     return toRecommendationDto(recommendation, designer);
   }
@@ -401,30 +352,6 @@ export class TalentMatchService {
       confidence: detail.confidence,
       interviewPriority: detail.interviewPriority,
     };
-  }
-
-  private async enrichDesigners(designerIds: string[]): Promise<Map<string, DesignerSummary>> {
-    const uniqueIds = Array.from(new Set(designerIds));
-    const [profiles, users] = await Promise.all([
-      this.profileRepo.findByUserIds(uniqueIds),
-      this.userRepo.findByIds(uniqueIds),
-    ]);
-
-    const usernameById = new Map(users.map((user) => [user.id as string, user.username]));
-    const result = new Map<string, DesignerSummary>();
-
-    for (const profile of profiles) {
-      const userId = profile.userId.toString();
-      result.set(userId, {
-        userId,
-        username: usernameById.get(userId) ?? '',
-        displayName: profile.displayName,
-        headline: profile.headline,
-        photoUrl: profile.photoUrl,
-      });
-    }
-
-    return result;
   }
 
   private async requireJob(jobId: string): Promise<JobDocument> {

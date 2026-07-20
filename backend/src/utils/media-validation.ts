@@ -1,4 +1,5 @@
 import type { MediaType } from '@models/portfolio-media.model';
+import type { AttachmentType } from '@models/task-attachment.model';
 import { ApiError } from '@utils/ApiError';
 
 export interface UploadedFileLike {
@@ -10,11 +11,15 @@ export const ALLOWED_IMAGE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'
 export const ALLOWED_VIDEO_MIME_TYPES = ['video/mp4', 'video/webm', 'video/quicktime'] as const;
 /** Job application resumes — a distinct, narrower allowlist from portfolio media (Sprint 10). */
 export const ALLOWED_RESUME_MIME_TYPES = ['application/pdf'] as const;
+/** Task attachments (Sprint 11) — broader than portfolio media/resumes: reference images, videos, and documents. */
+export const ALLOWED_DOCUMENT_MIME_TYPES = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'] as const;
 
 export const MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
 export const MAX_VIDEO_SIZE_BYTES = 100 * 1024 * 1024; // 100MB
 export const MAX_RESUME_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
+export const MAX_ATTACHMENT_SIZE_BYTES = 25 * 1024 * 1024; // 25MB
 export const MAX_MEDIA_FILES_PER_UPLOAD = 10;
+export const MAX_ATTACHMENTS_PER_UPLOAD = 5;
 
 /**
  * Single source of truth for "what kind of file is this" — reused by the
@@ -80,6 +85,31 @@ export function assertValidResumeFile(file: UploadedFileLike): void {
       `Resume exceeds the maximum size of ${Math.round(MAX_RESUME_SIZE_BYTES / (1024 * 1024))}MB`,
     );
   }
+}
+
+/**
+ * Task attachments accept image/video/document — broader than portfolio
+ * media (images/video only) and resumes (PDF only). Returns the Cloudinary
+ * resource type ('raw' for documents) the service should upload as.
+ */
+export function assertValidAttachmentFile(file: UploadedFileLike): AttachmentType {
+  const mediaType = getMediaTypeFromMime(file.mimetype);
+  const isDocument = (ALLOWED_DOCUMENT_MIME_TYPES as readonly string[]).includes(file.mimetype);
+
+  if (!mediaType && !isDocument) {
+    const allowed = [...ALLOWED_IMAGE_MIME_TYPES, ...ALLOWED_VIDEO_MIME_TYPES, ...ALLOWED_DOCUMENT_MIME_TYPES].join(
+      ', ',
+    );
+    throw ApiError.badRequest(`Unsupported file type "${file.mimetype}". Allowed: ${allowed}`);
+  }
+
+  if (file.size > MAX_ATTACHMENT_SIZE_BYTES) {
+    throw ApiError.badRequest(
+      `Attachment exceeds the maximum size of ${Math.round(MAX_ATTACHMENT_SIZE_BYTES / (1024 * 1024))}MB`,
+    );
+  }
+
+  return mediaType ?? 'raw';
 }
 
 /**

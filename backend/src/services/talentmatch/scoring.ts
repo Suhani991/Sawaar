@@ -18,7 +18,7 @@
  *   Education presence           5  — conservative presence-only signal
  */
 import { clamp } from '@utils/math';
-import { normalizeTag as normalize } from '@utils/text';
+import { normalizeTag as normalize, normalizeTagSet, computeTagOverlap } from '@utils/text';
 
 export type ExperienceLevel = 'entry' | 'mid' | 'senior';
 
@@ -84,47 +84,6 @@ const WEIGHTS = {
   education: 5,
 } as const;
 
-function normalizeSet(values: string[]): Set<string> {
-  const set = new Set<string>();
-  for (const value of values) {
-    const key = normalize(value);
-    if (key) {
-      set.add(key);
-    }
-  }
-  return set;
-}
-
-interface OverlapResult {
-  matched: string[];
-  missing: string[];
-  /** 1.0 when `requirement` is empty (no requirement = full credit, not a penalty). */
-  ratio: number;
-}
-
-function computeOverlap(requirement: string[], pool: Set<string>): OverlapResult {
-  const seen = new Set<string>();
-  const matched: string[] = [];
-  const missing: string[] = [];
-
-  for (const item of requirement) {
-    const key = normalize(item);
-    if (!key || seen.has(key)) {
-      continue;
-    }
-    seen.add(key);
-    if (pool.has(key)) {
-      matched.push(item);
-    } else {
-      missing.push(item);
-    }
-  }
-
-  const total = matched.length + missing.length;
-  const ratio = total === 0 ? 1 : matched.length / total;
-  return { matched, missing, ratio };
-}
-
 const EXPERIENCE_BAND_ORDER: ExperienceLevel[] = ['entry', 'mid', 'senior'];
 
 function bandForYears(years: number): ExperienceLevel {
@@ -185,25 +144,25 @@ function computeDataCompleteness(designer: ScoringDesignerInput): number {
 export function computeDeterministicScore(input: ScoringInput): ScoringResult {
   const { job, designer } = input;
 
-  const broadSkillPool = normalizeSet([
+  const broadSkillPool = normalizeTagSet([
     ...designer.skills,
     ...designer.softwareSkills,
     ...designer.aggregateKeywords,
   ]);
-  const requiredOverlap = computeOverlap(job.requiredSkills, broadSkillPool);
-  const preferredOverlap = computeOverlap(job.preferredSkills, broadSkillPool);
+  const requiredOverlap = computeTagOverlap(job.requiredSkills, broadSkillPool);
+  const preferredOverlap = computeTagOverlap(job.preferredSkills, broadSkillPool);
 
-  const styleSensePool = normalizeSet(designer.aggregateKeywords);
+  const styleSensePool = normalizeTagSet(designer.aggregateKeywords);
   const styleSenseRequirement = [...job.requiredSkills, ...job.preferredSkills, job.category];
-  const styleSenseOverlap = computeOverlap(styleSenseRequirement, styleSensePool);
+  const styleSenseOverlap = computeTagOverlap(styleSenseRequirement, styleSensePool);
 
-  const portfolioCategoryPool = normalizeSet(designer.portfolioCategories);
+  const portfolioCategoryPool = normalizeTagSet(designer.portfolioCategories);
   const portfolioCategoryScore = portfolioCategoryPool.has(normalize(job.category))
     ? WEIGHTS.portfolioCategory
     : 0;
 
-  const softwarePool = normalizeSet(designer.softwareSkills);
-  const softwareOverlap = computeOverlap(
+  const softwarePool = normalizeTagSet(designer.softwareSkills);
+  const softwareOverlap = computeTagOverlap(
     [...job.requiredSkills, ...job.preferredSkills],
     softwarePool,
   );
