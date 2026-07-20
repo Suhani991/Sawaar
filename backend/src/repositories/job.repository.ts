@@ -1,7 +1,8 @@
-import { JobModel, type JobDocument } from '@models/job.model';
+import { JobModel, type JobDocument, type JobStatus } from '@models/job.model';
 import type {
   CreateJobInput,
   IJobRepository,
+  JobCountField,
   JobListResult,
   PublicJobFilters,
   UpdateJobInput,
@@ -39,10 +40,23 @@ export class JobRepository implements IJobRepository {
     return { items, totalItems };
   }
 
+  async incrementCount(id: string, field: JobCountField, delta: number): Promise<void> {
+    await JobModel.updateOne({ _id: id }, { $inc: { [field]: delta } });
+  }
+
+  async setStatus(id: string, status: JobStatus): Promise<JobDocument | null> {
+    return JobModel.findByIdAndUpdate(id, { $set: { status } }, { new: true });
+  }
+
+  async listAllByRecruiter(recruiterId: string): Promise<JobDocument[]> {
+    return JobModel.find({ recruiterId }).sort({ createdAt: -1 }).limit(500);
+  }
+
   async listPublic(
     filters: PublicJobFilters,
     pagination: NormalizedPagination,
   ): Promise<JobListResult> {
+    // 'open' only — archived/draft/closed postings never appear on the public board.
     const query: Record<string, unknown> = { status: 'open' };
 
     if (filters.skill) {

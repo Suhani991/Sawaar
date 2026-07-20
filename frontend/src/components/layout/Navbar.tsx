@@ -26,9 +26,14 @@ export function Navbar() {
                 Feed
               </Link>
               {user.role === 'recruiter' ? (
-                <Link to={ROUTES.JOBS_MY} className="text-sm text-ivory-200 hover:text-gold-400">
-                  My Jobs
-                </Link>
+                <>
+                  <Link to={ROUTES.JOBS_MY} className="text-sm text-ivory-200 hover:text-gold-400">
+                    My Jobs
+                  </Link>
+                  <Link to={ROUTES.RECRUITER_DASHBOARD} className="text-sm text-ivory-200 hover:text-gold-400">
+                    Dashboard
+                  </Link>
+                </>
               ) : (
                 <>
                   <Link
@@ -36,6 +41,15 @@ export function Navbar() {
                     className="text-sm text-ivory-200 hover:text-gold-400"
                   >
                     Portfolio
+                  </Link>
+                  <Link to={ROUTES.JOB_BOARD} className="text-sm text-ivory-200 hover:text-gold-400">
+                    Jobs
+                  </Link>
+                  <Link to={ROUTES.MY_APPLICATIONS} className="text-sm text-ivory-200 hover:text-gold-400">
+                    My Applications
+                  </Link>
+                  <Link to={ROUTES.SAVED_JOBS} className="text-sm text-ivory-200 hover:text-gold-400">
+                    Saved
                   </Link>
                   <Link to={ROUTES.TRENDS} className="text-sm text-ivory-200 hover:text-gold-400">
                     Trends

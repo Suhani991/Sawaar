@@ -8,8 +8,10 @@ import type {
 } from '@models/job.model';
 import type { IJobRepository } from '@interfaces/job-repository.interface';
 import type { IProfileRepository } from '@interfaces/profile-repository.interface';
+import type { IBookmarkRepository } from '@interfaces/bookmark-repository.interface';
 import { jobRepository } from '@repositories/job.repository';
 import { profileRepository } from '@repositories/profile.repository';
+import { bookmarkRepository } from '@repositories/bookmark.repository';
 import { ApiError } from '@utils/ApiError';
 import { normalizePagination } from '@utils/pagination';
 import { assertOwnership } from '@services/validation.service';
@@ -31,11 +33,15 @@ export interface JobDto {
   deadline: Date | null;
   status: JobStatus;
   applicationsCount: number;
+  viewsCount: number;
+  bookmarksCount: number;
+  /** Per-viewer — false for an anonymous viewer, never derived from live-counting the Bookmark collection at render time. */
+  bookmarkedByMe: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
 
-export function toJobDto(job: JobDocument): JobDto {
+export function toJobDto(job: JobDocument, bookmarkedByMe = false): JobDto {
   return {
     id: job.id as string,
     recruiterId: job.recruiterId.toString(),
@@ -52,6 +58,9 @@ export function toJobDto(job: JobDocument): JobDto {
     deadline: job.deadline,
     status: job.status,
     applicationsCount: job.applicationsCount,
+    viewsCount: job.viewsCount,
+    bookmarksCount: job.bookmarksCount,
+    bookmarkedByMe,
     createdAt: job.createdAt,
     updatedAt: job.updatedAt,
   };
@@ -87,6 +96,7 @@ export class JobService {
   constructor(
     private readonly jobRepo: IJobRepository = jobRepository,
     private readonly profileRepo: IProfileRepository = profileRepository,
+    private readonly bookmarkRepo: IBookmarkRepository = bookmarkRepository,
   ) {}
 
   async createJob(recruiterId: string, dto: CreateJobDto): Promise<JobDto> {
@@ -111,9 +121,19 @@ export class JobService {
     return toJobDto(job);
   }
 
-  async getJob(jobId: string): Promise<JobDto> {
+  async getJob(jobId: string, requestingUserId?: string): Promise<JobDto> {
     const job = await this.requireJob(jobId);
-    return toJobDto(job);
+
+    if (job.recruiterId.toString() !== requestingUserId) {
+      await this.jobRepo.incrementCount(jobId, 'viewsCount', 1);
+      job.viewsCount += 1;
+    }
+
+    const bookmarkedByMe = requestingUserId
+      ? await this.bookmarkRepo.exists(requestingUserId, 'job', jobId)
+      : false;
+
+    return toJobDto(job, bookmarkedByMe);
   }
 
   async listMyJobs(
@@ -124,7 +144,7 @@ export class JobService {
     const { items, totalItems } = await this.jobRepo.listByRecruiter(recruiterId, normalized);
 
     return {
-      items: items.map(toJobDto),
+      items: items.map((job) => toJobDto(job)),
       page: normalized.page,
       limit: normalized.limit,
       totalItems,
@@ -140,7 +160,7 @@ export class JobService {
     const { items, totalItems } = await this.jobRepo.listPublic(query, normalized);
 
     return {
-      items: items.map(toJobDto),
+      items: items.map((job) => toJobDto(job)),
       page: normalized.page,
       limit: normalized.limit,
       totalItems,
@@ -167,6 +187,64 @@ export class JobService {
     const job = await this.requireJob(jobId);
     assertOwnership(job.recruiterId, recruiterId);
     await this.jobRepo.deleteById(jobId);
+  }
+
+  async publishJob(recruiterId: string, jobId: string): Promise<JobDto> {
+    const job = await this.requireJob(jobId);
+    assertOwnership(job.recruiterId, recruiterId);
+
+    if (job.status !== 'draft') {
+      throw ApiError.badRequest('Only a draft job can be published');
+    }
+    return this.setStatus(jobId, 'open');
+  }
+
+  async unpublishJob(recruiterId: string, jobId: string): Promise<JobDto> {
+    const job = await this.requireJob(jobId);
+    assertOwnership(job.recruiterId, recruiterId);
+
+    if (job.status !== 'open') {
+      throw ApiError.badRequest('Only an open job can be unpublished');
+    }
+    return this.setStatus(jobId, 'draft');
+  }
+
+  /** Terminal — an archived job never reappears in any listing and can't be un-archived (create a new posting instead, or duplicate this one). */
+  async archiveJob(recruiterId: string, jobId: string): Promise<JobDto> {
+    const job = await this.requireJob(jobId);
+    assertOwnership(job.recruiterId, recruiterId);
+    return this.setStatus(jobId, 'archived');
+  }
+
+  /** Clones a posting into a new draft — lets a recruiter reuse a job's fields for a similar role without retyping everything. */
+  async duplicateJob(recruiterId: string, jobId: string): Promise<JobDto> {
+    const job = await this.requireJob(jobId);
+    assertOwnership(job.recruiterId, recruiterId);
+
+    const copy = await this.jobRepo.create({
+      recruiterId,
+      title: `${job.title} (Copy)`,
+      companyName: job.companyName ?? undefined,
+      description: job.description,
+      category: job.category,
+      requiredSkills: job.requiredSkills,
+      preferredSkills: job.preferredSkills,
+      experienceLevel: job.experienceLevel ?? undefined,
+      location: job.location ?? undefined,
+      type: job.type,
+      salaryRange: job.salaryRange ?? undefined,
+      deadline: job.deadline ?? undefined,
+      status: 'draft',
+    });
+    return toJobDto(copy);
+  }
+
+  private async setStatus(jobId: string, status: JobStatus): Promise<JobDto> {
+    const updated = await this.jobRepo.setStatus(jobId, status);
+    if (!updated) {
+      throw ApiError.notFound('Job not found');
+    }
+    return toJobDto(updated);
   }
 
   private async requireJob(jobId: string): Promise<JobDocument> {

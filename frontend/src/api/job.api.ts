@@ -46,4 +46,24 @@ export const jobApi = {
   async deleteJob(id: string): Promise<void> {
     await axiosClient.delete(`/jobs/${id}`);
   },
+
+  async publishJob(id: string): Promise<Job> {
+    const { data } = await axiosClient.post<ApiSuccessResponse<Job>>(`/jobs/${id}/publish`);
+    return data.data;
+  },
+
+  async unpublishJob(id: string): Promise<Job> {
+    const { data } = await axiosClient.post<ApiSuccessResponse<Job>>(`/jobs/${id}/unpublish`);
+    return data.data;
+  },
+
+  async archiveJob(id: string): Promise<Job> {
+    const { data } = await axiosClient.post<ApiSuccessResponse<Job>>(`/jobs/${id}/archive`);
+    return data.data;
+  },
+
+  async duplicateJob(id: string): Promise<Job> {
+    const { data } = await axiosClient.post<ApiSuccessResponse<Job>>(`/jobs/${id}/duplicate`);
+    return data.data;
+  },
 };

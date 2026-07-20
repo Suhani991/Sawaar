@@ -11,7 +11,13 @@ import { Schema, model, type HydratedDocument, type Types } from 'mongoose';
  */
 export type JobExperienceLevel = 'entry' | 'mid' | 'senior';
 export type JobEmploymentType = 'full-time' | 'part-time' | 'freelance' | 'internship';
-export type JobStatus = 'open' | 'closed' | 'draft';
+/**
+ * `archived` added in Sprint 10 (Job Board) to give Publish/Unpublish/Archive
+ * a real state machine: draft --publish--> open --unpublish--> draft;
+ * open|closed|draft --archive--> archived (terminal, excluded from every
+ * listing). Additive only — `open`/`closed`/`draft` keep their prior meaning.
+ */
+export type JobStatus = 'open' | 'closed' | 'draft' | 'archived';
 
 export interface IJobLocation {
   city?: string;
@@ -40,6 +46,10 @@ export interface IJob {
   deadline: Date | null;
   status: JobStatus;
   applicationsCount: number;
+  /** Denormalized, incremented on each non-owner `getJob` read — same pattern as Post.viewsCount. */
+  viewsCount: number;
+  /** Sprint 10: closes the gap where InteractionService.toggleBookmark used to skip `targetType==='job'` counting for lack of a field to increment. */
+  bookmarksCount: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -97,10 +107,12 @@ const jobSchema = new Schema<IJob>(
     deadline: { type: Date, default: null },
     status: {
       type: String,
-      enum: ['open', 'closed', 'draft'],
+      enum: ['open', 'closed', 'draft', 'archived'],
       default: 'open',
     },
     applicationsCount: { type: Number, default: 0, min: 0 },
+    viewsCount: { type: Number, default: 0, min: 0 },
+    bookmarksCount: { type: Number, default: 0, min: 0 },
   },
   { timestamps: true },
 );

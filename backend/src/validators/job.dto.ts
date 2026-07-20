@@ -31,7 +31,7 @@ export const createJobSchema = z
     type: z.enum(['full-time', 'part-time', 'freelance', 'internship']),
     salaryRange: salaryRangeSchema.optional(),
     deadline: z.coerce.date().optional(),
-    status: z.enum(['open', 'closed', 'draft']).optional(),
+    status: z.enum(['open', 'closed', 'draft', 'archived']).optional(),
   })
   .strict();
 export type CreateJobDto = z.infer<typeof createJobSchema>;

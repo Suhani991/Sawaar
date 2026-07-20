@@ -107,6 +107,7 @@ function createMockCloudinary(overrides: Partial<ICloudinaryService> = {}): IClo
   return {
     uploadImage: vi.fn(),
     uploadVideo: vi.fn(),
+    uploadRaw: vi.fn(),
     deleteAsset: vi.fn(),
     getVideoThumbnailUrl: vi.fn(),
     ...overrides,

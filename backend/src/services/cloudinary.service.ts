@@ -54,6 +54,10 @@ export class CloudinaryService implements ICloudinaryService {
     return streamUpload(buffer, folder, 'video');
   }
 
+  async uploadRaw(buffer: Buffer, folder: string): Promise<CloudinaryUploadResult> {
+    return streamUpload(buffer, folder, 'raw');
+  }
+
   async deleteAsset(publicId: string, resourceType: CloudinaryResourceType): Promise<void> {
     await cloudinary.uploader.destroy(publicId, { resource_type: resourceType });
   }

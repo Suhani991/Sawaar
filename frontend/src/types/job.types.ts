@@ -1,6 +1,6 @@
 export type JobExperienceLevel = 'entry' | 'mid' | 'senior';
 export type JobEmploymentType = 'full-time' | 'part-time' | 'freelance' | 'internship';
-export type JobStatus = 'open' | 'closed' | 'draft';
+export type JobStatus = 'open' | 'closed' | 'draft' | 'archived';
 
 export interface JobLocation {
   city?: string;
@@ -30,6 +30,9 @@ export interface Job {
   deadline: string | null;
   status: JobStatus;
   applicationsCount: number;
+  viewsCount: number;
+  bookmarksCount: number;
+  bookmarkedByMe: boolean;
   createdAt: string;
   updatedAt: string;
 }

@@ -15,6 +15,13 @@ import { PortfolioDetailPage } from '@pages/PortfolioDetailPage';
 import { MyJobsPage } from '@pages/MyJobsPage';
 import { CreateJobPage } from '@pages/CreateJobPage';
 import { JobCandidatesPage } from '@pages/JobCandidatesPage';
+import { JobBoardPage } from '@pages/JobBoardPage';
+import { JobDetailPage } from '@pages/JobDetailPage';
+import { SavedJobsPage } from '@pages/SavedJobsPage';
+import { MyApplicationsPage } from '@pages/MyApplicationsPage';
+import { JobApplicantsPage } from '@pages/JobApplicantsPage';
+import { JobAnalyticsPage } from '@pages/JobAnalyticsPage';
+import { RecruiterDashboardPage } from '@pages/RecruiterDashboardPage';
 import { TrendDashboardPage } from '@pages/TrendDashboardPage';
 import { MentorDashboardPage } from '@pages/MentorDashboardPage';
 import { FeedPage } from '@pages/FeedPage';
@@ -104,6 +111,49 @@ export function AppRoutes() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/jobs/:jobId/applicants"
+          element={
+            <ProtectedRoute roles={['recruiter']}>
+              <JobApplicantsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/jobs/:jobId/analytics"
+          element={
+            <ProtectedRoute roles={['recruiter']}>
+              <JobAnalyticsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={ROUTES.RECRUITER_DASHBOARD}
+          element={
+            <ProtectedRoute roles={['recruiter']}>
+              <RecruiterDashboardPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route path={ROUTES.JOB_BOARD} element={<JobBoardPage />} />
+        <Route
+          path={ROUTES.SAVED_JOBS}
+          element={
+            <ProtectedRoute roles={['designer']}>
+              <SavedJobsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={ROUTES.MY_APPLICATIONS}
+          element={
+            <ProtectedRoute roles={['designer']}>
+              <MyApplicationsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/jobs/browse/:id" element={<JobDetailPage />} />
 
         <Route
           path={ROUTES.TRENDS}

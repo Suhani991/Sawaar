@@ -9,9 +9,11 @@ import type { IPostRepository } from '@interfaces/post-repository.interface';
 import type { IPortfolioProjectRepository } from '@interfaces/portfolio-project-repository.interface';
 import type { IFollowRepository } from '@interfaces/follow-repository.interface';
 import type { IUserRepository } from '@interfaces/user-repository.interface';
+import type { IJobRepository } from '@interfaces/job-repository.interface';
 import type { PostDocument } from '@models/post.model';
 import type { PortfolioProjectDocument } from '@models/portfolio-project.model';
 import type { CommentDocument } from '@models/comment.model';
+import type { JobDocument } from '@models/job.model';
 
 function createMockLikeRepo(overrides: Partial<ILikeRepository> = {}): ILikeRepository {
   return {
@@ -120,10 +122,26 @@ function createMockUserRepo(overrides: Partial<IUserRepository> = {}): IUserRepo
   };
 }
 
+function createMockJobRepo(overrides: Partial<IJobRepository> = {}): IJobRepository {
+  return {
+    create: vi.fn(),
+    findById: vi.fn(),
+    updateById: vi.fn(),
+    deleteById: vi.fn(),
+    listByRecruiter: vi.fn(),
+    listAllByRecruiter: vi.fn().mockResolvedValue([]),
+    listPublic: vi.fn(),
+    incrementCount: vi.fn(),
+    setStatus: vi.fn(),
+    ...overrides,
+  };
+}
+
 const AUTHOR_ID = new Types.ObjectId().toString();
 const OTHER_USER_ID = new Types.ObjectId().toString();
 const POST_ID = new Types.ObjectId().toString();
 const PROJECT_ID = new Types.ObjectId().toString();
+const JOB_ID = new Types.ObjectId().toString();
 
 function makePost(overrides: Partial<PostDocument> = {}): PostDocument {
   return {
@@ -147,6 +165,15 @@ function makeProject(overrides: Partial<PortfolioProjectDocument> = {}): Portfol
     visibility: 'public',
     ...overrides,
   } as PortfolioProjectDocument;
+}
+
+function makeJob(overrides: Partial<JobDocument> = {}): JobDocument {
+  return {
+    id: JOB_ID,
+    recruiterId: new Types.ObjectId(AUTHOR_ID),
+    status: 'open',
+    ...overrides,
+  } as JobDocument;
 }
 
 function makeComment(overrides: Partial<CommentDocument> = {}): CommentDocument {
@@ -175,6 +202,7 @@ function buildService(opts: {
   projectRepo?: IPortfolioProjectRepository;
   followRepo?: IFollowRepository;
   userRepo?: IUserRepository;
+  jobRepo?: IJobRepository;
 } = {}) {
   return new InteractionService(
     opts.likeRepo ?? createMockLikeRepo(),
@@ -184,6 +212,7 @@ function buildService(opts: {
     opts.projectRepo ?? createMockProjectRepo({ findById: vi.fn().mockResolvedValue(makeProject()) }),
     opts.followRepo ?? createMockFollowRepo(),
     opts.userRepo ?? createMockUserRepo(),
+    opts.jobRepo ?? createMockJobRepo({ findById: vi.fn().mockResolvedValue(makeJob()) }),
   );
 }
 
@@ -262,18 +291,35 @@ describe('InteractionService.toggleBookmark', () => {
     expect(postRepo.incrementCount).toHaveBeenCalledWith(POST_ID, 'bookmarksCount', 1);
   });
 
-  it('skips the counter increment for job targets (documented gap)', async () => {
-    const jobId = new Types.ObjectId().toString();
+  it('increments the job bookmarksCount counter for job targets', async () => {
     const bookmarkRepo = createMockBookmarkRepo({ exists: vi.fn().mockResolvedValue(false) });
-    const postRepo = createMockPostRepo();
-    const projectRepo = createMockProjectRepo();
-    const service = buildService({ bookmarkRepo, postRepo, projectRepo });
+    const jobRepo = createMockJobRepo({ findById: vi.fn().mockResolvedValue(makeJob()) });
+    const service = buildService({ bookmarkRepo, jobRepo });
 
-    const result = await service.toggleBookmark(OTHER_USER_ID, 'job', jobId);
+    const result = await service.toggleBookmark(OTHER_USER_ID, 'job', JOB_ID);
 
     expect(result).toEqual({ bookmarked: true });
-    expect(postRepo.incrementCount).not.toHaveBeenCalled();
-    expect(projectRepo.incrementEngagementCount).not.toHaveBeenCalled();
+    expect(jobRepo.incrementCount).toHaveBeenCalledWith(JOB_ID, 'bookmarksCount', 1);
+  });
+
+  it('decrements the job bookmarksCount counter when un-bookmarking a job', async () => {
+    const bookmarkRepo = createMockBookmarkRepo({ exists: vi.fn().mockResolvedValue(true) });
+    const jobRepo = createMockJobRepo({ findById: vi.fn().mockResolvedValue(makeJob()) });
+    const service = buildService({ bookmarkRepo, jobRepo });
+
+    const result = await service.toggleBookmark(OTHER_USER_ID, 'job', JOB_ID);
+
+    expect(result).toEqual({ bookmarked: false });
+    expect(jobRepo.incrementCount).toHaveBeenCalledWith(JOB_ID, 'bookmarksCount', -1);
+  });
+
+  it('rejects bookmarking a job that does not exist', async () => {
+    const jobRepo = createMockJobRepo({ findById: vi.fn().mockResolvedValue(null) });
+    const service = buildService({ jobRepo });
+
+    await expect(service.toggleBookmark(OTHER_USER_ID, 'job', JOB_ID)).rejects.toMatchObject({
+      statusCode: 404,
+    });
   });
 });
 

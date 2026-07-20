@@ -136,6 +136,7 @@ function createMockCloudinary(overrides: Partial<ICloudinaryService> = {}): IClo
   return {
     uploadImage: vi.fn().mockResolvedValue({ url: 'https://img', publicId: 'pub1', bytes: 100, format: 'jpg' }),
     uploadVideo: vi.fn().mockResolvedValue({ url: 'https://vid', publicId: 'pub2', bytes: 100, format: 'mp4' }),
+    uploadRaw: vi.fn(),
     deleteAsset: vi.fn(),
     getVideoThumbnailUrl: vi.fn().mockReturnValue('https://thumb'),
     ...overrides,

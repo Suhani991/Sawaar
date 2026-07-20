@@ -13,7 +13,7 @@ export async function createJob(req: Request, res: Response): Promise<void> {
 
 export async function getJob(req: Request, res: Response): Promise<void> {
   const { id } = req.validated?.params as { id: string };
-  const job = await jobService.getJob(id);
+  const job = await jobService.getJob(id, req.user?.id);
   ApiResponse.ok(res, job);
 }
 
@@ -43,4 +43,32 @@ export async function deleteJob(req: Request, res: Response): Promise<void> {
   const { id } = req.validated?.params as { id: string };
   await jobService.deleteJob(recruiterId, id);
   ApiResponse.noContent(res);
+}
+
+export async function publishJob(req: Request, res: Response): Promise<void> {
+  const recruiterId = requireUserId(req);
+  const { id } = req.validated?.params as { id: string };
+  const job = await jobService.publishJob(recruiterId, id);
+  ApiResponse.ok(res, job, 'Job published');
+}
+
+export async function unpublishJob(req: Request, res: Response): Promise<void> {
+  const recruiterId = requireUserId(req);
+  const { id } = req.validated?.params as { id: string };
+  const job = await jobService.unpublishJob(recruiterId, id);
+  ApiResponse.ok(res, job, 'Job unpublished');
+}
+
+export async function archiveJob(req: Request, res: Response): Promise<void> {
+  const recruiterId = requireUserId(req);
+  const { id } = req.validated?.params as { id: string };
+  const job = await jobService.archiveJob(recruiterId, id);
+  ApiResponse.ok(res, job, 'Job archived');
+}
+
+export async function duplicateJob(req: Request, res: Response): Promise<void> {
+  const recruiterId = requireUserId(req);
+  const { id } = req.validated?.params as { id: string };
+  const job = await jobService.duplicateJob(recruiterId, id);
+  ApiResponse.created(res, job, 'Job duplicated');
 }

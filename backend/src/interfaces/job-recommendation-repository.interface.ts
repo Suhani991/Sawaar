@@ -43,6 +43,8 @@ export interface IJobRecommendationRepository {
   upsert(input: UpsertRecommendationInput): Promise<JobRecommendationDocument>;
   findById(id: string): Promise<JobRecommendationDocument | null>;
   existsFreshByJob(jobId: string): Promise<boolean>;
+  /** "Recommended Designers" dashboard count — unique designers with a still-fresh recommendation across any of these jobs. */
+  countFreshByJobs(jobIds: string[]): Promise<number>;
   listByJob(
     jobId: string,
     filters: RecommendationListFilters,

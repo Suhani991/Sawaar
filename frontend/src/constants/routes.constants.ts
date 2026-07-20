@@ -21,6 +21,15 @@ export const ROUTES = {
   JOBS_MY: '/jobs',
   JOBS_NEW: '/jobs/new',
   JOB_CANDIDATES: (jobId: string) => `/jobs/${jobId}/candidates`,
+  JOB_APPLICANTS: (jobId: string) => `/jobs/${jobId}/applicants`,
+  JOB_ANALYTICS: (jobId: string) => `/jobs/${jobId}/analytics`,
+
+  JOB_BOARD: '/jobs/browse',
+  JOB_DETAIL: (jobId: string) => `/jobs/browse/${jobId}`,
+  SAVED_JOBS: '/jobs/saved',
+  MY_APPLICATIONS: '/applications/me',
+
+  RECRUITER_DASHBOARD: '/recruiter/dashboard',
 
   TRENDS: '/trends',
   MENTOR: '/mentor',

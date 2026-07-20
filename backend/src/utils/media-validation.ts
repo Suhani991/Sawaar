@@ -8,9 +8,12 @@ export interface UploadedFileLike {
 
 export const ALLOWED_IMAGE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export const ALLOWED_VIDEO_MIME_TYPES = ['video/mp4', 'video/webm', 'video/quicktime'] as const;
+/** Job application resumes — a distinct, narrower allowlist from portfolio media (Sprint 10). */
+export const ALLOWED_RESUME_MIME_TYPES = ['application/pdf'] as const;
 
 export const MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
 export const MAX_VIDEO_SIZE_BYTES = 100 * 1024 * 1024; // 100MB
+export const MAX_RESUME_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
 export const MAX_MEDIA_FILES_PER_UPLOAD = 10;
 
 /**
@@ -64,6 +67,18 @@ export function assertValidImageFile(file: UploadedFileLike): void {
   const type = assertValidMediaFile(file);
   if (type !== 'image') {
     throw ApiError.badRequest('Only image files are allowed here (JPEG, PNG, or WEBP)');
+  }
+}
+
+/** For job application resumes — a single-purpose check, kept separate from `assertValidMediaFile` since a resume isn't "media" (no image/video AI lifecycle). */
+export function assertValidResumeFile(file: UploadedFileLike): void {
+  if (!(ALLOWED_RESUME_MIME_TYPES as readonly string[]).includes(file.mimetype)) {
+    throw ApiError.badRequest(`Unsupported file type "${file.mimetype}". Allowed: application/pdf`);
+  }
+  if (file.size > MAX_RESUME_SIZE_BYTES) {
+    throw ApiError.badRequest(
+      `Resume exceeds the maximum size of ${Math.round(MAX_RESUME_SIZE_BYTES / (1024 * 1024))}MB`,
+    );
   }
 }
 

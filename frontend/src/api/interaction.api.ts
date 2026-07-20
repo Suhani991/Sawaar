@@ -9,6 +9,13 @@ function targetBasePath(targetType: CommentTargetType, id: string): string {
   return targetType === 'post' ? `/posts/${id}` : `/portfolio-projects/${id}`;
 }
 
+function bookmarkBasePath(targetType: BookmarkTargetType, id: string): string {
+  if (targetType === 'job') {
+    return `/jobs/${id}`;
+  }
+  return targetBasePath(targetType, id);
+}
+
 export const interactionApi = {
   async toggleLike(targetType: LikeTargetType, id: string): Promise<{ liked: boolean }> {
     const path = targetType === 'comment' ? `/comments/${id}/like` : `${targetBasePath(targetType, id)}/like`;
@@ -16,13 +23,9 @@ export const interactionApi = {
     return data.data;
   },
 
-  /** Job bookmarking has no route yet (documented backend gap — see report.model.ts/bookmark counters) — only post/portfolioProject targets are toggleable today. */
-  async toggleBookmark(
-    targetType: Exclude<BookmarkTargetType, 'job'>,
-    id: string,
-  ): Promise<{ bookmarked: boolean }> {
+  async toggleBookmark(targetType: BookmarkTargetType, id: string): Promise<{ bookmarked: boolean }> {
     const { data } = await axiosClient.post<ApiSuccessResponse<{ bookmarked: boolean }>>(
-      `${targetBasePath(targetType, id)}/bookmark`,
+      `${bookmarkBasePath(targetType, id)}/bookmark`,
     );
     return data.data;
   },

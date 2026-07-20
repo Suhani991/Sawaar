@@ -44,6 +44,17 @@ export class JobRecommendationRepository implements IJobRecommendationRepository
     return count > 0;
   }
 
+  async countFreshByJobs(jobIds: string[]): Promise<number> {
+    if (jobIds.length === 0) {
+      return 0;
+    }
+    const rows = await JobRecommendationModel.distinct('designerId', {
+      jobId: { $in: jobIds },
+      expiresAt: { $gt: new Date() },
+    });
+    return rows.length;
+  }
+
   async listByJob(
     jobId: string,
     filters: RecommendationListFilters,

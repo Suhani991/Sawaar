@@ -88,6 +88,7 @@ function createMockCloudinary(overrides: Partial<ICloudinaryService> = {}): IClo
       format: 'mp4',
       duration: 12,
     }),
+    uploadRaw: vi.fn(),
     deleteAsset: vi.fn(),
     getVideoThumbnailUrl: vi.fn().mockReturnValue('https://cdn.example/vid-thumb.jpg'),
     ...overrides,

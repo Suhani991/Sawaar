@@ -9,6 +9,7 @@ import type { IPostRepository } from '@interfaces/post-repository.interface';
 import type { IPortfolioProjectRepository } from '@interfaces/portfolio-project-repository.interface';
 import type { IFollowRepository } from '@interfaces/follow-repository.interface';
 import type { IUserRepository } from '@interfaces/user-repository.interface';
+import type { IJobRepository } from '@interfaces/job-repository.interface';
 import { likeRepository } from '@repositories/like.repository';
 import { bookmarkRepository } from '@repositories/bookmark.repository';
 import { commentRepository } from '@repositories/comment.repository';
@@ -16,6 +17,7 @@ import { postRepository } from '@repositories/post.repository';
 import { portfolioProjectRepository } from '@repositories/portfolio-project.repository';
 import { followRepository } from '@repositories/follow.repository';
 import { userRepository } from '@repositories/user.repository';
+import { jobRepository } from '@repositories/job.repository';
 import { resolveMentions } from '@utils/mentions';
 import { refreshPostTrendingScore } from '@services/feed/trending';
 import { normalizeCursorPagination, buildCursorPage } from '@utils/cursor-pagination';
@@ -71,6 +73,7 @@ export class InteractionService {
     private readonly portfolioProjectRepo: IPortfolioProjectRepository = portfolioProjectRepository,
     private readonly followRepo: IFollowRepository = followRepository,
     private readonly userRepo: IUserRepository = userRepository,
+    private readonly jobRepo: IJobRepository = jobRepository,
   ) {}
 
   // ---------------------------------------------------------------- Like
@@ -122,25 +125,42 @@ export class InteractionService {
     targetType: BookmarkTargetType,
     targetId: string,
   ): Promise<{ bookmarked: boolean }> {
-    if (targetType !== 'job') {
+    if (targetType === 'job') {
+      // Jobs have no visibility concept (public/followers) to check — only existence.
+      const job = await this.jobRepo.findById(targetId);
+      if (!job) {
+        throw ApiError.notFound('Job not found');
+      }
+    } else {
       await this.assertTargetVisible(targetType, targetId, userId);
     }
 
     const alreadyBookmarked = await this.bookmarkRepo.exists(userId, targetType, targetId);
     if (alreadyBookmarked) {
       const removed = await this.bookmarkRepo.remove(userId, targetType, targetId);
-      // Job has no bookmarksCount counter yet (documented gap — see model comment).
-      if (removed && targetType !== 'job') {
-        await this.adjustEngagementCount(targetType, targetId, 'bookmarksCount', -1);
+      if (removed) {
+        await this.adjustBookmarkCount(targetType, targetId, -1);
       }
       return { bookmarked: false };
     }
 
     const created = await this.bookmarkRepo.create(userId, targetType, targetId);
-    if (created && targetType !== 'job') {
-      await this.adjustEngagementCount(targetType, targetId, 'bookmarksCount', 1);
+    if (created) {
+      await this.adjustBookmarkCount(targetType, targetId, 1);
     }
     return { bookmarked: created };
+  }
+
+  private async adjustBookmarkCount(
+    targetType: BookmarkTargetType,
+    targetId: string,
+    delta: number,
+  ): Promise<void> {
+    if (targetType === 'job') {
+      await this.jobRepo.incrementCount(targetId, 'bookmarksCount', delta);
+    } else {
+      await this.adjustEngagementCount(targetType, targetId, 'bookmarksCount', delta);
+    }
   }
 
   async listMyBookmarks(

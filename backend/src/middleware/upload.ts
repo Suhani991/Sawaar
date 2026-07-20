@@ -3,8 +3,10 @@ import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import { ApiError } from '@utils/ApiError';
 import {
   ALLOWED_IMAGE_MIME_TYPES,
+  ALLOWED_RESUME_MIME_TYPES,
   ALLOWED_VIDEO_MIME_TYPES,
   MAX_MEDIA_FILES_PER_UPLOAD,
+  MAX_RESUME_SIZE_BYTES,
   MAX_VIDEO_SIZE_BYTES,
   isAllowedMimeType,
 } from '@utils/media-validation';
@@ -17,6 +19,20 @@ function fileFilter(_req: Request, file: Express.Multer.File, callback: FileFilt
   }
   callback(null, true);
 }
+
+function resumeFileFilter(_req: Request, file: Express.Multer.File, callback: FileFilterCallback): void {
+  if (!(ALLOWED_RESUME_MIME_TYPES as readonly string[]).includes(file.mimetype)) {
+    callback(new Error(`Unsupported file type "${file.mimetype}". Allowed: application/pdf`));
+    return;
+  }
+  callback(null, true);
+}
+
+const resumeUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_RESUME_SIZE_BYTES, files: 1 },
+  fileFilter: resumeFileFilter,
+});
 
 const baseUpload = multer({
   storage: multer.memoryStorage(),
@@ -56,3 +72,6 @@ export const uploadPortfolioMedia = wrap(baseUpload.array('files', MAX_MEDIA_FIL
 
 /** Single image/video field named "file" — portfolio media replace. */
 export const uploadSingleMedia = wrap(baseUpload.single('file'));
+
+/** Single PDF field named "resume" — job application resume upload (Sprint 10). */
+export const uploadResume = wrap(resumeUpload.single('resume'));

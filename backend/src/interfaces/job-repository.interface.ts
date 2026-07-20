@@ -40,11 +40,17 @@ export interface JobListResult {
   totalItems: number;
 }
 
+export type JobCountField = 'viewsCount' | 'bookmarksCount' | 'applicationsCount';
+
 export interface IJobRepository {
   create(input: CreateJobInput): Promise<JobDocument>;
   findById(id: string): Promise<JobDocument | null>;
   updateById(id: string, input: UpdateJobInput): Promise<JobDocument | null>;
   deleteById(id: string): Promise<void>;
   listByRecruiter(recruiterId: string, pagination: NormalizedPagination): Promise<JobListResult>;
+  /** Unbounded (but capped) fetch of every job a recruiter owns — feeds dashboard/analytics aggregation, which needs the whole set, not a page of it (mirrors PortfolioProject.findAllByOwner). */
+  listAllByRecruiter(recruiterId: string): Promise<JobDocument[]>;
   listPublic(filters: PublicJobFilters, pagination: NormalizedPagination): Promise<JobListResult>;
+  incrementCount(id: string, field: JobCountField, delta: number): Promise<void>;
+  setStatus(id: string, status: JobStatus): Promise<JobDocument | null>;
 }

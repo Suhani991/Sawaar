@@ -12,6 +12,8 @@ import commentRoutes from '@routes/comment.routes';
 import followRoutes from '@routes/follow.routes';
 import bookmarkRoutes from '@routes/bookmark.routes';
 import reportRoutes from '@routes/report.routes';
+import { applicationByIdRouter } from '@routes/job-application.routes';
+import recruiterRoutes from '@routes/recruiter.routes';
 
 /**
  * Aggregates every module's route file under the API prefix mounted in app.ts.
@@ -34,5 +36,7 @@ router.use('/comments', commentRoutes);
 router.use('/follows', followRoutes);
 router.use('/bookmarks', bookmarkRoutes);
 router.use('/reports', reportRoutes);
+router.use('/applications', applicationByIdRouter);
+router.use('/recruiter', recruiterRoutes);
 
 export default router;
