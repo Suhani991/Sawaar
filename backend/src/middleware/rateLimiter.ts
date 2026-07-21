@@ -144,3 +144,20 @@ export const engagementRateLimiter = rateLimit({
     message: 'Too many requests, please slow down.',
   },
 });
+
+/**
+ * REST messaging writes (send message, edit, react). The primary send path is
+ * the socket (throttled per-connection by its own token bucket); this bounds
+ * the REST fallback + share/edit/react endpoints. Loose, since these are cheap
+ * single-document writes with no external API cost.
+ */
+export const messagingRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 400,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many messages, please slow down.',
+  },
+});

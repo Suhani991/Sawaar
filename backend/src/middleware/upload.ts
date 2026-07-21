@@ -102,6 +102,9 @@ export const uploadResume = wrap(resumeUpload.single('resume'));
 /** Multiple image/video/document files field named "files" — task attachment upload (Sprint 11). */
 export const uploadTaskAttachments = wrap(attachmentUpload.array('files', MAX_ATTACHMENTS_PER_UPLOAD));
 
+/** Multiple image/video/document files field named "files" — message attachment upload (Sprint 12). */
+export const uploadMessageAttachments = wrap(attachmentUpload.array('files', MAX_ATTACHMENTS_PER_UPLOAD));
+
 /** Collaboration create/update — an optional single "moodBoard" image plus up to 10 "referenceImages". */
 export const uploadCollaborationMedia = wrap(
   baseUpload.fields([

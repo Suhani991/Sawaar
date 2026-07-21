@@ -20,4 +20,10 @@ export const logger = {
   error(message: string, meta?: LogMeta): void {
     console.error(format('ERROR', message, meta));
   },
+  /** Verbose, developer-facing logging — silenced in production to avoid noise. */
+  debug(message: string, meta?: LogMeta): void {
+    if (process.env.NODE_ENV !== 'production') {
+      console.log(format('DEBUG', message, meta));
+    }
+  },
 };

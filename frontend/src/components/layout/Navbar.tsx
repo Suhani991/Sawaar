@@ -25,6 +25,9 @@ export function Navbar() {
               <Link to={ROUTES.FEED} className="text-sm text-ivory-200 hover:text-gold-400">
                 Feed
               </Link>
+              <Link to={ROUTES.MESSAGES} className="text-sm text-ivory-200 hover:text-gold-400">
+                Messages
+              </Link>
               {user.role === 'recruiter' ? (
                 <>
                   <Link to={ROUTES.JOBS_MY} className="text-sm text-ivory-200 hover:text-gold-400">

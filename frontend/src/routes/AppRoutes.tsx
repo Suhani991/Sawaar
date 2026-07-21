@@ -25,6 +25,7 @@ import { RecruiterDashboardPage } from '@pages/RecruiterDashboardPage';
 import { TrendDashboardPage } from '@pages/TrendDashboardPage';
 import { MentorDashboardPage } from '@pages/MentorDashboardPage';
 import { FeedPage } from '@pages/FeedPage';
+import { MessagesPage } from '@pages/MessagesPage';
 import { CollaborationsBoardPage } from '@pages/CollaborationsBoardPage';
 import { CreateCollaborationPage } from '@pages/CreateCollaborationPage';
 import { MyCollaborationsPage } from '@pages/MyCollaborationsPage';
@@ -183,6 +184,23 @@ export function AppRoutes() {
           element={
             <ProtectedRoute>
               <FeedPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path={ROUTES.MESSAGES}
+          element={
+            <ProtectedRoute>
+              <MessagesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/messages/:conversationId"
+          element={
+            <ProtectedRoute>
+              <MessagesPage />
             </ProtectedRoute>
           }
         />
