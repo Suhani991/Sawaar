@@ -27,6 +27,7 @@ import { assertOwnership } from '@services/validation.service';
 import { ApiError } from '@utils/ApiError';
 import { env } from '@config/env';
 import type { CursorPaginatedResult } from '@sawaar/shared';
+import { emitAppEvent } from '@events/app-events';
 
 const HASHTAG_PATTERN = /#([a-z0-9_]{1,50})/gi;
 const MAX_HASHTAGS = 30;
@@ -146,6 +147,13 @@ export class PostService {
 
     if (status === 'published' && hashtags.length > 0) {
       await this.hashtagRepo.applyDelta(hashtags, 1, post.createdAt);
+    }
+
+    if (status === 'published') {
+      const recipientIds = mentionedUserIds.filter((id) => id !== userId);
+      if (recipientIds.length > 0) {
+        emitAppEvent('feed.mentioned', { recipientIds, actorId: userId, contextType: 'post', contextId: post.id as string });
+      }
     }
 
     return this.toDto(post);

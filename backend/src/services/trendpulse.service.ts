@@ -36,6 +36,7 @@ import {
 import { ApiError } from '@utils/ApiError';
 import { clamp } from '@utils/math';
 import { logger } from '@utils/logger';
+import { emitAppEvent } from '@events/app-events';
 
 const ADJUSTMENT_CLAMP_DELTA = 8;
 const ANALYSIS_FRESHNESS_HOURS = 24;
@@ -184,11 +185,9 @@ export class TrendPulseService {
   async analyzePortfolio(ownerId: string, force = false): Promise<AnalyzeResult> {
     const reference = await this.datasetService.getActiveReference();
 
-    if (!force) {
-      const existing = await this.scoreRepo.findByOwner(ownerId);
-      if (existing && isFresh(existing, reference.version)) {
-        return { report: toTrendReportDto(existing), skipped: true };
-      }
+    const previous = await this.scoreRepo.findByOwner(ownerId);
+    if (!force && previous && isFresh(previous, reference.version)) {
+      return { report: toTrendReportDto(previous), skipped: true };
     }
 
     const [analyses, projects] = await Promise.all([
@@ -296,6 +295,12 @@ export class TrendPulseService {
     });
 
     await this.refreshProjectSnapshots(sources, reference, confidence, computedAt);
+
+    if (previous && overallScore > previous.overallScore) {
+      emitAppEvent('trendpulse.score_improved', { userId: ownerId, newScore: overallScore, delta: overallScore - previous.overallScore });
+    } else {
+      emitAppEvent('trendpulse.analysis_ready', { userId: ownerId, scoreId: saved.id as string });
+    }
 
     return { report: toTrendReportDto(saved), skipped: false };
   }

@@ -26,6 +26,8 @@ import { TrendDashboardPage } from '@pages/TrendDashboardPage';
 import { MentorDashboardPage } from '@pages/MentorDashboardPage';
 import { FeedPage } from '@pages/FeedPage';
 import { MessagesPage } from '@pages/MessagesPage';
+import { NotificationsPage } from '@pages/NotificationsPage';
+import { NotificationPreferencesPage } from '@pages/NotificationPreferencesPage';
 import { CollaborationsBoardPage } from '@pages/CollaborationsBoardPage';
 import { CreateCollaborationPage } from '@pages/CreateCollaborationPage';
 import { MyCollaborationsPage } from '@pages/MyCollaborationsPage';
@@ -201,6 +203,23 @@ export function AppRoutes() {
           element={
             <ProtectedRoute>
               <MessagesPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path={ROUTES.NOTIFICATION_PREFERENCES}
+          element={
+            <ProtectedRoute>
+              <NotificationPreferencesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path={ROUTES.NOTIFICATIONS}
+          element={
+            <ProtectedRoute>
+              <NotificationsPage />
             </ProtectedRoute>
           }
         />

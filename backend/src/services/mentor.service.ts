@@ -28,6 +28,7 @@ import { ApiError } from '@utils/ApiError';
 import { logger } from '@utils/logger';
 import { normalizePagination } from '@utils/pagination';
 import type { PaginatedResult, PaginationQuery } from '@sawaar/shared';
+import { emitAppEvent } from '@events/app-events';
 
 /**
  * How many recent turns are replayed into the chat prompt. Bounded on purpose: a
@@ -185,6 +186,13 @@ export class MentorService {
       payload: payload as unknown as Record<string, unknown>,
       provider: 'gemini',
     });
+
+    // Only a genuine cache miss is "new information" worth notifying about.
+    if (task === 'portfolio_review') {
+      emitAppEvent('mentor.review_ready', { userId: ownerId, task });
+    } else if (task === 'career_roadmap') {
+      emitAppEvent('mentor.career_recommendations', { userId: ownerId });
+    }
 
     return toRecommendationDto(saved, false);
   }

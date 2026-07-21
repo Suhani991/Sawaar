@@ -15,6 +15,7 @@ import { withRetry } from '@utils/retry';
 import { ApiError } from '@utils/ApiError';
 import { logger } from '@utils/logger';
 import { env } from '@config/env';
+import { emitAppEvent } from '@events/app-events';
 
 export interface AnalysisDto {
   id: string;
@@ -159,6 +160,11 @@ export class AIAnalysisService {
 
       await this.mediaRepo.updateAiStatus(media.id as string, 'analyzed', completed.id as string);
       await this.rollupProjectTags(media.projectId.toString(), result);
+      emitAppEvent('portfolio.ai_analysis_completed', {
+        userId: media.ownerId.toString(),
+        projectId: media.projectId.toString(),
+        mediaId: media.id as string,
+      });
       return toAnalysisDto(completed);
     } catch (error) {
       const message = error instanceof Error ? error.message : 'AI analysis failed';

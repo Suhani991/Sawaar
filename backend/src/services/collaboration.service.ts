@@ -31,6 +31,7 @@ import { assertValidMediaFile } from '@utils/media-validation';
 import { normalizePagination } from '@utils/pagination';
 import { ApiError } from '@utils/ApiError';
 import { env } from '@config/env';
+import { emitAppEvent } from '@events/app-events';
 import type { PaginatedResult, PaginationQuery } from '@sawaar/shared';
 
 export type { CollaborationDto } from '@services/collaboration/dto';
@@ -196,7 +197,19 @@ export class CollaborationService {
   async completeCollaboration(userId: string, collaborationId: string): Promise<CollaborationDto> {
     const collaboration = await this.requireCollaboration(collaborationId);
     await this.assertCanManage(collaboration, userId);
-    return this.setStatus(collaborationId, 'completed', userId);
+    const result = await this.setStatus(collaborationId, 'completed', userId);
+
+    const members = await this.memberRepo.listByCollaboration(collaborationId);
+    const recipientIds = members.map((m) => m.userId.toString()).filter((id) => id !== userId);
+    if (recipientIds.length > 0) {
+      emitAppEvent('peers.collaboration_completed', {
+        recipientIds,
+        collaborationId,
+        collaborationTitle: collaboration.title,
+      });
+    }
+
+    return result;
   }
 
   async archiveCollaboration(userId: string, collaborationId: string): Promise<CollaborationDto> {

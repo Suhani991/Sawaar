@@ -1,14 +1,13 @@
-import { logger } from '@utils/logger';
+import { emitAppEvent } from '@events/app-events';
 
 /**
- * Integration seam for the future Notification system (Epic 11). The messaging
- * services call these hooks at the moments a notification would fire — but the
- * notification module itself is NOT built this sprint (per the spec: "Prepare
- * hooks... Do not build the notification system yet").
- *
- * Today each hook only debug-logs. When Epic 11 lands it swaps this no-op impl
- * for one that persists a Notification + pushes it over the socket — no
- * messaging-service change needed, since the call sites already exist.
+ * Integration seam between Messaging and the Notification & Activity Center
+ * (Sprint 13). The messaging services call these hooks at the moments a
+ * notification should fire; each hook now forwards onto the platform event
+ * bus (`app-events.ts`) that `notification-listeners.ts` consumes — the same
+ * decoupling role this file always played, just wired to a real consumer
+ * instead of a debug log. No messaging-service change was needed since the
+ * call sites already existed.
  */
 export interface NewMessageNotification {
   conversationId: string;
@@ -49,18 +48,37 @@ export interface SharedFileNotification {
 
 export const notificationHooks = {
   onNewMessage(payload: NewMessageNotification): void {
-    logger.debug('notif hook: new message', { conversationId: payload.conversationId, messageId: payload.messageId });
+    emitAppEvent('messaging.new_message', {
+      recipientIds: payload.recipientIds,
+      senderId: payload.senderId,
+      conversationId: payload.conversationId,
+      preview: payload.preview,
+      isGroup: payload.isGroup,
+    });
   },
-  onReply(payload: ReplyNotification): void {
-    logger.debug('notif hook: reply', { conversationId: payload.conversationId, messageId: payload.messageId });
-  },
+  /**
+   * Intentionally a no-op — the reply's recipient already gets a "New
+   * Message" notification from onNewMessage above, and Messaging's required
+   * notification types (New Message, Mention, Group Invitation) don't include
+   * a distinct Reply type. Kept as a real hook (not deleted) so a
+   * reply-specific notification can be added later with no service change.
+   */
+  onReply(_payload: ReplyNotification): void {},
   onMention(payload: MentionNotification): void {
-    logger.debug('notif hook: mention', { conversationId: payload.conversationId, count: payload.mentionedUserIds.length });
+    emitAppEvent('messaging.mention', {
+      recipientIds: payload.mentionedUserIds,
+      senderId: payload.senderId,
+      conversationId: payload.conversationId,
+      messageId: payload.messageId,
+    });
   },
   onGroupInvite(payload: GroupInviteNotification): void {
-    logger.debug('notif hook: group invite', { conversationId: payload.conversationId, count: payload.addedUserIds.length });
+    emitAppEvent('messaging.group_invite', {
+      recipientIds: payload.addedUserIds,
+      actorId: payload.actorId,
+      conversationId: payload.conversationId,
+    });
   },
-  onSharedFile(payload: SharedFileNotification): void {
-    logger.debug('notif hook: shared file', { conversationId: payload.conversationId, messageId: payload.messageId });
-  },
+  /** No-op — see onReply's note; an attachment message already fires onNewMessage. */
+  onSharedFile(_payload: SharedFileNotification): void {},
 };

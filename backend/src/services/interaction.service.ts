@@ -24,8 +24,11 @@ import { normalizeCursorPagination, buildCursorPage } from '@utils/cursor-pagina
 import { assertOwnership, assertVisible } from '@services/validation.service';
 import { ApiError } from '@utils/ApiError';
 import type { CursorPaginatedResult } from '@sawaar/shared';
+import { emitAppEvent } from '@events/app-events';
 
 const MAX_REPLIES_PER_DELETE_SWEEP = 500;
+/** Bookmark counts that trigger a "milestone" notification to the owner. */
+const BOOKMARK_MILESTONES = [5, 10, 25, 50, 100, 250, 500, 1000];
 
 export interface CommentDto {
   id: string;
@@ -91,9 +94,32 @@ export class InteractionService {
     }
 
     await this.assertTargetVisible(targetType, targetId, userId);
-    return this.toggleLikeGeneric(userId, targetType, targetId, (delta) =>
+    const result = await this.toggleLikeGeneric(userId, targetType, targetId, (delta) =>
       this.adjustEngagementCount(targetType, targetId, 'likesCount', delta),
     );
+    if (result.liked) {
+      await this.emitLikeNotification(userId, targetType, targetId);
+    }
+    return result;
+  }
+
+  private async emitLikeNotification(
+    actorId: string,
+    targetType: 'post' | 'portfolioProject',
+    targetId: string,
+  ): Promise<void> {
+    const recipientId =
+      targetType === 'post'
+        ? (await this.postRepo.findById(targetId))?.authorId.toString()
+        : (await this.portfolioProjectRepo.findById(targetId))?.ownerId.toString();
+    if (recipientId) {
+      emitAppEvent('feed.like_received', {
+        recipientId,
+        actorId,
+        targetType: targetType === 'post' ? 'post' : 'project',
+        targetId,
+      });
+    }
   }
 
   private async toggleLikeGeneric(
@@ -147,8 +173,35 @@ export class InteractionService {
     const created = await this.bookmarkRepo.create(userId, targetType, targetId);
     if (created) {
       await this.adjustBookmarkCount(targetType, targetId, 1);
+      await this.emitBookmarkMilestone(targetType, targetId);
     }
     return { bookmarked: created };
+  }
+
+  private async emitBookmarkMilestone(targetType: BookmarkTargetType, targetId: string): Promise<void> {
+    let count: number | undefined;
+    let recipientId: string | undefined;
+    if (targetType === 'job') {
+      const job = await this.jobRepo.findById(targetId);
+      count = job?.bookmarksCount;
+      recipientId = job?.recruiterId.toString();
+    } else if (targetType === 'post') {
+      const post = await this.postRepo.findById(targetId);
+      count = post?.bookmarksCount;
+      recipientId = post?.authorId.toString();
+    } else {
+      const project = await this.portfolioProjectRepo.findById(targetId);
+      count = project?.bookmarksCount;
+      recipientId = project?.ownerId.toString();
+    }
+    if (recipientId && count !== undefined && BOOKMARK_MILESTONES.includes(count)) {
+      emitAppEvent('feed.bookmark_milestone', {
+        recipientId,
+        targetType: targetType === 'portfolioProject' ? 'project' : targetType,
+        targetId,
+        count,
+      });
+    }
   }
 
   private async adjustBookmarkCount(
@@ -202,12 +255,14 @@ export class InteractionService {
     // even if the client replies to a reply — flattening rather than growing
     // deeper nesting, per docs/BACKEND_SPEC.md § 1.6's explicit scope decision.
     let topLevelParentId: string | null = null;
+    let replyRecipientId: string | null = null;
     if (parentCommentId) {
       const parent = await this.requireComment(parentCommentId);
       if (parent.targetType !== targetType || parent.targetId.toString() !== targetId) {
         throw ApiError.badRequest('Parent comment does not belong to this target');
       }
       topLevelParentId = parent.parentCommentId?.toString() ?? (parent.id as string);
+      replyRecipientId = parent.authorId.toString();
     }
 
     const mentionedUserIds = await resolveMentions(text, this.userRepo);
@@ -226,7 +281,42 @@ export class InteractionService {
       await this.commentRepo.incrementRepliesCount(topLevelParentId, 1);
     }
 
+    await this.emitCommentNotifications(authorId, targetType, targetId, comment.id as string, replyRecipientId);
+    if (mentionedUserIds.length > 0) {
+      const recipientIds = mentionedUserIds.filter((id) => id !== authorId);
+      if (recipientIds.length > 0) {
+        emitAppEvent('feed.mentioned', {
+          recipientIds,
+          actorId: authorId,
+          contextType: 'comment',
+          contextId: comment.id as string,
+        });
+      }
+    }
+
     return toCommentDto(comment);
+  }
+
+  private async emitCommentNotifications(
+    authorId: string,
+    targetType: CommentTargetType,
+    targetId: string,
+    commentId: string,
+    replyRecipientId: string | null,
+  ): Promise<void> {
+    if (replyRecipientId) {
+      if (replyRecipientId !== authorId) {
+        emitAppEvent('feed.reply_received', { recipientId: replyRecipientId, actorId: authorId, postId: targetId, commentId });
+      }
+      return;
+    }
+    const ownerId =
+      targetType === 'post'
+        ? (await this.postRepo.findById(targetId))?.authorId.toString()
+        : (await this.portfolioProjectRepo.findById(targetId))?.ownerId.toString();
+    if (ownerId && ownerId !== authorId) {
+      emitAppEvent('feed.comment_received', { recipientId: ownerId, actorId: authorId, postId: targetId, commentId });
+    }
   }
 
   async editComment(userId: string, commentId: string, text: string): Promise<CommentDto> {

@@ -19,6 +19,7 @@ import { invitationByIdRouter } from '@routes/collaboration-invitation.routes';
 import { taskByIdRouter, taskCommentByIdRouter, taskAttachmentByIdRouter } from '@routes/task.routes';
 import conversationRoutes from '@routes/conversation.routes';
 import { messageByIdRouter } from '@routes/message.routes';
+import notificationRoutes from '@routes/notification.routes';
 
 /**
  * Aggregates every module's route file under the API prefix mounted in app.ts.
@@ -50,5 +51,6 @@ router.use('/task-comments', taskCommentByIdRouter);
 router.use('/task-attachments', taskAttachmentByIdRouter);
 router.use('/conversations', conversationRoutes);
 router.use('/messages', messageByIdRouter);
+router.use('/notifications', notificationRoutes);
 
 export default router;

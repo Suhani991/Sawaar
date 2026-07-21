@@ -32,6 +32,10 @@ import { clamp } from '@utils/math';
 import { logger } from '@utils/logger';
 import { normalizePagination } from '@utils/pagination';
 import type { PaginatedResult, PaginationQuery } from '@sawaar/shared';
+import { emitAppEvent } from '@events/app-events';
+
+/** A freshly-computed recommendation this good is worth surfacing to the designer directly, not just to the recruiter's candidate list. */
+const NEW_RECOMMENDATION_NOTIFY_THRESHOLD = 75;
 
 const MAX_CANDIDATES_PER_GENERATION = 50;
 const AI_CONCURRENCY = 5;
@@ -291,6 +295,17 @@ export class TalentMatchService {
         }),
       ),
     );
+
+    for (const result of computed) {
+      if (result.score >= NEW_RECOMMENDATION_NOTIFY_THRESHOLD) {
+        emitAppEvent('talentmatch.new_recommended_job', {
+          designerId: result.designerId,
+          jobId: job.id as string,
+          jobTitle: job.title,
+          score: result.score,
+        });
+      }
+    }
 
     return { generated: computed.length, skipped: false };
   }

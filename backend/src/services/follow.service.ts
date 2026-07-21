@@ -5,6 +5,7 @@ import { followRepository } from '@repositories/follow.repository';
 import { profileRepository } from '@repositories/profile.repository';
 import { userRepository } from '@repositories/user.repository';
 import { ApiError } from '@utils/ApiError';
+import { emitAppEvent } from '@events/app-events';
 
 const MAX_FOLLOWING_IDS = 2000;
 
@@ -43,6 +44,7 @@ export class FollowService {
         this.profileRepo.incrementFollowingCount(followerId, 1),
         this.profileRepo.incrementFollowersCount(followingId, 1),
       ]);
+      emitAppEvent('feed.new_follower', { recipientId: followingId, actorId: followerId });
     }
     return { following: created };
   }

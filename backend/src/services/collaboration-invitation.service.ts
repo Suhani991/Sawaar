@@ -19,6 +19,7 @@ import { assertCanManageCollaboration } from '@services/collaboration/permission
 import { normalizeCursorPagination, buildCursorPage } from '@utils/cursor-pagination';
 import { ApiError } from '@utils/ApiError';
 import type { CursorPaginatedResult } from '@sawaar/shared';
+import { emitAppEvent } from '@events/app-events';
 
 export interface InvitationDto {
   id: string;
@@ -117,6 +118,13 @@ export class CollaborationInvitationService {
     };
     const invitation = await this.invitationRepo.create(input);
 
+    emitAppEvent('peers.invitation_sent', {
+      inviteeId: dto.inviteeId,
+      inviterId,
+      collaborationId,
+      collaborationTitle: collaboration.title,
+    });
+
     const designers = await enrichDesigners([dto.inviteeId], this.profileRepo, this.userRepo);
     return toDto(invitation, collaboration.title, designers.get(dto.inviteeId) ?? UNKNOWN_DESIGNER);
   }
@@ -141,6 +149,13 @@ export class CollaborationInvitationService {
     if (!updated) {
       throw ApiError.notFound('Invitation not found');
     }
+
+    emitAppEvent('peers.invitation_accepted', {
+      inviterId: invitation.inviterId.toString(),
+      inviteeId: userId,
+      collaborationId: invitation.collaborationId.toString(),
+      collaborationTitle: collaboration.title,
+    });
 
     const designers = await enrichDesigners([userId], this.profileRepo, this.userRepo);
     return toDto(updated, collaboration.title, designers.get(userId) ?? UNKNOWN_DESIGNER);

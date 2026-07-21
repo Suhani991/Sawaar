@@ -34,6 +34,7 @@ export default defineConfig({
       '@ai': path.resolve(__dirname, './src/ai'),
       '@socket': path.resolve(__dirname, './src/socket'),
       '@database': path.resolve(__dirname, './src/database'),
+      '@events': path.resolve(__dirname, './src/events'),
       '@': path.resolve(__dirname, './src'),
     },
   },

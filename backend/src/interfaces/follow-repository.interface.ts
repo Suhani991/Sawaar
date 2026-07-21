@@ -11,4 +11,6 @@ export interface IFollowRepository {
    * fix); capped defensively, not solved.
    */
   listFollowingIds(followerId: string, limit: number): Promise<string[]>;
+  /** Every user following this one — used to fan out "this recruiter/designer you follow just..." notifications. Capped, same reasoning as listFollowingIds. */
+  listFollowerIds(followingId: string, limit: number): Promise<string[]>;
 }

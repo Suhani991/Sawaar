@@ -39,6 +39,9 @@ export const ROUTES = {
   MESSAGES: '/messages',
   MESSAGE_THREAD: (conversationId: string) => `/messages/${conversationId}`,
 
+  NOTIFICATIONS: '/notifications',
+  NOTIFICATION_PREFERENCES: '/notifications/preferences',
+
   COLLABORATIONS_BROWSE: '/collaborations',
   COLLABORATIONS_MY: '/collaborations/mine',
   COLLABORATION_NEW: '/collaborations/new',

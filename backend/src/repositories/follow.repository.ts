@@ -33,6 +33,14 @@ export class FollowRepository implements IFollowRepository {
     return rows.map((row) => row.followingId.toString());
   }
 
+  async listFollowerIds(followingId: string, limit: number): Promise<string[]> {
+    const rows = await FollowModel.find({ followingId })
+      .select('followerId')
+      .limit(limit)
+      .lean();
+    return rows.map((row) => row.followerId.toString());
+  }
+
   private isDuplicateKeyError(error: unknown): boolean {
     return typeof error === 'object' && error !== null && (error as { code?: number }).code === 11000;
   }

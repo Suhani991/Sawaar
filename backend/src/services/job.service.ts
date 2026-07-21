@@ -9,13 +9,18 @@ import type {
 import type { IJobRepository } from '@interfaces/job-repository.interface';
 import type { IProfileRepository } from '@interfaces/profile-repository.interface';
 import type { IBookmarkRepository } from '@interfaces/bookmark-repository.interface';
+import type { IFollowRepository } from '@interfaces/follow-repository.interface';
 import { jobRepository } from '@repositories/job.repository';
 import { profileRepository } from '@repositories/profile.repository';
 import { bookmarkRepository } from '@repositories/bookmark.repository';
+import { followRepository } from '@repositories/follow.repository';
 import { ApiError } from '@utils/ApiError';
 import { normalizePagination } from '@utils/pagination';
 import { assertOwnership } from '@services/validation.service';
 import type { PaginatedResult, PaginationQuery } from '@sawaar/shared';
+import { emitAppEvent } from '@events/app-events';
+
+const MAX_JOB_FOLLOWERS_NOTIFIED = 500;
 
 export interface JobDto {
   id: string;
@@ -97,6 +102,7 @@ export class JobService {
     private readonly jobRepo: IJobRepository = jobRepository,
     private readonly profileRepo: IProfileRepository = profileRepository,
     private readonly bookmarkRepo: IBookmarkRepository = bookmarkRepository,
+    private readonly followRepo: IFollowRepository = followRepository,
   ) {}
 
   async createJob(recruiterId: string, dto: CreateJobDto): Promise<JobDto> {
@@ -196,7 +202,12 @@ export class JobService {
     if (job.status !== 'draft') {
       throw ApiError.badRequest('Only a draft job can be published');
     }
-    return this.setStatus(jobId, 'open');
+    const published = await this.setStatus(jobId, 'open');
+    const recipientIds = await this.followRepo.listFollowerIds(recruiterId, MAX_JOB_FOLLOWERS_NOTIFIED);
+    if (recipientIds.length > 0) {
+      emitAppEvent('jobs.job_posted', { recipientIds, recruiterId, jobId, jobTitle: published.title });
+    }
+    return published;
   }
 
   async unpublishJob(recruiterId: string, jobId: string): Promise<JobDto> {

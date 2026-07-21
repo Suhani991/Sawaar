@@ -27,6 +27,8 @@ export const SERVER_EVENTS = {
   USER_ONLINE: 'userOnline',
   USER_OFFLINE: 'userOffline',
   ERROR: 'errorEvent',
+  NOTIFICATION_CREATED: 'notificationCreated',
+  UNREAD_COUNT_UPDATED: 'unreadCountUpdated',
 } as const;
 
 export interface SocketAckResponse<T = unknown> {

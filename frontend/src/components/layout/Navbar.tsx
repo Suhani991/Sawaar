@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@hooks/useAuth';
 import { Button } from '@components/ui/Button';
+import { NotificationBell } from '@components/notifications/NotificationBell';
 import { ROUTES } from '@constants/routes.constants';
 
 export function Navbar() {
@@ -65,6 +66,7 @@ export function Navbar() {
                   </Link>
                 </>
               )}
+              <NotificationBell />
               <Link to={ROUTES.PROFILE_ME} className="text-sm text-ivory-200 hover:text-gold-400">
                 {user.name}
               </Link>

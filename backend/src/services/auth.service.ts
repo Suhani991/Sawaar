@@ -13,6 +13,7 @@ import { generateSecureToken, hashToken } from '@utils/token';
 import { env } from '@config/env';
 import type { ProfileType } from '@models/profile.model';
 import type { RegisterDto, LoginDto } from '@validators/auth.dto';
+import { emitAppEvent } from '@events/app-events';
 
 export interface AuthTokens {
   accessToken: string;
@@ -63,6 +64,7 @@ export class AuthService {
     });
 
     await this.issueEmailVerification(user.id as string, user.email, user.name);
+    emitAppEvent('auth.welcome', { userId: user.id as string });
 
     const tokens = await this.issueTokenPair(user.id as string, user.role);
 
@@ -150,6 +152,7 @@ export class AuthService {
     await this.userRepo.clearPasswordResetToken(user.id as string);
     // Force re-login on every device after a password reset.
     await this.userRepo.setRefreshTokenHash(user.id as string, null);
+    emitAppEvent('auth.password_changed', { userId: user.id as string });
   }
 
   async verifyEmail(rawToken: string): Promise<void> {
@@ -160,6 +163,7 @@ export class AuthService {
     }
 
     await this.userRepo.markEmailVerified(user.id as string);
+    emitAppEvent('auth.email_verified', { userId: user.id as string });
   }
 
   /** Silently no-ops for unknown emails or already-verified accounts — no enumeration. */

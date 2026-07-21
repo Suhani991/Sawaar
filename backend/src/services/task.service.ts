@@ -19,6 +19,7 @@ import { assertOwnership } from '@services/validation.service';
 import { assertValidAttachmentFile } from '@utils/media-validation';
 import { ApiError } from '@utils/ApiError';
 import { env } from '@config/env';
+import { emitAppEvent } from '@events/app-events';
 
 export interface TaskDto {
   id: string;
@@ -143,6 +144,15 @@ export class TaskService {
       status: dto.status,
     };
     const task = await this.taskRepo.create(input);
+    if (dto.assignedMemberId && dto.assignedMemberId !== userId) {
+      emitAppEvent('peers.task_assigned', {
+        assigneeId: dto.assignedMemberId,
+        actorId: userId,
+        taskId: task.id as string,
+        taskTitle: task.title,
+        collaborationId,
+      });
+    }
     return toTaskDto(task);
   }
 
@@ -178,6 +188,19 @@ export class TaskService {
     if (!updated) {
       throw ApiError.notFound('Task not found');
     }
+    if (
+      dto.assignedMemberId &&
+      dto.assignedMemberId !== userId &&
+      dto.assignedMemberId !== task.assignedMemberId?.toString()
+    ) {
+      emitAppEvent('peers.task_assigned', {
+        assigneeId: dto.assignedMemberId,
+        actorId: userId,
+        taskId: updated.id as string,
+        taskTitle: updated.title,
+        collaborationId: task.collaborationId.toString(),
+      });
+    }
     return toTaskDto(updated);
   }
 
@@ -189,6 +212,19 @@ export class TaskService {
     const updated = await this.taskRepo.setStatus(taskId, status);
     if (!updated) {
       throw ApiError.notFound('Task not found');
+    }
+    if (status === 'completed' && task.status !== 'completed') {
+      const members = await this.memberRepo.listByCollaboration(task.collaborationId.toString());
+      const recipientIds = members.map((m) => m.userId.toString()).filter((id) => id !== userId);
+      if (recipientIds.length > 0) {
+        emitAppEvent('peers.task_completed', {
+          recipientIds,
+          actorId: userId,
+          taskId: updated.id as string,
+          taskTitle: updated.title,
+          collaborationId: task.collaborationId.toString(),
+        });
+      }
     }
     return toTaskDto(updated);
   }

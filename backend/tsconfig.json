@@ -22,7 +22,8 @@
       "@utils/*": ["utils/*"],
       "@ai/*": ["ai/*"],
       "@socket/*": ["socket/*"],
-      "@database/*": ["database/*"]
+      "@database/*": ["database/*"],
+      "@events/*": ["events/*"]
     },
     "strict": true,
     "noImplicitAny": true,

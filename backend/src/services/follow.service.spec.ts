@@ -12,6 +12,7 @@ function createMockFollowRepo(overrides: Partial<IFollowRepository> = {}): IFoll
     remove: vi.fn().mockResolvedValue(true),
     exists: vi.fn().mockResolvedValue(false),
     listFollowingIds: vi.fn().mockResolvedValue([]),
+    listFollowerIds: vi.fn().mockResolvedValue([]),
     ...overrides,
   };
 }

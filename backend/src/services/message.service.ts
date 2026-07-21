@@ -24,6 +24,7 @@ import { socketEmitter } from '@socket/emitter';
 import { enrichDesigners, UNKNOWN_DESIGNER } from '@services/designer-summary';
 import { requireActiveMembership, assertGroupManager } from '@services/messaging/permissions';
 import { notificationHooks } from '@services/notifications/notification-hooks';
+import { resolveMentions } from '@utils/mentions';
 import {
   toMessageDto,
   toAttachmentDto,
@@ -447,6 +448,14 @@ export class MessageService {
         senderId,
         replyToSenderId: replyTo.senderId.toString(),
       });
+    }
+    if (message.text) {
+      const mentionedUserIds = (await resolveMentions(message.text, this.userRepo)).filter(
+        (id) => id !== senderId && recipientIds.includes(id),
+      );
+      if (mentionedUserIds.length > 0) {
+        notificationHooks.onMention({ conversationId, messageId: message.id as string, senderId, mentionedUserIds });
+      }
     }
 
     return dto;

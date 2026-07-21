@@ -37,6 +37,10 @@ export const SERVER_EVENTS = {
   USER_ONLINE: 'userOnline',
   USER_OFFLINE: 'userOffline',
   ERROR: 'errorEvent',
+  /** A notification group was created/bumped (full group DTO). */
+  NOTIFICATION_CREATED: 'notificationCreated',
+  /** Lightweight badge refresh — fired alongside NOTIFICATION_CREATED and after mark-read actions. */
+  UNREAD_COUNT_UPDATED: 'unreadCountUpdated',
 } as const;
 
 export type ClientEvent = (typeof CLIENT_EVENTS)[keyof typeof CLIENT_EVENTS];

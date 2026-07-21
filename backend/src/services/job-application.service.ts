@@ -32,6 +32,10 @@ import { normalizeCursorPagination, buildCursorPage } from '@utils/cursor-pagina
 import { ApiError } from '@utils/ApiError';
 import { env } from '@config/env';
 import type { CursorPaginatedResult } from '@sawaar/shared';
+import { emitAppEvent } from '@events/app-events';
+
+/** Matches the fallback explanation's own "high match" threshold (talentmatch/prompt-builder.ts). */
+const HIGH_MATCH_THRESHOLD = 85;
 
 export interface ApplicationDto {
   id: string;
@@ -177,6 +181,23 @@ export class JobApplicationService {
     const application = await this.applicationRepo.create(input);
     await this.jobRepo.incrementCount(jobId, 'applicationsCount', 1);
 
+    emitAppEvent('jobs.application_submitted', {
+      recruiterId: job.recruiterId.toString(),
+      applicantId: designerId,
+      jobId,
+      jobTitle: job.title,
+      applicationId: application.id as string,
+    });
+    if (matchScore !== null && matchScore.score >= HIGH_MATCH_THRESHOLD) {
+      emitAppEvent('recruiter.high_match_candidate', {
+        recruiterId: job.recruiterId.toString(),
+        jobId,
+        jobTitle: job.title,
+        designerId,
+        score: matchScore.score,
+      });
+    }
+
     return toDto(application, null, false);
   }
 
@@ -282,6 +303,25 @@ export class JobApplicationService {
     const updated = await this.applicationRepo.updateStatus(applicationId, update);
     if (!updated) {
       throw ApiError.notFound('Application not found');
+    }
+
+    if (dto.status && dto.status !== application.status) {
+      if (dto.status === 'accepted') {
+        emitAppEvent('recruiter.candidate_accepted_offer', {
+          recruiterId: recruiterId,
+          jobId: job.id as string,
+          jobTitle: job.title,
+          applicationId,
+        });
+      } else if (dto.status === 'interview_scheduled' || dto.status === 'offer_extended' || dto.status === 'rejected') {
+        emitAppEvent('jobs.application_status_updated', {
+          designerId: updated.designerId.toString(),
+          jobId: job.id as string,
+          jobTitle: job.title,
+          applicationId,
+          status: dto.status,
+        });
+      }
     }
 
     const designers = await enrichDesigners(

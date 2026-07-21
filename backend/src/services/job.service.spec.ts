@@ -5,6 +5,7 @@ import type { ProfileDocument } from '@models/profile.model';
 import type { IJobRepository } from '@interfaces/job-repository.interface';
 import type { IProfileRepository } from '@interfaces/profile-repository.interface';
 import type { IBookmarkRepository } from '@interfaces/bookmark-repository.interface';
+import type { IFollowRepository } from '@interfaces/follow-repository.interface';
 
 function createMockJobRepo(overrides: Partial<IJobRepository> = {}): IJobRepository {
   return {
@@ -46,6 +47,17 @@ function createMockBookmarkRepo(overrides: Partial<IBookmarkRepository> = {}): I
     exists: vi.fn().mockResolvedValue(false),
     findBookmarkedTargetIds: vi.fn().mockResolvedValue(new Set()),
     listByUser: vi.fn().mockResolvedValue([]),
+    ...overrides,
+  };
+}
+
+function createMockFollowRepo(overrides: Partial<IFollowRepository> = {}): IFollowRepository {
+  return {
+    create: vi.fn().mockResolvedValue(true),
+    remove: vi.fn().mockResolvedValue(true),
+    exists: vi.fn().mockResolvedValue(false),
+    listFollowingIds: vi.fn().mockResolvedValue([]),
+    listFollowerIds: vi.fn().mockResolvedValue([]),
     ...overrides,
   };
 }
@@ -205,7 +217,7 @@ describe('JobService publish/unpublish/archive/duplicate', () => {
       findById: vi.fn().mockResolvedValue(fakeJob({ status: 'draft' })),
       setStatus: vi.fn().mockResolvedValue(fakeJob({ status: 'open' })),
     });
-    const service = new JobService(jobRepo, createMockProfileRepo(), createMockBookmarkRepo());
+    const service = new JobService(jobRepo, createMockProfileRepo(), createMockBookmarkRepo(), createMockFollowRepo());
 
     const dto = await service.publishJob(recruiterId, 'job-1');
     expect(dto.status).toBe('open');

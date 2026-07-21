@@ -4,6 +4,7 @@ import { createApp } from './app';
 import { connectDatabase, disconnectDatabase } from '@database/index';
 import { initSocket } from '@socket/index';
 import { trendDatasetService } from '@services/trend-dataset.service';
+import { initNotificationListeners } from '@services/notifications/notification-listeners';
 import { logger } from '@utils/logger';
 
 async function bootstrap(): Promise<void> {
@@ -17,6 +18,7 @@ async function bootstrap(): Promise<void> {
   const httpServer = http.createServer(app);
 
   initSocket(httpServer);
+  initNotificationListeners();
 
   const server = httpServer.listen(env.PORT, () => {
     logger.info(`SAWAAR API listening on port ${env.PORT}`, {
