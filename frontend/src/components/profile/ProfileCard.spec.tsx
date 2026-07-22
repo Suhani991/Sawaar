@@ -15,6 +15,7 @@ const baseProfile: PublicProfile = {
   bio: null,
   photoUrl: null,
   coverUrl: null,
+  availability: null,
   skills: ['Pattern Making', 'Sustainable Design', 'Draping', 'Knitwear', 'Tailoring'],
   softwareSkills: [],
   experience: [],

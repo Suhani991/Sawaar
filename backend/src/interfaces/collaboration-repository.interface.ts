@@ -31,6 +31,10 @@ export interface PublicCollaborationFilters {
   skill?: string;
   category?: string;
   projectType?: ProjectType;
+  /** Sprint 14 (Smart Search) — only collaborations with at least one unfilled team slot. */
+  hasOpenPositions?: boolean;
+  /** Sprint 14 (Smart Search) — only collaborations whose timeline starts on/after this date. */
+  startingAfter?: Date;
 }
 
 export type CollaborationSort = 'newest' | 'popular';
@@ -59,4 +63,11 @@ export interface ICollaborationRepository {
   ): Promise<CollaborationListResult>;
   /** "Suggested Skills" discovery — most in-demand skills across public active projects. */
   getTopRequiredSkills(limit: number): Promise<Array<{ skill: string; count: number }>>;
+  /**
+   * Sprint 14 (Smart Search) — "Recommended Collaborations" discovery: public/active
+   * projects ranked by how many of `skills` they require, excluding ones the
+   * viewer already owns. Mirrors ProfileRepository.findCandidatesBySkills's
+   * exact prefilter-by-overlap shape, just on the other side of the match.
+   */
+  recommendForSkills(skills: string[], excludeOwnerId: string, limit: number): Promise<CollaborationDocument[]>;
 }

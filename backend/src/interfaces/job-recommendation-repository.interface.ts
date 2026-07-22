@@ -51,4 +51,12 @@ export interface IJobRecommendationRepository {
     sort: RecommendationSort,
     pagination: NormalizedPagination,
   ): Promise<RecommendationListResult>;
+  /**
+   * Sprint 14 (Smart Search) — "Recommended Jobs" discovery, designer-facing.
+   * Reuses the `{designerId:1, score:-1}` index that already existed for
+   * this exact lookup (see the model's index list) but was never queried
+   * from this side until now — every recommendation was previously only
+   * ever read per-job (recruiter-facing), never per-designer.
+   */
+  listByDesigner(designerId: string, limit: number): Promise<JobRecommendationDocument[]>;
 }

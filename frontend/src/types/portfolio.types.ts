@@ -8,6 +8,10 @@ export interface AggregateAiTags {
   colorPalette: string[];
   fabrics: string[];
   keywords: string[];
+  seasons: string[];
+  occasions: string[];
+  patterns: string[];
+  fashionCategories: string[];
 }
 
 export interface LatestTrendScore {

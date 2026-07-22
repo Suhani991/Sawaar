@@ -4,6 +4,7 @@ import type { IExperienceEntry, IEducationEntry } from '@models/profile.model';
 import type {
   CandidateProfile,
   CreateProfileInput,
+  DesignerSearchFilters,
   IProfileRepository,
   ProfileSearchFilters,
   ProfileSearchResult,
@@ -11,6 +12,25 @@ import type {
 } from '@interfaces/profile-repository.interface';
 import type { NormalizedPagination } from '@utils/pagination';
 import { computeExperienceYears } from '@utils/experience';
+import { cursorFilterDesc, type CursorPayload } from '@utils/cursor-pagination';
+import { escapeRegex } from '@utils/text';
+
+/** MongoDB $expr equivalent of computeExperienceYears (utils/experience.ts) — kept in lockstep with that function's semantics (career span, not summed durations) so the DB filter and the API's own reported number never disagree. */
+const EXPERIENCE_YEARS_EXPR = {
+  $let: {
+    vars: {
+      starts: { $map: { input: '$experience', as: 'e', in: '$$e.from' } },
+      ends: { $map: { input: '$experience', as: 'e', in: { $ifNull: ['$$e.to', '$$NOW'] } } },
+    },
+    in: {
+      $cond: [
+        { $eq: [{ $size: '$experience' }, 0] },
+        0,
+        { $divide: [{ $subtract: [{ $max: '$$ends' }, { $min: '$$starts' }] }, 31557600000] },
+      ],
+    },
+  },
+};
 
 interface CandidateAggregationRow {
   userId: Types.ObjectId;
@@ -135,6 +155,48 @@ export class ProfileRepository implements IProfileRepository {
       experienceYears: computeExperienceYears(row.experience),
       overlapCount: row.overlapCount,
     }));
+  }
+
+  async searchDesignersAdvanced(
+    filters: DesignerSearchFilters,
+    cursor: CursorPayload | null,
+    fetchLimit: number,
+  ): Promise<ProfileDocument[]> {
+    const query: Record<string, unknown> = {
+      profileType: 'designer',
+      ...cursorFilterDesc(cursor, 'createdAt', (v) => new Date(v)),
+    };
+
+    if (filters.skills?.length) {
+      query.skills = { $in: filters.skills };
+    }
+    if (filters.softwareSkills?.length) {
+      query.softwareSkills = { $in: filters.softwareSkills };
+    }
+    if (filters.city) {
+      query['location.city'] = filters.city;
+    }
+    if (filters.country) {
+      query['location.country'] = filters.country;
+    }
+    if (filters.availability) {
+      query.availability = filters.availability;
+    }
+    if (filters.educationQuery) {
+      const pattern = new RegExp(escapeRegex(filters.educationQuery), 'i');
+      query.$or = [{ 'education.institute': pattern }, { 'education.degree': pattern }];
+    }
+    if (filters.minExperienceYears !== undefined) {
+      query.$expr = { $gte: [EXPERIENCE_YEARS_EXPR, filters.minExperienceYears] };
+    }
+    if (filters.q) {
+      query.$text = { $search: filters.q };
+    }
+
+    // Sorted chronologically, not by $text relevance — same reasoning as
+    // PostRepository.search(): a relevance-ranked sort isn't monotonic, so it
+    // can't drive a stable cursor (see utils/cursor-pagination.ts).
+    return ProfileModel.find(query).sort({ createdAt: -1, _id: -1 }).limit(fetchLimit);
   }
 }
 

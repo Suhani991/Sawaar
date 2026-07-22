@@ -161,3 +161,21 @@ export const messagingRateLimiter = rateLimit({
     message: 'Too many messages, please slow down.',
   },
 });
+
+/**
+ * Search reads are cheap single-collection queries with no external API
+ * cost, like engagementRateLimiter — but a search can touch up to five
+ * collections at once (global search) or be typed character-by-character
+ * (autocomplete), so this sits a little tighter than engagementRateLimiter's
+ * 300/15min to bound that fan-out cost under a scripted scraping loop.
+ */
+export const searchRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 200,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many search requests, please slow down.',
+  },
+});

@@ -9,6 +9,9 @@ import { Schema, model, type HydratedDocument, type Types } from 'mongoose';
  */
 export type ProfileType = 'designer' | 'recruiter' | 'brand';
 
+/** Sprint 14 (Smart Search) — designer-search "Availability" filter. Additive, null until the designer sets it. */
+export type ProfileAvailability = 'available' | 'busy' | 'not_available';
+
 export interface IExperienceEntry {
   title: string;
   company: string;
@@ -64,6 +67,8 @@ export interface IProfile {
   careerGoals: string | null;
   /** Roles/areas the designer is targeting (e.g. "Luxury Womenswear", "Sustainable Design"). Additive. */
   jobInterests: string[];
+  /** Sprint 14: self-reported work availability — null until the designer sets it. Additive. */
+  availability: ProfileAvailability | null;
   followersCount: number;
   followingCount: number;
   portfolioProjectsCount: number;
@@ -179,6 +184,11 @@ const profileSchema = new Schema<IProfile>(
       default: [],
       validate: maxArrayLength(10),
     },
+    availability: {
+      type: String,
+      enum: ['available', 'busy', 'not_available'],
+      default: null,
+    },
     followersCount: { type: Number, default: 0, min: 0 },
     followingCount: { type: Number, default: 0, min: 0 },
     portfolioProjectsCount: { type: Number, default: 0, min: 0 },
@@ -189,6 +199,7 @@ const profileSchema = new Schema<IProfile>(
 profileSchema.index({ skills: 1 });
 profileSchema.index({ softwareSkills: 1 });
 profileSchema.index({ profileType: 1 });
+profileSchema.index({ availability: 1 });
 profileSchema.index({ 'location.city': 1, 'location.country': 1 });
 profileSchema.index(
   { displayName: 'text', bio: 'text', skills: 'text', softwareSkills: 'text' },

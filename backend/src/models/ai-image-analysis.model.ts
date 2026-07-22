@@ -100,6 +100,10 @@ aiImageAnalysisSchema.index({ fabric: 1 });
 aiImageAnalysisSchema.index({ occasion: 1 });
 aiImageAnalysisSchema.index({ season: 1 });
 aiImageAnalysisSchema.index({ keywords: 1 });
+// Sprint 14 (Smart Search) additions.
+aiImageAnalysisSchema.index({ pattern: 1 });
+aiImageAnalysisSchema.index({ fashionCategory: 1 });
+aiImageAnalysisSchema.index({ colorPalette: 1 });
 
 export type AIImageAnalysisDocument = HydratedDocument<IAIImageAnalysis>;
 export const AIImageAnalysisModel = model<IAIImageAnalysis>(

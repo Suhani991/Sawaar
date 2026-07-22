@@ -43,6 +43,7 @@ function createMockProfileRepo(overrides: Partial<IProfileRepository> = {}): IPr
     search: vi.fn(),
     findCandidatesBySkills: vi.fn(),
     findByUserIds: vi.fn(),
+    searchDesignersAdvanced: vi.fn().mockResolvedValue([]),
     ...overrides,
   };
 }

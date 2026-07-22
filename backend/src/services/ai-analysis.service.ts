@@ -85,16 +85,25 @@ function mergeUnique(existing: string[], additions: string[]): string[] {
   return Array.from(new Set([...existing, ...additions])).slice(-MAX_AGGREGATE_TAGS);
 }
 
+/** Drops null/empty values before merging — `mergeUnique` would otherwise happily accumulate literal "null" placeholders for fields StyleSense didn't detect on a given image. */
+function presentOnly(values: Array<string | null>): string[] {
+  return values.filter((value): value is string => Boolean(value));
+}
+
 function mergeAggregateTags(
   existing: IAggregateAiTags,
   result: AnalysisResultFields,
 ): IAggregateAiTags {
   return {
-    garmentTypes: mergeUnique(existing.garmentTypes, [result.garmentType]),
-    styles: mergeUnique(existing.styles, [result.style]),
+    garmentTypes: mergeUnique(existing.garmentTypes, presentOnly([result.garmentType])),
+    styles: mergeUnique(existing.styles, presentOnly([result.style])),
     colorPalette: mergeUnique(existing.colorPalette, result.colorPalette),
-    fabrics: mergeUnique(existing.fabrics, [result.fabric]),
+    fabrics: mergeUnique(existing.fabrics, presentOnly([result.fabric])),
     keywords: mergeUnique(existing.keywords, result.keywords),
+    seasons: mergeUnique(existing.seasons ?? [], presentOnly([result.season])),
+    occasions: mergeUnique(existing.occasions ?? [], presentOnly([result.occasion])),
+    patterns: mergeUnique(existing.patterns ?? [], presentOnly([result.pattern])),
+    fashionCategories: mergeUnique(existing.fashionCategories ?? [], presentOnly([result.fashionCategory])),
   };
 }
 

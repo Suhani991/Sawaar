@@ -73,6 +73,8 @@ function createMockProjectRepo(
     listByOwner: vi.fn(),
     listPublic: vi.fn(),
     findAllByOwner: vi.fn().mockResolvedValue([{ id: projectId.toString() } as PortfolioProjectDocument]),
+    searchAdvanced: vi.fn().mockResolvedValue([]),
+    listTrending: vi.fn().mockResolvedValue([]),
     ...overrides,
   };
 }

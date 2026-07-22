@@ -80,6 +80,7 @@ export const updateProfileSchema = z
     company: companyInfoSchema.optional(),
     careerGoals: z.string().max(1000).optional(),
     jobInterests: z.array(z.string().min(1).max(100)).max(10).optional(),
+    availability: z.enum(['available', 'busy', 'not_available']).optional(),
   })
   .strict();
 export type UpdateProfileDto = z.infer<typeof updateProfileSchema>;

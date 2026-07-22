@@ -42,6 +42,9 @@ export const ROUTES = {
   NOTIFICATIONS: '/notifications',
   NOTIFICATION_PREFERENCES: '/notifications/preferences',
 
+  SEARCH: '/search',
+  DISCOVER: '/discover',
+
   COLLABORATIONS_BROWSE: '/collaborations',
   COLLABORATIONS_MY: '/collaborations/mine',
   COLLABORATION_NEW: '/collaborations/new',

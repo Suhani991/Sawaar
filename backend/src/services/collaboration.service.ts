@@ -64,6 +64,8 @@ export interface ListPublicCollaborationsQuery {
   category?: string;
   projectType?: ProjectType;
   sort?: 'newest' | 'popular';
+  hasOpenPositions?: boolean;
+  startingAfter?: Date;
 }
 
 /**
@@ -166,6 +168,8 @@ export class CollaborationService {
       skill: query.skill,
       category: query.category,
       projectType: query.projectType,
+      hasOpenPositions: query.hasOpenPositions,
+      startingAfter: query.startingAfter,
     };
     const { items, totalItems } = await this.collaborationRepo.listPublic(
       filters,

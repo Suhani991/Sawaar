@@ -1,4 +1,5 @@
 export type ProfileType = 'designer' | 'recruiter' | 'brand';
+export type ProfileAvailability = 'available' | 'busy' | 'not_available';
 
 export interface ExperienceEntry {
   title: string;
@@ -51,6 +52,7 @@ export interface OwnerProfile {
   socialLinks: SocialLinks;
   location: { city?: string; country?: string } | null;
   company: CompanyInfo | null;
+  availability: ProfileAvailability | null;
   followersCount: number;
   followingCount: number;
   portfolioProjectsCount: number;

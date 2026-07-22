@@ -93,8 +93,11 @@ export interface ListPublicJobsQuery {
   skill?: string;
   category?: string;
   type?: JobEmploymentType;
+  experienceLevel?: JobExperienceLevel;
   city?: string;
   remote?: boolean;
+  minSalary?: number;
+  maxSalary?: number;
 }
 
 export class JobService {

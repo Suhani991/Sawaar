@@ -83,6 +83,12 @@ export class JobRecommendationRepository implements IJobRecommendationRepository
 
     return { items, totalItems };
   }
+
+  async listByDesigner(designerId: string, limit: number): Promise<JobRecommendationDocument[]> {
+    return JobRecommendationModel.find({ designerId, expiresAt: { $gt: new Date() } })
+      .sort({ score: -1 })
+      .limit(limit);
+  }
 }
 
 export const jobRecommendationRepository = new JobRecommendationRepository();

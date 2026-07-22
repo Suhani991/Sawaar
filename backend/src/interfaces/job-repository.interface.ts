@@ -31,8 +31,12 @@ export interface PublicJobFilters {
   skill?: string;
   category?: string;
   type?: JobEmploymentType;
+  experienceLevel?: JobExperienceLevel;
   city?: string;
   remote?: boolean;
+  /** Sprint 14 (Smart Search) — matches jobs whose salaryRange overlaps [minSalary, maxSalary]. */
+  minSalary?: number;
+  maxSalary?: number;
 }
 
 export interface JobListResult {

@@ -19,6 +19,11 @@ export interface IAggregateAiTags {
   colorPalette: string[];
   fabrics: string[];
   keywords: string[];
+  /** Sprint 14 (Smart Search) — rolled up from AIImageAnalysis for Portfolio Search's season/occasion/pattern/fashion-category filters. Additive; empty until a project's media is (re-)analyzed. */
+  seasons: string[];
+  occasions: string[];
+  patterns: string[];
+  fashionCategories: string[];
 }
 
 export interface ILatestTrendScore {
@@ -58,6 +63,10 @@ const aggregateAiTagsSchema = new Schema<IAggregateAiTags>(
     colorPalette: { type: [String], default: [] },
     fabrics: { type: [String], default: [] },
     keywords: { type: [String], default: [] },
+    seasons: { type: [String], default: [] },
+    occasions: { type: [String], default: [] },
+    patterns: { type: [String], default: [] },
+    fashionCategories: { type: [String], default: [] },
   },
   { _id: false },
 );
@@ -127,6 +136,16 @@ portfolioProjectSchema.index({ subcategory: 1 });
 portfolioProjectSchema.index({ tags: 1 });
 portfolioProjectSchema.index({ visibility: 1 });
 portfolioProjectSchema.index({ 'aggregateAiTags.keywords': 1 });
+// Sprint 14 (Smart Search) — Portfolio Search's garment/style/color/fabric/season/occasion/pattern/category filters.
+portfolioProjectSchema.index({ 'aggregateAiTags.garmentTypes': 1 });
+portfolioProjectSchema.index({ 'aggregateAiTags.styles': 1 });
+portfolioProjectSchema.index({ 'aggregateAiTags.colorPalette': 1 });
+portfolioProjectSchema.index({ 'aggregateAiTags.fabrics': 1 });
+portfolioProjectSchema.index({ 'aggregateAiTags.seasons': 1 });
+portfolioProjectSchema.index({ 'aggregateAiTags.occasions': 1 });
+portfolioProjectSchema.index({ 'aggregateAiTags.patterns': 1 });
+portfolioProjectSchema.index({ 'aggregateAiTags.fashionCategories': 1 });
+portfolioProjectSchema.index({ 'latestTrendScore.score': -1 });
 portfolioProjectSchema.index(
   { title: 'text', description: 'text', tags: 'text' },
   { name: 'portfolio_project_search_index' },

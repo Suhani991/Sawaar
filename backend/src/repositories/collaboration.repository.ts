@@ -1,3 +1,4 @@
+import { Types } from 'mongoose';
 import { CollaborationModel, type CollaborationDocument, type CollaborationStatus } from '@models/collaboration.model';
 import type {
   CollaborationCountField,
@@ -76,6 +77,12 @@ export class CollaborationRepository implements ICollaborationRepository {
     if (filters.projectType) {
       query.projectType = filters.projectType;
     }
+    if (filters.hasOpenPositions) {
+      query.$expr = { $lt: ['$membersCount', '$maxTeamSize'] };
+    }
+    if (filters.startingAfter) {
+      query['timeline.startDate'] = { $gte: filters.startingAfter };
+    }
     if (filters.q) {
       query.$text = { $search: filters.q };
     }
@@ -108,6 +115,30 @@ export class CollaborationRepository implements ICollaborationRepository {
       { $limit: limit },
     ]);
     return rows.map((row) => ({ skill: row._id, count: row.count }));
+  }
+
+  async recommendForSkills(skills: string[], excludeOwnerId: string, limit: number): Promise<CollaborationDocument[]> {
+    if (skills.length === 0) {
+      return [];
+    }
+    const rows = await CollaborationModel.aggregate<{ _id: Types.ObjectId }>([
+      {
+        $match: {
+          ...PUBLIC_ACTIVE,
+          ownerId: { $ne: new Types.ObjectId(excludeOwnerId) },
+          requiredSkills: { $in: skills },
+        },
+      },
+      { $addFields: { overlapCount: { $size: { $setIntersection: ['$requiredSkills', skills] } } } },
+      { $sort: { overlapCount: -1, createdAt: -1 } },
+      { $limit: limit },
+      { $project: { _id: 1 } },
+    ]);
+    const ids = rows.map((row) => row._id);
+    const docs = await CollaborationModel.find({ _id: { $in: ids } });
+    // Aggregation doesn't preserve $limit-stage order once re-fetched via find() — restore the overlap-ranked order.
+    const byId = new Map(docs.map((doc) => [doc.id as string, doc]));
+    return ids.map((id) => byId.get(id.toString())).filter((doc): doc is CollaborationDocument => Boolean(doc));
   }
 }
 

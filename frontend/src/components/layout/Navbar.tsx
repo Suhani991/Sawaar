@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@hooks/useAuth';
 import { Button } from '@components/ui/Button';
 import { NotificationBell } from '@components/notifications/NotificationBell';
+import { GlobalSearchBar } from '@components/search/GlobalSearchBar';
 import { ROUTES } from '@constants/routes.constants';
 
 export function Navbar() {
@@ -19,12 +20,17 @@ export function Navbar() {
         SAWAAR
       </Link>
 
+      {!isLoading && <GlobalSearchBar />}
+
       {!isLoading && (
         <nav className="flex items-center gap-4">
           {isAuthenticated && user ? (
             <>
               <Link to={ROUTES.FEED} className="text-sm text-ivory-200 hover:text-gold-400">
                 Feed
+              </Link>
+              <Link to={ROUTES.DISCOVER} className="text-sm text-ivory-200 hover:text-gold-400">
+                Discover
               </Link>
               <Link to={ROUTES.MESSAGES} className="text-sm text-ivory-200 hover:text-gold-400">
                 Messages

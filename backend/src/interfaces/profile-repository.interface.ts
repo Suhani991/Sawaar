@@ -1,5 +1,6 @@
-import type { IProfile, ProfileDocument, ProfileType } from '@models/profile.model';
+import type { IProfile, ProfileAvailability, ProfileDocument, ProfileType } from '@models/profile.model';
 import type { NormalizedPagination } from '@utils/pagination';
+import type { CursorPayload } from '@utils/cursor-pagination';
 
 export type CreateProfileInput = Pick<IProfile, 'userId' | 'profileType' | 'displayName'>;
 
@@ -25,6 +26,7 @@ export type UpdateProfileInput = Partial<
     | 'company'
     | 'careerGoals'
     | 'jobInterests'
+    | 'availability'
   >
 >;
 
@@ -39,6 +41,25 @@ export interface ProfileSearchFilters {
 export interface ProfileSearchResult {
   items: ProfileDocument[];
   totalItems: number;
+}
+
+/**
+ * Sprint 14 (Smart Search) — the Designer Search feature's full filter set.
+ * Deliberately a separate shape from `ProfileSearchFilters` (used by the
+ * existing `/profiles/search` endpoint) rather than extending it, so that
+ * endpoint's behavior/tests are untouched — this is new surface, not a
+ * redesign of the existing one.
+ */
+export interface DesignerSearchFilters {
+  q?: string;
+  skills?: string[];
+  softwareSkills?: string[];
+  city?: string;
+  country?: string;
+  /** Substring match against any experience/education institute or degree — approximates "Specialization"/"Education" filters without a dedicated schema field. */
+  educationQuery?: string;
+  availability?: ProfileAvailability;
+  minExperienceYears?: number;
 }
 
 /**
@@ -81,4 +102,10 @@ export interface IProfileRepository {
   findCandidatesBySkills(skills: string[], limit: number): Promise<CandidateProfile[]>;
   /** Batch lookup by owning userId — avoids N+1 when enriching a list of recommendations with designer display info. */
   findByUserIds(userIds: string[]): Promise<ProfileDocument[]>;
+  /** Sprint 14 (Smart Search) — Designer Search's cursor-paginated advanced filter query. */
+  searchDesignersAdvanced(
+    filters: DesignerSearchFilters,
+    cursor: CursorPayload | null,
+    fetchLimit: number,
+  ): Promise<ProfileDocument[]>;
 }

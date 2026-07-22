@@ -6,6 +6,7 @@ import type {
   ProjectVisibility,
 } from '@models/portfolio-project.model';
 import type { NormalizedPagination } from '@utils/pagination';
+import type { CursorPayload } from '@utils/cursor-pagination';
 
 export interface CreateProjectInput {
   ownerId: Types.ObjectId;
@@ -33,6 +34,27 @@ export interface PublicProjectFilters {
 export interface ProjectListResult {
   items: PortfolioProjectDocument[];
   totalItems: number;
+}
+
+/**
+ * Sprint 14 (Smart Search) — Portfolio Search's full filter set, matched
+ * against the StyleSense rollup on `aggregateAiTags` (see portfolio-project.model.ts).
+ * A separate shape from `PublicProjectFilters` (existing `/portfolio-projects`
+ * browse endpoint) so that endpoint stays untouched.
+ */
+export interface PortfolioSearchFilters {
+  q?: string;
+  category?: string;
+  garmentType?: string;
+  style?: string;
+  fabric?: string;
+  color?: string;
+  season?: string;
+  occasion?: string;
+  pattern?: string;
+  /** Matches `aggregateAiTags.keywords` — the free-form StyleSense tag list. */
+  styleSenseTag?: string;
+  minTrendScore?: number;
 }
 
 export interface IPortfolioProjectRepository {
@@ -67,4 +89,12 @@ export interface IPortfolioProjectRepository {
     filters: PublicProjectFilters,
     pagination: NormalizedPagination,
   ): Promise<ProjectListResult>;
+  /** Sprint 14 (Smart Search) — cursor-paginated Portfolio Search over public projects. */
+  searchAdvanced(
+    filters: PortfolioSearchFilters,
+    cursor: CursorPayload | null,
+    fetchLimit: number,
+  ): Promise<PortfolioProjectDocument[]>;
+  /** Sprint 14 (Smart Search) — "Trending Portfolios" discovery: public projects ranked by recent engagement, computed at query time (small collection, no persisted score needed). */
+  listTrending(limit: number): Promise<PortfolioProjectDocument[]>;
 }

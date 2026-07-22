@@ -61,6 +61,7 @@ function createMockRecommendationRepo(
     existsFreshByJob: vi.fn(),
     countFreshByJobs: vi.fn().mockResolvedValue(0),
     listByJob: vi.fn(),
+    listByDesigner: vi.fn().mockResolvedValue([]),
     ...overrides,
   };
 }

@@ -1,3 +1,8 @@
+/** Escapes regex metacharacters in free user input before building a `RegExp` from it (e.g. a substring-match search filter) — without this, a query like "C++" or "(bridal)" would throw or silently match everything. */
+export function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 /**
  * Canonical form of a fashion tag (a StyleSense label, a job skill, a trend
  * element) for equality matching. Shared by the TalentMatch and TrendPulse

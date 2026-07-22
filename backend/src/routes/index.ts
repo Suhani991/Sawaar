@@ -20,6 +20,7 @@ import { taskByIdRouter, taskCommentByIdRouter, taskAttachmentByIdRouter } from 
 import conversationRoutes from '@routes/conversation.routes';
 import { messageByIdRouter } from '@routes/message.routes';
 import notificationRoutes from '@routes/notification.routes';
+import searchRoutes from '@routes/search.routes';
 
 /**
  * Aggregates every module's route file under the API prefix mounted in app.ts.
@@ -52,5 +53,6 @@ router.use('/task-attachments', taskAttachmentByIdRouter);
 router.use('/conversations', conversationRoutes);
 router.use('/messages', messageByIdRouter);
 router.use('/notifications', notificationRoutes);
+router.use('/search', searchRoutes);
 
 export default router;

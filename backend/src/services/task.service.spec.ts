@@ -60,6 +60,7 @@ function createMockCollaborationRepo(
     listByIds: vi.fn(),
     listPublic: vi.fn(),
     getTopRequiredSkills: vi.fn().mockResolvedValue([]),
+    recommendForSkills: vi.fn().mockResolvedValue([]),
     ...overrides,
   };
 }

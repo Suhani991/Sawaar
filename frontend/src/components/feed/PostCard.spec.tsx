@@ -81,6 +81,7 @@ beforeEach(() => {
     bio: null,
     photoUrl: null,
     coverUrl: null,
+    availability: null,
     skills: [],
     softwareSkills: [],
     experience: [],

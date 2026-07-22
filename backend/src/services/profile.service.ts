@@ -5,6 +5,7 @@ import type {
   IEducationEntry,
   IExperienceEntry,
   ISocialLinks,
+  ProfileAvailability,
   ProfileDocument,
   ProfileType,
 } from '@models/profile.model';
@@ -46,6 +47,7 @@ export interface OwnerProfileDto {
   company: ICompanyInfo | null;
   careerGoals: string | null;
   jobInterests: string[];
+  availability: ProfileAvailability | null;
   followersCount: number;
   followingCount: number;
   portfolioProjectsCount: number;
@@ -78,6 +80,7 @@ function toOwnerProfileDto(user: UserDocument, profile: ProfileDocument): OwnerP
     company: profile.company,
     careerGoals: profile.careerGoals,
     jobInterests: profile.jobInterests,
+    availability: profile.availability,
     followersCount: profile.followersCount,
     followingCount: profile.followingCount,
     portfolioProjectsCount: profile.portfolioProjectsCount,
@@ -85,7 +88,8 @@ function toOwnerProfileDto(user: UserDocument, profile: ProfileDocument): OwnerP
   };
 }
 
-function toPublicProfileDto(user: UserDocument, profile: ProfileDocument): PublicProfileDto {
+/** Exported for reuse by the Search module (Designer Search results reuse this exact shape). */
+export function toPublicProfileDto(user: UserDocument, profile: ProfileDocument): PublicProfileDto {
   const { phone: _phone, email: _email, ...rest } = toOwnerProfileDto(user, profile);
   return rest;
 }

@@ -68,11 +68,20 @@ export class JobRepository implements IJobRepository {
     if (filters.type) {
       query.type = filters.type;
     }
+    if (filters.experienceLevel) {
+      query.experienceLevel = filters.experienceLevel;
+    }
     if (filters.city) {
       query['location.city'] = filters.city;
     }
     if (filters.remote !== undefined) {
       query['location.remote'] = filters.remote;
+    }
+    if (filters.minSalary !== undefined) {
+      query['salaryRange.max'] = { $gte: filters.minSalary };
+    }
+    if (filters.maxSalary !== undefined) {
+      query['salaryRange.min'] = { $lte: filters.maxSalary };
     }
     if (filters.q) {
       query.$text = { $search: filters.q };

@@ -28,6 +28,8 @@ import { FeedPage } from '@pages/FeedPage';
 import { MessagesPage } from '@pages/MessagesPage';
 import { NotificationsPage } from '@pages/NotificationsPage';
 import { NotificationPreferencesPage } from '@pages/NotificationPreferencesPage';
+import { SearchPage } from '@pages/SearchPage';
+import { DiscoverPage } from '@pages/DiscoverPage';
 import { CollaborationsBoardPage } from '@pages/CollaborationsBoardPage';
 import { CreateCollaborationPage } from '@pages/CreateCollaborationPage';
 import { MyCollaborationsPage } from '@pages/MyCollaborationsPage';
@@ -203,6 +205,16 @@ export function AppRoutes() {
           element={
             <ProtectedRoute>
               <MessagesPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route path={ROUTES.SEARCH} element={<SearchPage />} />
+        <Route
+          path={ROUTES.DISCOVER}
+          element={
+            <ProtectedRoute>
+              <DiscoverPage />
             </ProtectedRoute>
           }
         />
