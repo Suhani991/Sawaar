@@ -44,6 +44,10 @@ export interface IJobApplicationRepository {
     fetchLimit: number,
   ): Promise<JobApplicationDocument[]>;
   countByJob(jobId: string): Promise<number>;
+  /** Sprint 15 (Analytics) — a designer's total applications submitted, across every job. */
+  countByDesigner(designerId: string): Promise<number>;
+  /** Sprint 15 (Analytics) — a designer's own pipeline-stage breakdown, across every job applied to; feeds "TalentMatch Success Rate". */
+  countByStatusForDesigner(designerId: string): Promise<Record<ApplicationStatus, number>>;
   /** Every application against any of these jobs, newest first, capped — feeds recruiter dashboard "recent activity" and analytics aggregations. */
   listByJobIds(jobIds: string[], limit: number): Promise<JobApplicationDocument[]>;
   countByJobIds(jobIds: string[]): Promise<number>;

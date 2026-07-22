@@ -43,6 +43,9 @@ export function Navbar() {
                   <Link to={ROUTES.RECRUITER_DASHBOARD} className="text-sm text-ivory-200 hover:text-gold-400">
                     Dashboard
                   </Link>
+                  <Link to={ROUTES.ANALYTICS} className="text-sm text-ivory-200 hover:text-gold-400">
+                    Analytics
+                  </Link>
                 </>
               ) : (
                 <>
@@ -66,6 +69,9 @@ export function Navbar() {
                   </Link>
                   <Link to={ROUTES.MENTOR} className="text-sm text-ivory-200 hover:text-gold-400">
                     Mentor
+                  </Link>
+                  <Link to={ROUTES.ANALYTICS} className="text-sm text-ivory-200 hover:text-gold-400">
+                    Analytics
                   </Link>
                   <Link to={ROUTES.COLLABORATIONS_BROWSE} className="text-sm text-ivory-200 hover:text-gold-400">
                     Collaborate

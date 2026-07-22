@@ -1,3 +1,4 @@
+import type { PipelineStage } from 'mongoose';
 import { AIImageAnalysisModel, type AIImageAnalysisDocument } from '@models/ai-image-analysis.model';
 import type {
   CreateAnalysisInput,
@@ -61,6 +62,32 @@ export class AIImageAnalysisRepository implements IAIAnalysisRepository {
 
   async deleteByMediaId(mediaId: string): Promise<void> {
     await AIImageAnalysisModel.deleteOne({ mediaId });
+  }
+
+  async getFieldDistribution(
+    field: 'style' | 'fabric' | 'colorPalette' | 'keywords',
+    limit: number,
+    sinceDate?: Date,
+  ): Promise<Array<{ term: string; count: number }>> {
+    const match: Record<string, unknown> = { status: 'completed' };
+    if (sinceDate) {
+      match.analyzedAt = { $gte: sinceDate };
+    }
+    const isArrayField = field === 'colorPalette' || field === 'keywords';
+    const pipeline: PipelineStage[] = [{ $match: match }];
+    if (isArrayField) {
+      pipeline.push({ $unwind: `$${field}` });
+    } else {
+      // Scalar fields are nullable — never group a "no tag detected" null into the ranking.
+      pipeline.push({ $match: { [field]: { $ne: null } } });
+    }
+    pipeline.push(
+      { $group: { _id: `$${field}`, count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+      { $limit: limit },
+    );
+    const rows = await AIImageAnalysisModel.aggregate<{ _id: string; count: number }>(pipeline);
+    return rows.map((row) => ({ term: row._id, count: row.count }));
   }
 }
 

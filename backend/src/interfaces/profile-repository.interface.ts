@@ -89,6 +89,8 @@ export interface IProfileRepository {
   incrementPortfolioProjectsCount(userId: string, delta: number): Promise<void>;
   incrementFollowersCount(userId: string, delta: number): Promise<void>;
   incrementFollowingCount(userId: string, delta: number): Promise<void>;
+  /** Sprint 15 (Analytics) — mirrors Post/Job's own viewsCount increment, same reasoning: a cheap denormalized total for non-owner reads. */
+  incrementViewsCount(userId: string, delta: number): Promise<void>;
   search(
     filters: ProfileSearchFilters,
     pagination: NormalizedPagination,
@@ -108,4 +110,6 @@ export interface IProfileRepository {
     cursor: CursorPayload | null,
     fetchLimit: number,
   ): Promise<ProfileDocument[]>;
+  /** Sprint 15 (Analytics) — "Popular Skills" (Community Analytics), designer profiles only. */
+  getSkillDistribution(limit: number): Promise<Array<{ term: string; count: number }>>;
 }

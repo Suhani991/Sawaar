@@ -32,4 +32,6 @@ export interface ICollaborationInvitationRepository {
     cursor: CursorPayload | null,
     fetchLimit: number,
   ): Promise<CollaborationInvitationDocument[]>;
+  /** Sprint 15 (Analytics) — "Collaboration Requests"/"Accepted Collaborations" counts for a designer. */
+  countByInvitee(inviteeId: string, status?: InvitationStatus): Promise<number>;
 }

@@ -30,4 +30,7 @@ export interface IUserRepository {
   markEmailVerified(userId: string): Promise<void>;
 
   updateLastLoginAt(userId: string): Promise<void>;
+
+  /** Sprint 15 (Analytics) — "Community Growth": new signups within a bucket. */
+  countCreatedBetween(start: Date, end: Date): Promise<number>;
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { portfolioApi } from '@/api/portfolio.api';
+import { searchApi } from '@/api/search.api';
 import { useAuth } from '@hooks/useAuth';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
@@ -30,6 +31,15 @@ export function PortfolioDetailPage() {
       .catch((err: unknown) => setError(getApiErrorMessage(err, 'Project not found.')))
       .finally(() => setIsLoading(false));
   }, [id]);
+
+  // Feeds Analytics' "Portfolio Views"/"Recruiter Profile Visits" — skip logging a
+  // viewer's own visits to their own project, same as the backend's own viewsCount guard.
+  useEffect(() => {
+    if (!id || !user || data?.project.ownerId === user.id) return;
+    searchApi.recordView('portfolio', id).catch(() => {
+      // Best-effort — a failed view-history write shouldn't block the reader.
+    });
+  }, [id, user, data?.project.ownerId]);
 
   async function handleDelete(): Promise<void> {
     if (!id || !window.confirm('Delete this project and all its media? This cannot be undone.')) {

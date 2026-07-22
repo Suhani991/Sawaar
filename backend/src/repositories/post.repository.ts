@@ -1,3 +1,4 @@
+import { Types } from 'mongoose';
 import { PostModel, type PostDocument } from '@models/post.model';
 import type {
   CreatePostInput,
@@ -114,6 +115,45 @@ export class PostRepository implements IPostRepository {
 
   async setEditorsPick(id: string, value: boolean): Promise<void> {
     await PostModel.updateOne({ _id: id }, { $set: { isEditorsPick: value } });
+  }
+
+  async getTopAuthors(limit: number, sinceDate?: Date): Promise<Array<{ authorId: string; count: number }>> {
+    const match: Record<string, unknown> = { ...PUBLISHED };
+    if (sinceDate) {
+      match.createdAt = { $gte: sinceDate };
+    }
+    const rows = await PostModel.aggregate<{ _id: Types.ObjectId; count: number }>([
+      { $match: match },
+      { $group: { _id: '$authorId', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+      { $limit: limit },
+    ]);
+    return rows.map((row) => ({ authorId: row._id.toString(), count: row.count }));
+  }
+
+  async sumEngagementByAuthor(
+    authorId: string,
+  ): Promise<{ views: number; likes: number; comments: number; bookmarks: number; shares: number }> {
+    const rows = await PostModel.aggregate<{
+      views: number;
+      likes: number;
+      comments: number;
+      bookmarks: number;
+      shares: number;
+    }>([
+      { $match: { authorId: new Types.ObjectId(authorId), ...PUBLISHED } },
+      {
+        $group: {
+          _id: null,
+          views: { $sum: '$viewsCount' },
+          likes: { $sum: '$likesCount' },
+          comments: { $sum: '$commentsCount' },
+          bookmarks: { $sum: '$bookmarksCount' },
+          shares: { $sum: '$sharesCount' },
+        },
+      },
+    ]);
+    return rows[0] ?? { views: 0, likes: 0, comments: 0, bookmarks: 0, shares: 0 };
   }
 }
 

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { asyncHandler } from '@utils/asyncHandler';
 import { validateRequest } from '@middleware/validateRequest';
 import { authGuard } from '@middleware/authGuard';
+import { optionalAuth } from '@middleware/optionalAuth';
 import { permissionGuard } from '@middleware/permissionGuard';
 import { uploadSingleImage } from '@middleware/upload';
 import { uploadRateLimiter } from '@middleware/rateLimiter';
@@ -63,12 +64,14 @@ router.get(
 
 router.get(
   '/username/:username',
+  optionalAuth,
   validateRequest(usernameParamSchema, 'params'),
   asyncHandler(profileController.getPublicProfileByUsername),
 );
 
 router.get(
   '/:userId',
+  optionalAuth,
   validateRequest(userIdParamSchema, 'params'),
   asyncHandler(profileController.getPublicProfileById),
 );

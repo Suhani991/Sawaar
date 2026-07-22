@@ -77,6 +77,27 @@ export class JobApplicationRepository implements IJobApplicationRepository {
     return JobApplicationModel.countDocuments({ jobId });
   }
 
+  async countByDesigner(designerId: string): Promise<number> {
+    return JobApplicationModel.countDocuments({ designerId });
+  }
+
+  async countByStatusForDesigner(designerId: string): Promise<Record<ApplicationStatus, number>> {
+    const base = Object.fromEntries(ALL_STATUSES.map((status) => [status, 0])) as Record<
+      ApplicationStatus,
+      number
+    >;
+
+    const rows = await JobApplicationModel.aggregate<{ _id: ApplicationStatus; count: number }>([
+      { $match: { designerId: new Types.ObjectId(designerId) } },
+      { $group: { _id: '$status', count: { $sum: 1 } } },
+    ]);
+
+    for (const row of rows) {
+      base[row._id] = row.count;
+    }
+    return base;
+  }
+
   async listByJobIds(jobIds: string[], limit: number): Promise<JobApplicationDocument[]> {
     if (jobIds.length === 0) {
       return [];

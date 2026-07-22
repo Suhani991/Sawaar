@@ -72,6 +72,8 @@ export interface IProfile {
   followersCount: number;
   followingCount: number;
   portfolioProjectsCount: number;
+  /** Sprint 15 (Analytics) — denormalized total, incremented on each non-owner profile read. Mirrors Post.viewsCount/Job.viewsCount. */
+  viewsCount: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -192,6 +194,7 @@ const profileSchema = new Schema<IProfile>(
     followersCount: { type: Number, default: 0, min: 0 },
     followingCount: { type: Number, default: 0, min: 0 },
     portfolioProjectsCount: { type: Number, default: 0, min: 0 },
+    viewsCount: { type: Number, default: 0, min: 0 },
   },
   { timestamps: true },
 );

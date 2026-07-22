@@ -32,4 +32,15 @@ export interface IAIAnalysisRepository {
    */
   findCompletedByOwner(ownerId: string): Promise<AIImageAnalysisDocument[]>;
   deleteByMediaId(mediaId: string): Promise<void>;
+  /**
+   * Sprint 15 (Analytics) — "Trending Colors/Fabrics/Styles"/"Most Used AI
+   * Tags" (Community Analytics). One generic method for all four since
+   * they're the same shape query against a different field; `colorPalette`
+   * and `keywords` are arrays (unwound), the others are scalars.
+   */
+  getFieldDistribution(
+    field: 'style' | 'fabric' | 'colorPalette' | 'keywords',
+    limit: number,
+    sinceDate?: Date,
+  ): Promise<Array<{ term: string; count: number }>>;
 }

@@ -1,4 +1,5 @@
-import { SearchHistoryModel, type SearchHistoryDocument } from '@models/search-history.model';
+import { Types } from 'mongoose';
+import { SearchHistoryModel, type SearchHistoryDocument, type SearchEntityType } from '@models/search-history.model';
 import type {
   ISearchHistoryRepository,
   RecordSearchInput,
@@ -64,6 +65,24 @@ export class SearchHistoryRepository implements ISearchHistoryRepository {
     }
     const result = await SearchHistoryModel.deleteMany(query);
     return result.deletedCount;
+  }
+
+  async countViewsByViewerRole(entityType: SearchEntityType, entityId: string, viewerRole: string): Promise<number> {
+    const rows = await SearchHistoryModel.aggregate<{ count: number }>([
+      { $match: { type: 'view', entityType, entityId: new Types.ObjectId(entityId) } },
+      {
+        $lookup: {
+          from: 'users',
+          localField: 'userId',
+          foreignField: '_id',
+          as: 'viewer',
+        },
+      },
+      { $unwind: '$viewer' },
+      { $match: { 'viewer.role': viewerRole } },
+      { $count: 'count' },
+    ]);
+    return rows[0]?.count ?? 0;
   }
 }
 

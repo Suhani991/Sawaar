@@ -21,6 +21,7 @@ import conversationRoutes from '@routes/conversation.routes';
 import { messageByIdRouter } from '@routes/message.routes';
 import notificationRoutes from '@routes/notification.routes';
 import searchRoutes from '@routes/search.routes';
+import analyticsRoutes from '@routes/analytics.routes';
 
 /**
  * Aggregates every module's route file under the API prefix mounted in app.ts.
@@ -54,5 +55,6 @@ router.use('/conversations', conversationRoutes);
 router.use('/messages', messageByIdRouter);
 router.use('/notifications', notificationRoutes);
 router.use('/search', searchRoutes);
+router.use('/analytics', analyticsRoutes);
 
 export default router;

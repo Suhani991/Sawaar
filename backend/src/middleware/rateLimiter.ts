@@ -179,3 +179,21 @@ export const searchRateLimiter = rateLimit({
     message: 'Too many search requests, please slow down.',
   },
 });
+
+/**
+ * Analytics dashboard reads are cheap on a cache hit (MetricsAggregatorService's
+ * freshness window usually serves a stored document) but a cache miss triggers
+ * several aggregation pipelines at once — closer to searchRateLimiter's tier
+ * than the AI limiters, since there's no external API cost, just bounding a
+ * scripted polling loop from forcing repeated cache misses.
+ */
+export const analyticsRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many analytics requests, please slow down.',
+  },
+});

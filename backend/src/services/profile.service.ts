@@ -51,6 +51,7 @@ export interface OwnerProfileDto {
   followersCount: number;
   followingCount: number;
   portfolioProjectsCount: number;
+  viewsCount: number;
   createdAt: Date;
 }
 
@@ -84,6 +85,7 @@ function toOwnerProfileDto(user: UserDocument, profile: ProfileDocument): OwnerP
     followersCount: profile.followersCount,
     followingCount: profile.followingCount,
     portfolioProjectsCount: profile.portfolioProjectsCount,
+    viewsCount: profile.viewsCount,
     createdAt: profile.createdAt,
   };
 }
@@ -161,7 +163,7 @@ export class ProfileService {
     return toOwnerProfileDto(user, profile);
   }
 
-  async getPublicProfile(lookup: PublicProfileLookup): Promise<PublicProfileDto> {
+  async getPublicProfile(lookup: PublicProfileLookup, requestingUserId?: string): Promise<PublicProfileDto> {
     const user = lookup.username
       ? await this.userRepo.findByUsername(lookup.username)
       : lookup.userId
@@ -175,6 +177,11 @@ export class ProfileService {
     const profile = await this.profileRepo.findByUserId(user.id as string);
     if (!profile) {
       throw ApiError.notFound('Profile not found');
+    }
+
+    if (requestingUserId && requestingUserId !== (user.id as string)) {
+      await this.profileRepo.incrementViewsCount(user.id as string, 1);
+      profile.viewsCount += 1;
     }
 
     return toPublicProfileDto(user, profile);

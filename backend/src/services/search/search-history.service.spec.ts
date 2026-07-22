@@ -26,6 +26,7 @@ function createMockRepo(overrides: Partial<ISearchHistoryRepository> = {}): ISea
     listRecentlyViewed: vi.fn().mockResolvedValue([]),
     deleteById: vi.fn().mockResolvedValue(true),
     clearForUser: vi.fn().mockResolvedValue(0),
+    countViewsByViewerRole: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }

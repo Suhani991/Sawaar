@@ -33,6 +33,7 @@ export const ROUTES = {
 
   TRENDS: '/trends',
   MENTOR: '/mentor',
+  ANALYTICS: '/analytics',
 
   FEED: '/feed',
 

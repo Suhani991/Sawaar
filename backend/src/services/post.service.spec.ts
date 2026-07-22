@@ -29,6 +29,8 @@ function createMockPostRepo(overrides: Partial<IPostRepository> = {}): IPostRepo
     incrementCount: vi.fn(),
     setTrendingScore: vi.fn(),
     setEditorsPick: vi.fn(),
+    getTopAuthors: vi.fn().mockResolvedValue([]),
+    sumEngagementByAuthor: vi.fn().mockResolvedValue({ views: 0, likes: 0, comments: 0, bookmarks: 0, shares: 0 }),
     ...overrides,
   };
 }
@@ -59,6 +61,10 @@ function createMockProjectRepo(
     findAllByOwner: vi.fn().mockResolvedValue([]),
     searchAdvanced: vi.fn().mockResolvedValue([]),
     listTrending: vi.fn().mockResolvedValue([]),
+    getCategoryDistribution: vi.fn().mockResolvedValue([]),
+    getTopOwners: vi.fn().mockResolvedValue([]),
+    sumEngagementByOwner: vi.fn().mockResolvedValue({ views: 0, likes: 0, comments: 0, bookmarks: 0 }),
+    incrementViewsCount: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };
 }
@@ -89,6 +95,8 @@ function createMockProfileRepo(overrides: Partial<IProfileRepository> = {}): IPr
     findCandidatesBySkills: vi.fn(),
     findByUserIds: vi.fn().mockResolvedValue([]),
     searchDesignersAdvanced: vi.fn().mockResolvedValue([]),
+    getSkillDistribution: vi.fn().mockResolvedValue([]),
+    incrementViewsCount: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };
 }
@@ -111,6 +119,7 @@ function createMockUserRepo(overrides: Partial<IUserRepository> = {}): IUserRepo
     findByEmailVerificationTokenHash: vi.fn(),
     markEmailVerified: vi.fn(),
     updateLastLoginAt: vi.fn(),
+    countCreatedBetween: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }

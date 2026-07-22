@@ -59,6 +59,14 @@ export class CollaborationInvitationRepository implements ICollaborationInvitati
     }
     return CollaborationInvitationModel.find(query).sort({ createdAt: -1, _id: -1 }).limit(fetchLimit);
   }
+
+  async countByInvitee(inviteeId: string, status?: InvitationStatus): Promise<number> {
+    const query: Record<string, unknown> = { inviteeId };
+    if (status) {
+      query.status = status;
+    }
+    return CollaborationInvitationModel.countDocuments(query);
+  }
 }
 
 export const collaborationInvitationRepository = new CollaborationInvitationRepository();

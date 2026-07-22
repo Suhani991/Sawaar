@@ -52,6 +52,8 @@ export interface IPortfolioProject {
   likesCount: number;
   commentsCount: number;
   bookmarksCount: number;
+  /** Sprint 15 (Analytics) — denormalized total, incremented on each non-owner project read. Mirrors Post.viewsCount/Job.viewsCount. */
+  viewsCount: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -126,6 +128,7 @@ const portfolioProjectSchema = new Schema<IPortfolioProject>(
     likesCount: { type: Number, default: 0, min: 0 },
     commentsCount: { type: Number, default: 0, min: 0 },
     bookmarksCount: { type: Number, default: 0, min: 0 },
+    viewsCount: { type: Number, default: 0, min: 0 },
   },
   { timestamps: true },
 );

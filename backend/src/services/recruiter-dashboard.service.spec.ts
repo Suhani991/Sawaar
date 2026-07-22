@@ -33,6 +33,8 @@ function createMockApplicationRepo(
     }),
     topApplicantsForJobs: vi.fn().mockResolvedValue([]),
     averageMatchScoreForJobs: vi.fn().mockResolvedValue(null),
+    countByDesigner: vi.fn().mockResolvedValue(0),
+    countByStatusForDesigner: vi.fn().mockResolvedValue({ applied: 0, under_review: 0, shortlisted: 0, interview_scheduled: 0, offer_extended: 0, accepted: 0, rejected: 0 }),
     ...overrides,
   };
 }

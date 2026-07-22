@@ -61,4 +61,10 @@ export interface IPostRepository {
   incrementCount(id: string, field: PostCountField, delta: number): Promise<void>;
   setTrendingScore(id: string, score: number): Promise<void>;
   setEditorsPick(id: string, value: boolean): Promise<void>;
+  /** Sprint 15 (Analytics) — "Most Active Designers": ranked by recent published-post volume. */
+  getTopAuthors(limit: number, sinceDate?: Date): Promise<Array<{ authorId: string; count: number }>>;
+  /** Sprint 15 (Analytics) — one round trip for an author's post-wide totals, feeding PortfolioMetrics. */
+  sumEngagementByAuthor(
+    authorId: string,
+  ): Promise<{ views: number; likes: number; comments: number; bookmarks: number; shares: number }>;
 }

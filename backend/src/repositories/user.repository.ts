@@ -99,6 +99,10 @@ export class UserRepository implements IUserRepository {
   async updateLastLoginAt(userId: string): Promise<void> {
     await UserModel.updateOne({ _id: userId }, { $set: { lastLoginAt: new Date() } });
   }
+
+  async countCreatedBetween(start: Date, end: Date): Promise<number> {
+    return UserModel.countDocuments({ createdAt: { $gte: start, $lt: end } });
+  }
 }
 
 export const userRepository = new UserRepository();

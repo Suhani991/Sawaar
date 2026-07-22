@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { profileApi } from '@/api/profile.api';
+import { searchApi } from '@/api/search.api';
+import { useAuth } from '@hooks/useAuth';
 import { ProfileHeader } from '@components/profile/ProfileHeader';
 import { ProfileDetailsSection } from '@components/profile/ProfileDetailsSection';
 import { Button } from '@components/ui/Button';
@@ -11,6 +13,7 @@ import type { PublicProfile } from '@/types/profile.types';
 
 export function PublicProfilePage() {
   const { username } = useParams<{ username: string }>();
+  const { user } = useAuth();
   const [profile, setProfile] = useState<PublicProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -36,6 +39,15 @@ export function PublicProfilePage() {
       isMounted = false;
     };
   }, [username]);
+
+  // Feeds Analytics' "Recruiter Profile Visits" KPI — skip logging a viewer's own
+  // visits to their own profile, same as the backend's own viewsCount guard.
+  useEffect(() => {
+    if (!profile || !user || profile.userId === user.id) return;
+    searchApi.recordView('designer', profile.userId).catch(() => {
+      // Best-effort — a failed view-history write shouldn't block the reader.
+    });
+  }, [profile, user]);
 
   if (isLoading) {
     return (

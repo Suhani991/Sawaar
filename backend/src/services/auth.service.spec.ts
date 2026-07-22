@@ -27,6 +27,7 @@ function createMockUserRepo(overrides: Partial<IUserRepository> = {}): IUserRepo
     findByEmailVerificationTokenHash: vi.fn(),
     markEmailVerified: vi.fn(),
     updateLastLoginAt: vi.fn(),
+    countCreatedBetween: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }
@@ -46,6 +47,8 @@ function createMockProfileRepo(overrides: Partial<IProfileRepository> = {}): IPr
     findCandidatesBySkills: vi.fn(),
     findByUserIds: vi.fn(),
     searchDesignersAdvanced: vi.fn().mockResolvedValue([]),
+    getSkillDistribution: vi.fn().mockResolvedValue([]),
+    incrementViewsCount: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };
 }

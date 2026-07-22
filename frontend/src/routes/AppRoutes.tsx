@@ -24,6 +24,7 @@ import { JobAnalyticsPage } from '@pages/JobAnalyticsPage';
 import { RecruiterDashboardPage } from '@pages/RecruiterDashboardPage';
 import { TrendDashboardPage } from '@pages/TrendDashboardPage';
 import { MentorDashboardPage } from '@pages/MentorDashboardPage';
+import { AnalyticsPage } from '@pages/AnalyticsPage';
 import { FeedPage } from '@pages/FeedPage';
 import { MessagesPage } from '@pages/MessagesPage';
 import { NotificationsPage } from '@pages/NotificationsPage';
@@ -179,6 +180,15 @@ export function AppRoutes() {
           element={
             <ProtectedRoute roles={['designer']}>
               <MentorDashboardPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path={ROUTES.ANALYTICS}
+          element={
+            <ProtectedRoute roles={['designer', 'recruiter']}>
+              <AnalyticsPage />
             </ProtectedRoute>
           }
         />

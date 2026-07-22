@@ -24,13 +24,13 @@ export async function getMyProfile(req: Request, res: Response): Promise<void> {
 
 export async function getPublicProfileByUsername(req: Request, res: Response): Promise<void> {
   const { username } = req.validated?.params as { username: string };
-  const profile = await profileService.getPublicProfile({ username });
+  const profile = await profileService.getPublicProfile({ username }, req.user?.id);
   ApiResponse.ok(res, profile);
 }
 
 export async function getPublicProfileById(req: Request, res: Response): Promise<void> {
   const { userId } = req.validated?.params as { userId: string };
-  const profile = await profileService.getPublicProfile({ userId });
+  const profile = await profileService.getPublicProfile({ userId }, req.user?.id);
   ApiResponse.ok(res, profile);
 }
 

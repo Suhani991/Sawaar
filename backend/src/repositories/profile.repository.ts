@@ -83,6 +83,10 @@ export class ProfileRepository implements IProfileRepository {
     await ProfileModel.updateOne({ userId }, { $inc: { followersCount: delta } });
   }
 
+  async incrementViewsCount(userId: string, delta: number): Promise<void> {
+    await ProfileModel.updateOne({ userId }, { $inc: { viewsCount: delta } });
+  }
+
   async incrementFollowingCount(userId: string, delta: number): Promise<void> {
     await ProfileModel.updateOne({ userId }, { $inc: { followingCount: delta } });
   }
@@ -197,6 +201,17 @@ export class ProfileRepository implements IProfileRepository {
     // PostRepository.search(): a relevance-ranked sort isn't monotonic, so it
     // can't drive a stable cursor (see utils/cursor-pagination.ts).
     return ProfileModel.find(query).sort({ createdAt: -1, _id: -1 }).limit(fetchLimit);
+  }
+
+  async getSkillDistribution(limit: number): Promise<Array<{ term: string; count: number }>> {
+    const rows = await ProfileModel.aggregate<{ _id: string; count: number }>([
+      { $match: { profileType: 'designer' } },
+      { $unwind: '$skills' },
+      { $group: { _id: '$skills', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+      { $limit: limit },
+    ]);
+    return rows.map((row) => ({ term: row._id, count: row.count }));
   }
 }
 

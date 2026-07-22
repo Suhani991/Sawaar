@@ -74,6 +74,8 @@ export interface IPortfolioProjectRepository {
     delta: number,
   ): Promise<void>;
   setThumbnail(id: string, mediaId: string | null, thumbnailUrl: string | null): Promise<void>;
+  /** Sprint 15 (Analytics) — mirrors Post/Job's own viewsCount increment, incremented on each non-owner project read. */
+  incrementViewsCount(id: string, delta: number): Promise<void>;
   updateAggregateAiTags(id: string, tags: IAggregateAiTags): Promise<void>;
   /**
    * Writes the embedded per-project trend snapshot (docs/BACKEND_SPEC.md § 1.3).
@@ -97,4 +99,12 @@ export interface IPortfolioProjectRepository {
   ): Promise<PortfolioProjectDocument[]>;
   /** Sprint 14 (Smart Search) — "Trending Portfolios" discovery: public projects ranked by recent engagement, computed at query time (small collection, no persisted score needed). */
   listTrending(limit: number): Promise<PortfolioProjectDocument[]>;
+  /** Sprint 15 (Analytics) — "Most Popular Categories" (Community Analytics). */
+  getCategoryDistribution(limit: number): Promise<Array<{ term: string; count: number }>>;
+  /** Sprint 15 (Analytics) — "Most Active Designers": ranked by recent public project uploads. */
+  getTopOwners(limit: number, sinceDate?: Date): Promise<Array<{ ownerId: string; count: number }>>;
+  /** Sprint 15 (Analytics) — one round trip for a designer's portfolio-wide totals, feeding PortfolioMetrics. */
+  sumEngagementByOwner(
+    ownerId: string,
+  ): Promise<{ views: number; likes: number; comments: number; bookmarks: number }>;
 }

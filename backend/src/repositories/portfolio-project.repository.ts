@@ -1,4 +1,4 @@
-import type { Types } from 'mongoose';
+import { Types } from 'mongoose';
 import {
   PortfolioProjectModel,
   type IAggregateAiTags,
@@ -51,6 +51,10 @@ export class PortfolioProjectRepository implements IPortfolioProjectRepository {
     delta: number,
   ): Promise<void> {
     await PortfolioProjectModel.updateOne({ _id: id }, { $inc: { [field]: delta } });
+  }
+
+  async incrementViewsCount(id: string, delta: number): Promise<void> {
+    await PortfolioProjectModel.updateOne({ _id: id }, { $inc: { viewsCount: delta } });
   }
 
   async setThumbnail(
@@ -206,6 +210,53 @@ export class PortfolioProjectRepository implements IPortfolioProjectRepository {
     const docs = await PortfolioProjectModel.find({ _id: { $in: ids } });
     const byId = new Map(docs.map((doc) => [doc.id as string, doc]));
     return ids.map((id) => byId.get(id.toString())).filter((doc): doc is PortfolioProjectDocument => Boolean(doc));
+  }
+
+  async getCategoryDistribution(limit: number): Promise<Array<{ term: string; count: number }>> {
+    const rows = await PortfolioProjectModel.aggregate<{ _id: string; count: number }>([
+      { $match: { visibility: 'public' } },
+      { $group: { _id: '$category', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+      { $limit: limit },
+    ]);
+    return rows.map((row) => ({ term: row._id, count: row.count }));
+  }
+
+  async getTopOwners(limit: number, sinceDate?: Date): Promise<Array<{ ownerId: string; count: number }>> {
+    const match: Record<string, unknown> = { visibility: 'public' };
+    if (sinceDate) {
+      match.createdAt = { $gte: sinceDate };
+    }
+    const rows = await PortfolioProjectModel.aggregate<{ _id: Types.ObjectId; count: number }>([
+      { $match: match },
+      { $group: { _id: '$ownerId', count: { $sum: 1 } } },
+      { $sort: { count: -1 } },
+      { $limit: limit },
+    ]);
+    return rows.map((row) => ({ ownerId: row._id.toString(), count: row.count }));
+  }
+
+  async sumEngagementByOwner(
+    ownerId: string,
+  ): Promise<{ views: number; likes: number; comments: number; bookmarks: number }> {
+    const rows = await PortfolioProjectModel.aggregate<{
+      views: number;
+      likes: number;
+      comments: number;
+      bookmarks: number;
+    }>([
+      { $match: { ownerId: new Types.ObjectId(ownerId) } },
+      {
+        $group: {
+          _id: null,
+          views: { $sum: '$viewsCount' },
+          likes: { $sum: '$likesCount' },
+          comments: { $sum: '$commentsCount' },
+          bookmarks: { $sum: '$bookmarksCount' },
+        },
+      },
+    ]);
+    return rows[0] ?? { views: 0, likes: 0, comments: 0, bookmarks: 0 };
   }
 }
 

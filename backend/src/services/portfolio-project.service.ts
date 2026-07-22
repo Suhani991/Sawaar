@@ -45,6 +45,7 @@ export interface ProjectDto {
   likesCount: number;
   commentsCount: number;
   bookmarksCount: number;
+  viewsCount: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -70,6 +71,7 @@ export function toProjectDto(project: PortfolioProjectDocument): ProjectDto {
     likesCount: project.likesCount,
     commentsCount: project.commentsCount,
     bookmarksCount: project.bookmarksCount,
+    viewsCount: project.viewsCount,
     createdAt: project.createdAt,
     updatedAt: project.updatedAt,
   };
@@ -129,6 +131,11 @@ export class PortfolioProjectService {
       requestingUserId,
       'Portfolio project not found',
     );
+
+    if (requestingUserId && requestingUserId !== project.ownerId.toString()) {
+      await this.projectRepo.incrementViewsCount(projectId, 1);
+      project.viewsCount += 1;
+    }
 
     const media = await this.mediaRepo.listByProject(projectId);
 
