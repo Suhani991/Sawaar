@@ -31,6 +31,8 @@ function createMockPostRepo(overrides: Partial<IPostRepository> = {}): IPostRepo
     setEditorsPick: vi.fn(),
     getTopAuthors: vi.fn().mockResolvedValue([]),
     sumEngagementByAuthor: vi.fn().mockResolvedValue({ views: 0, likes: 0, comments: 0, bookmarks: 0, shares: 0 }),
+    setModerationStatus: vi.fn().mockResolvedValue(undefined),
+    countAll: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }
@@ -64,6 +66,8 @@ function createMockProjectRepo(
     getCategoryDistribution: vi.fn().mockResolvedValue([]),
     getTopOwners: vi.fn().mockResolvedValue([]),
     sumEngagementByOwner: vi.fn().mockResolvedValue({ views: 0, likes: 0, comments: 0, bookmarks: 0 }),
+    setModerationStatus: vi.fn().mockResolvedValue(undefined),
+    countAll: vi.fn().mockResolvedValue(0),
     incrementViewsCount: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };
@@ -120,6 +124,13 @@ function createMockUserRepo(overrides: Partial<IUserRepository> = {}): IUserRepo
     markEmailVerified: vi.fn(),
     updateLastLoginAt: vi.fn(),
     countCreatedBetween: vi.fn().mockResolvedValue(0),
+    listAdmin: vi.fn().mockResolvedValue({ items: [], totalItems: 0 }),
+    setSuspended: vi.fn().mockResolvedValue(null),
+    setRole: vi.fn().mockResolvedValue(null),
+    setVerified: vi.fn().mockResolvedValue(null),
+    deleteById: vi.fn().mockResolvedValue(undefined),
+    count: vi.fn().mockResolvedValue(0),
+    countActiveSince: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }

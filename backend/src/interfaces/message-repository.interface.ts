@@ -37,4 +37,6 @@ export interface IMessageRepository {
   /** Unread = messages after `since`, excluding the requester's own. */
   countSince(conversationId: string, since: Date | null, excludeSenderId: string): Promise<number>;
   deleteByConversation(conversationId: string): Promise<void>;
+  /** Sprint 16 (Admin Panel) — dashboard KPI: total messages sent platform-wide. */
+  countAll(): Promise<number>;
 }

@@ -1,4 +1,5 @@
 import { Schema, model, type HydratedDocument, type Types } from 'mongoose';
+import { MODERATION_STATUS_VALUES, type ModerationStatus } from '@models/moderation-status';
 
 /**
  * Per docs/BACKEND_SPEC.md § 1.3, extended with Sprint 4's explicit fields
@@ -54,6 +55,8 @@ export interface IPortfolioProject {
   bookmarksCount: number;
   /** Sprint 15 (Analytics) — denormalized total, incremented on each non-owner project read. Mirrors Post.viewsCount/Job.viewsCount. */
   viewsCount: number;
+  /** Sprint 16 (Admin Panel) — moderation state; see models/moderation-status.ts. */
+  moderationStatus: ModerationStatus;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -129,6 +132,7 @@ const portfolioProjectSchema = new Schema<IPortfolioProject>(
     commentsCount: { type: Number, default: 0, min: 0 },
     bookmarksCount: { type: Number, default: 0, min: 0 },
     viewsCount: { type: Number, default: 0, min: 0 },
+    moderationStatus: { type: String, enum: MODERATION_STATUS_VALUES, default: 'visible' },
   },
   { timestamps: true },
 );

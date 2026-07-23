@@ -25,6 +25,15 @@ import { RecruiterDashboardPage } from '@pages/RecruiterDashboardPage';
 import { TrendDashboardPage } from '@pages/TrendDashboardPage';
 import { MentorDashboardPage } from '@pages/MentorDashboardPage';
 import { AnalyticsPage } from '@pages/AnalyticsPage';
+import { AdminLayout } from '@layouts/AdminLayout';
+import { AdminDashboardPage } from '@pages/admin/AdminDashboardPage';
+import { AdminUsersPage } from '@pages/admin/AdminUsersPage';
+import { AdminModerationPage } from '@pages/admin/AdminModerationPage';
+import { AdminJobsPage } from '@pages/admin/AdminJobsPage';
+import { AdminReportsPage } from '@pages/admin/AdminReportsPage';
+import { AdminAiMonitoringPage } from '@pages/admin/AdminAiMonitoringPage';
+import { AdminAuditLogPage } from '@pages/admin/AdminAuditLogPage';
+import { AdminSettingsPage } from '@pages/admin/AdminSettingsPage';
 import { FeedPage } from '@pages/FeedPage';
 import { MessagesPage } from '@pages/MessagesPage';
 import { NotificationsPage } from '@pages/NotificationsPage';
@@ -274,6 +283,30 @@ export function AppRoutes() {
         <Route path="/collaborations/:id" element={<CollaborationDetailPage />} />
 
         <Route path="*" element={<NotFoundPage />} />
+      </Route>
+
+      <Route
+        element={
+          <ProtectedRoute roles={['admin', 'super_admin']}>
+            <AdminLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboardPage />} />
+        <Route path={ROUTES.ADMIN_USERS} element={<AdminUsersPage />} />
+        <Route path={ROUTES.ADMIN_MODERATION} element={<AdminModerationPage />} />
+        <Route path={ROUTES.ADMIN_JOBS} element={<AdminJobsPage />} />
+        <Route path={ROUTES.ADMIN_REPORTS} element={<AdminReportsPage />} />
+        <Route path={ROUTES.ADMIN_AI_MONITORING} element={<AdminAiMonitoringPage />} />
+        <Route path={ROUTES.ADMIN_AUDIT_LOGS} element={<AdminAuditLogPage />} />
+        <Route
+          path={ROUTES.ADMIN_SETTINGS}
+          element={
+            <ProtectedRoute roles={['super_admin']}>
+              <AdminSettingsPage />
+            </ProtectedRoute>
+          }
+        />
       </Route>
     </Routes>
   );

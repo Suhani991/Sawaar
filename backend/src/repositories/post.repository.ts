@@ -7,8 +7,9 @@ import type {
   UpdatePostInput,
 } from '@interfaces/post-repository.interface';
 import { cursorFilterDesc, type CursorPayload } from '@utils/cursor-pagination';
+import { PUBLIC_MODERATION_FILTER, type ModerationStatus } from '@models/moderation-status';
 
-const PUBLISHED = { status: 'published' } as const;
+const PUBLISHED = { status: 'published', ...PUBLIC_MODERATION_FILTER } as const;
 
 export class PostRepository implements IPostRepository {
   async create(input: CreatePostInput): Promise<PostDocument> {
@@ -154,6 +155,14 @@ export class PostRepository implements IPostRepository {
       },
     ]);
     return rows[0] ?? { views: 0, likes: 0, comments: 0, bookmarks: 0, shares: 0 };
+  }
+
+  async setModerationStatus(id: string, status: ModerationStatus): Promise<void> {
+    await PostModel.updateOne({ _id: id }, { $set: { moderationStatus: status } });
+  }
+
+  async countAll(): Promise<number> {
+    return PostModel.countDocuments({});
   }
 }
 

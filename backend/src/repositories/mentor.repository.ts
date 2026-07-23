@@ -109,6 +109,10 @@ export class MentorHistoryRepository implements IMentorHistoryRepository {
   async deleteByConversation(conversationId: string): Promise<void> {
     await MentorHistoryModel.deleteMany({ conversationId });
   }
+
+  async countAll(): Promise<number> {
+    return MentorHistoryModel.countDocuments({});
+  }
 }
 
 export const mentorRecommendationRepository = new MentorRecommendationRepository();

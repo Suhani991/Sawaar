@@ -21,4 +21,6 @@ export interface INotificationRepository {
   /** Raw events folded into one group — group-detail drill-down. */
   listByGroup(groupId: string, cursor: CursorPayload | null, fetchLimit: number): Promise<NotificationDocument[]>;
   deleteByGroup(groupId: string): Promise<void>;
+  /** Sprint 16 (Admin Panel) — dashboard KPI: total notifications sent platform-wide. */
+  countAll(): Promise<number>;
 }

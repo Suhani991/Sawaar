@@ -1,4 +1,5 @@
 import { Schema, model, type HydratedDocument, type Types } from 'mongoose';
+import { MODERATION_STATUS_VALUES, type ModerationStatus } from '@models/moderation-status';
 
 /**
  * Per docs/BACKEND_SPEC.md § 1.5 — a separate, lightweight, chronological
@@ -61,6 +62,8 @@ export interface IPost {
   isEditorsPick: boolean;
   /** Denormalized, recomputed on every engagement write — see services/feed/trending.ts. Never live-aggregated at read time. */
   trendingScore: number;
+  /** Sprint 16 (Admin Panel) — moderation state; see models/moderation-status.ts. */
+  moderationStatus: ModerationStatus;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -109,6 +112,7 @@ const postSchema = new Schema<IPost>(
     sharesCount: { type: Number, default: 0, min: 0 },
     isEditorsPick: { type: Boolean, default: false },
     trendingScore: { type: Number, default: 0 },
+    moderationStatus: { type: String, enum: MODERATION_STATUS_VALUES, default: 'visible' },
   },
   { timestamps: true },
 );

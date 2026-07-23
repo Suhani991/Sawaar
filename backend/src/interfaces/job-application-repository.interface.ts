@@ -60,4 +60,6 @@ export interface IJobApplicationRepository {
     limit: number,
   ): Promise<Array<{ designerId: string; applicationCount: number }>>;
   averageMatchScoreForJobs(jobIds: string[]): Promise<number | null>;
+  /** Sprint 16 (Admin Panel) — dashboard KPI: total applications platform-wide. */
+  countAll(): Promise<number>;
 }

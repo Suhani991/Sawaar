@@ -27,6 +27,7 @@ function createMockScoreRepo(overrides: Partial<ITrendScoreRepository> = {}): IT
       dimensionAnalyses: input.dimensionAnalyses,
     })),
     findByOwner: vi.fn().mockResolvedValue(null),
+    countAll: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }
@@ -54,6 +55,8 @@ function createMockAnalysisRepo(
     findCompletedByOwner: vi.fn().mockResolvedValue([]),
     deleteByMediaId: vi.fn(),
     getFieldDistribution: vi.fn().mockResolvedValue([]),
+    countByStatus: vi.fn().mockResolvedValue(0),
+    listRecentByStatus: vi.fn().mockResolvedValue([]),
     ...overrides,
   };
 }
@@ -79,6 +82,8 @@ function createMockProjectRepo(
     getCategoryDistribution: vi.fn().mockResolvedValue([]),
     getTopOwners: vi.fn().mockResolvedValue([]),
     sumEngagementByOwner: vi.fn().mockResolvedValue({ views: 0, likes: 0, comments: 0, bookmarks: 0 }),
+    setModerationStatus: vi.fn().mockResolvedValue(undefined),
+    countAll: vi.fn().mockResolvedValue(0),
     incrementViewsCount: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };

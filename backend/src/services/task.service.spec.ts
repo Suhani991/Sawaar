@@ -61,6 +61,8 @@ function createMockCollaborationRepo(
     listPublic: vi.fn(),
     getTopRequiredSkills: vi.fn().mockResolvedValue([]),
     recommendForSkills: vi.fn().mockResolvedValue([]),
+    setModerationStatus: vi.fn().mockResolvedValue(undefined),
+    countAll: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }

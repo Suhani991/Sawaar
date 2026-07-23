@@ -1,5 +1,6 @@
 import type { Types } from 'mongoose';
 import type { IPostMedia, PostDocument, PostStatus, PostType, PostVisibility } from '@models/post.model';
+import type { ModerationStatus } from '@models/moderation-status';
 import type { CursorPayload } from '@utils/cursor-pagination';
 
 export interface CreatePostInput {
@@ -67,4 +68,8 @@ export interface IPostRepository {
   sumEngagementByAuthor(
     authorId: string,
   ): Promise<{ views: number; likes: number; comments: number; bookmarks: number; shares: number }>;
+  /** Sprint 16 (Admin Panel) — ModerationService's hide/remove/restore action. */
+  setModerationStatus(id: string, status: ModerationStatus): Promise<void>;
+  /** Sprint 16 (Admin Panel) — dashboard KPI: total posts platform-wide (published + draft). */
+  countAll(): Promise<number>;
 }

@@ -1,4 +1,5 @@
 import { Schema, model, type HydratedDocument, type Types } from 'mongoose';
+import { MODERATION_STATUS_VALUES, type ModerationStatus } from '@models/moderation-status';
 
 /**
  * Per docs/BACKEND_SPEC.md § 1.6 — polymorphic (Post or PortfolioProject),
@@ -23,6 +24,8 @@ export interface IComment {
   likesCount: number;
   repliesCount: number;
   isEdited: boolean;
+  /** Sprint 16 (Admin Panel) — moderation state; see models/moderation-status.ts. */
+  moderationStatus: ModerationStatus;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -38,6 +41,7 @@ const commentSchema = new Schema<IComment>(
     likesCount: { type: Number, default: 0, min: 0 },
     repliesCount: { type: Number, default: 0, min: 0 },
     isEdited: { type: Boolean, default: false },
+    moderationStatus: { type: String, enum: MODERATION_STATUS_VALUES, default: 'visible' },
   },
   { timestamps: true },
 );

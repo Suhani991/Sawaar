@@ -22,6 +22,10 @@ export class NotificationRepository implements INotificationRepository {
   async deleteByGroup(groupId: string): Promise<void> {
     await NotificationModel.deleteMany({ groupId });
   }
+
+  async countAll(): Promise<number> {
+    return NotificationModel.countDocuments({});
+  }
 }
 
 export const notificationRepository = new NotificationRepository();

@@ -197,3 +197,21 @@ export const analyticsRateLimiter = rateLimit({
     message: 'Too many analytics requests, please slow down.',
   },
 });
+
+/**
+ * Admin Panel traffic — a small, trusted population (admins only, already
+ * behind authGuard + roleGuard) doing legitimate high-frequency work
+ * (moderation queues, dashboards refreshing). Looser than
+ * analyticsRateLimiter's per-designer/recruiter bound, since there's no
+ * risk of one abusive end-user account driving this traffic.
+ */
+export const adminRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 300,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many admin requests, please slow down.',
+  },
+});

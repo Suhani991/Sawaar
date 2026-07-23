@@ -38,6 +38,7 @@ function createMockApplicationRepo(
     averageMatchScoreForJobs: vi.fn().mockResolvedValue(null),
     countByDesigner: vi.fn().mockResolvedValue(0),
     countByStatusForDesigner: vi.fn().mockResolvedValue({ applied: 0, under_review: 0, shortlisted: 0, interview_scheduled: 0, offer_extended: 0, accepted: 0, rejected: 0 }),
+    countAll: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }
@@ -53,6 +54,8 @@ function createMockJobRepo(overrides: Partial<IJobRepository> = {}): IJobReposit
     listPublic: vi.fn(),
     incrementCount: vi.fn(),
     setStatus: vi.fn(),
+    listAdmin: vi.fn().mockResolvedValue({ items: [], totalItems: 0 }),
+    count: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }
@@ -99,6 +102,8 @@ function createMockProjectRepo(
     getCategoryDistribution: vi.fn().mockResolvedValue([]),
     getTopOwners: vi.fn().mockResolvedValue([]),
     sumEngagementByOwner: vi.fn().mockResolvedValue({ views: 0, likes: 0, comments: 0, bookmarks: 0 }),
+    setModerationStatus: vi.fn().mockResolvedValue(undefined),
+    countAll: vi.fn().mockResolvedValue(0),
     incrementViewsCount: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };
@@ -123,6 +128,13 @@ function createMockUserRepo(overrides: Partial<IUserRepository> = {}): IUserRepo
     markEmailVerified: vi.fn(),
     updateLastLoginAt: vi.fn(),
     countCreatedBetween: vi.fn().mockResolvedValue(0),
+    listAdmin: vi.fn().mockResolvedValue({ items: [], totalItems: 0 }),
+    setSuspended: vi.fn().mockResolvedValue(null),
+    setRole: vi.fn().mockResolvedValue(null),
+    setVerified: vi.fn().mockResolvedValue(null),
+    deleteById: vi.fn().mockResolvedValue(undefined),
+    count: vi.fn().mockResolvedValue(0),
+    countActiveSince: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }

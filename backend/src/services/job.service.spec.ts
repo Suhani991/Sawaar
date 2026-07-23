@@ -18,6 +18,8 @@ function createMockJobRepo(overrides: Partial<IJobRepository> = {}): IJobReposit
     listPublic: vi.fn(),
     incrementCount: vi.fn(),
     setStatus: vi.fn(),
+    listAdmin: vi.fn().mockResolvedValue({ items: [], totalItems: 0 }),
+    count: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }

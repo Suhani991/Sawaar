@@ -89,6 +89,10 @@ export class JobRecommendationRepository implements IJobRecommendationRepository
       .sort({ score: -1 })
       .limit(limit);
   }
+
+  async countAll(): Promise<number> {
+    return JobRecommendationModel.countDocuments({});
+  }
 }
 
 export const jobRecommendationRepository = new JobRecommendationRepository();

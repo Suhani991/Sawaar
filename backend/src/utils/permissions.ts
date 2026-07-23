@@ -26,7 +26,26 @@ export const ROLE_PERMISSIONS: Record<UserRole, string[]> = {
     'application:review:own',
     'message:send',
   ],
-  [UserRole.ADMIN]: ['*'],
+  /**
+   * Sprint 16 (Admin Panel) — deliberately NOT a wildcard. Admin covers
+   * day-to-day moderation/operations; the handful of irreversible or
+   * system-level actions (deleting an account, assigning admin/super_admin
+   * roles, changing platform configuration) are reserved for SUPER_ADMIN
+   * below. Nothing outside this sprint depended on ADMIN's old wildcard —
+   * every prior ADMIN-gated route used the coarser `roleGuard`, not
+   * `permissionGuard`.
+   */
+  [UserRole.ADMIN]: [
+    'admin:dashboard:view',
+    'admin:users:view',
+    'admin:users:manage',
+    'admin:content:moderate',
+    'admin:jobs:moderate',
+    'admin:reports:manage',
+    'admin:ai:monitor',
+    'admin:audit:view',
+  ],
+  [UserRole.SUPER_ADMIN]: ['*'],
 };
 
 export function getPermissionsForRole(role: UserRole): string[] {

@@ -6,6 +6,7 @@ import type {
   ITimeline,
   ProjectType,
 } from '@models/collaboration.model';
+import type { ModerationStatus } from '@models/moderation-status';
 import type { NormalizedPagination } from '@utils/pagination';
 
 export interface CreateCollaborationInput {
@@ -70,4 +71,8 @@ export interface ICollaborationRepository {
    * exact prefilter-by-overlap shape, just on the other side of the match.
    */
   recommendForSkills(skills: string[], excludeOwnerId: string, limit: number): Promise<CollaborationDocument[]>;
+  /** Sprint 16 (Admin Panel) — ModerationService's hide/remove/restore action. */
+  setModerationStatus(id: string, status: ModerationStatus): Promise<void>;
+  /** Sprint 16 (Admin Panel) — dashboard KPI: total collaborations platform-wide. */
+  countAll(): Promise<number>;
 }

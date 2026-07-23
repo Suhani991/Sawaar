@@ -35,6 +35,7 @@ function createMockApplicationRepo(
     averageMatchScoreForJobs: vi.fn().mockResolvedValue(null),
     countByDesigner: vi.fn().mockResolvedValue(0),
     countByStatusForDesigner: vi.fn().mockResolvedValue({ applied: 0, under_review: 0, shortlisted: 0, interview_scheduled: 0, offer_extended: 0, accepted: 0, rejected: 0 }),
+    countAll: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }
@@ -50,6 +51,8 @@ function createMockJobRepo(overrides: Partial<IJobRepository> = {}): IJobReposit
     listPublic: vi.fn(),
     incrementCount: vi.fn(),
     setStatus: vi.fn(),
+    listAdmin: vi.fn().mockResolvedValue({ items: [], totalItems: 0 }),
+    count: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }
@@ -64,6 +67,7 @@ function createMockRecommendationRepo(
     countFreshByJobs: vi.fn().mockResolvedValue(0),
     listByJob: vi.fn(),
     listByDesigner: vi.fn().mockResolvedValue([]),
+    countAll: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }

@@ -10,8 +10,9 @@ import type {
   UpdateCollaborationInput,
 } from '@interfaces/collaboration-repository.interface';
 import type { NormalizedPagination } from '@utils/pagination';
+import { PUBLIC_MODERATION_FILTER, type ModerationStatus } from '@models/moderation-status';
 
-const PUBLIC_ACTIVE = { visibility: 'public', status: 'active' } as const;
+const PUBLIC_ACTIVE = { visibility: 'public', status: 'active', ...PUBLIC_MODERATION_FILTER } as const;
 
 const PUBLIC_ACTIVE_TOP_SKILLS_SAMPLE = 500;
 
@@ -139,6 +140,14 @@ export class CollaborationRepository implements ICollaborationRepository {
     // Aggregation doesn't preserve $limit-stage order once re-fetched via find() — restore the overlap-ranked order.
     const byId = new Map(docs.map((doc) => [doc.id as string, doc]));
     return ids.map((id) => byId.get(id.toString())).filter((doc): doc is CollaborationDocument => Boolean(doc));
+  }
+
+  async setModerationStatus(id: string, status: ModerationStatus): Promise<void> {
+    await CollaborationModel.updateOne({ _id: id }, { $set: { moderationStatus: status } });
+  }
+
+  async countAll(): Promise<number> {
+    return CollaborationModel.countDocuments({});
   }
 }
 

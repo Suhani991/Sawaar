@@ -129,6 +129,13 @@ function createMockUserRepo(overrides: Partial<IUserRepository> = {}): IUserRepo
     markEmailVerified: vi.fn(),
     updateLastLoginAt: vi.fn(),
     countCreatedBetween: vi.fn().mockResolvedValue(0),
+    listAdmin: vi.fn().mockResolvedValue({ items: [], totalItems: 0 }),
+    setSuspended: vi.fn().mockResolvedValue(null),
+    setRole: vi.fn().mockResolvedValue(null),
+    setVerified: vi.fn().mockResolvedValue(null),
+    deleteById: vi.fn().mockResolvedValue(undefined),
+    count: vi.fn().mockResolvedValue(0),
+    countActiveSince: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }

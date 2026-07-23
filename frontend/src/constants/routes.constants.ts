@@ -51,4 +51,13 @@ export const ROUTES = {
   COLLABORATION_NEW: '/collaborations/new',
   COLLABORATION_DETAIL: (id: string) => `/collaborations/${id}`,
   MY_INVITATIONS: '/invitations/me',
+
+  ADMIN_DASHBOARD: '/admin',
+  ADMIN_USERS: '/admin/users',
+  ADMIN_MODERATION: '/admin/moderation',
+  ADMIN_JOBS: '/admin/jobs',
+  ADMIN_REPORTS: '/admin/reports',
+  ADMIN_AI_MONITORING: '/admin/ai',
+  ADMIN_AUDIT_LOGS: '/admin/audit-logs',
+  ADMIN_SETTINGS: '/admin/settings',
 } as const;

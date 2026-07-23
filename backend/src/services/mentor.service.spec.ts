@@ -103,6 +103,7 @@ function createMockHistoryRepo(
     })),
     listByConversation: vi.fn().mockResolvedValue([]),
     listRecentByConversation: vi.fn().mockResolvedValue([]),
+    countAll: vi.fn().mockResolvedValue(0),
     deleteByConversation: vi.fn(),
     ...overrides,
   };
@@ -138,6 +139,8 @@ function createMockProjectRepo(
     getCategoryDistribution: vi.fn().mockResolvedValue([]),
     getTopOwners: vi.fn().mockResolvedValue([]),
     sumEngagementByOwner: vi.fn().mockResolvedValue({ views: 0, likes: 0, comments: 0, bookmarks: 0 }),
+    setModerationStatus: vi.fn().mockResolvedValue(undefined),
+    countAll: vi.fn().mockResolvedValue(0),
     incrementViewsCount: vi.fn().mockResolvedValue(undefined),
     ...overrides,
   };

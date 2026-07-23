@@ -16,6 +16,7 @@ import type {
 import type { NormalizedPagination } from '@utils/pagination';
 import { cursorFilterDesc, type CursorPayload } from '@utils/cursor-pagination';
 import { escapeRegex } from '@utils/text';
+import { PUBLIC_MODERATION_FILTER, type ModerationStatus } from '@models/moderation-status';
 
 function tagPattern(value: string): RegExp {
   return new RegExp(escapeRegex(value.trim()), 'i');
@@ -100,7 +101,7 @@ export class PortfolioProjectRepository implements IPortfolioProjectRepository {
     filters: PublicProjectFilters,
     pagination: NormalizedPagination,
   ): Promise<ProjectListResult> {
-    const query: Record<string, unknown> = { visibility: 'public' };
+    const query: Record<string, unknown> = { visibility: 'public', ...PUBLIC_MODERATION_FILTER };
 
     if (filters.ownerId) {
       query.ownerId = filters.ownerId;
@@ -136,6 +137,7 @@ export class PortfolioProjectRepository implements IPortfolioProjectRepository {
   ): Promise<PortfolioProjectDocument[]> {
     const query: Record<string, unknown> = {
       visibility: 'public',
+      ...PUBLIC_MODERATION_FILTER,
       ...cursorFilterDesc(cursor, 'createdAt', (v) => new Date(v)),
     };
 
@@ -190,7 +192,7 @@ export class PortfolioProjectRepository implements IPortfolioProjectRepository {
     // documents via `.find()` — same two-step shape as
     // CollaborationRepository.recommendForSkills.
     const ranked = await PortfolioProjectModel.aggregate<{ _id: Types.ObjectId }>([
-      { $match: { visibility: 'public' } },
+      { $match: { visibility: 'public', ...PUBLIC_MODERATION_FILTER } },
       {
         $addFields: {
           _trendRank: {
@@ -214,7 +216,7 @@ export class PortfolioProjectRepository implements IPortfolioProjectRepository {
 
   async getCategoryDistribution(limit: number): Promise<Array<{ term: string; count: number }>> {
     const rows = await PortfolioProjectModel.aggregate<{ _id: string; count: number }>([
-      { $match: { visibility: 'public' } },
+      { $match: { visibility: 'public', ...PUBLIC_MODERATION_FILTER } },
       { $group: { _id: '$category', count: { $sum: 1 } } },
       { $sort: { count: -1 } },
       { $limit: limit },
@@ -223,7 +225,7 @@ export class PortfolioProjectRepository implements IPortfolioProjectRepository {
   }
 
   async getTopOwners(limit: number, sinceDate?: Date): Promise<Array<{ ownerId: string; count: number }>> {
-    const match: Record<string, unknown> = { visibility: 'public' };
+    const match: Record<string, unknown> = { visibility: 'public', ...PUBLIC_MODERATION_FILTER };
     if (sinceDate) {
       match.createdAt = { $gte: sinceDate };
     }
@@ -257,6 +259,14 @@ export class PortfolioProjectRepository implements IPortfolioProjectRepository {
       },
     ]);
     return rows[0] ?? { views: 0, likes: 0, comments: 0, bookmarks: 0 };
+  }
+
+  async setModerationStatus(id: string, status: ModerationStatus): Promise<void> {
+    await PortfolioProjectModel.updateOne({ _id: id }, { $set: { moderationStatus: status } });
+  }
+
+  async countAll(): Promise<number> {
+    return PortfolioProjectModel.countDocuments({});
   }
 }
 

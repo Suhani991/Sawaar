@@ -5,6 +5,7 @@ import type {
   PortfolioProjectDocument,
   ProjectVisibility,
 } from '@models/portfolio-project.model';
+import type { ModerationStatus } from '@models/moderation-status';
 import type { NormalizedPagination } from '@utils/pagination';
 import type { CursorPayload } from '@utils/cursor-pagination';
 
@@ -107,4 +108,8 @@ export interface IPortfolioProjectRepository {
   sumEngagementByOwner(
     ownerId: string,
   ): Promise<{ views: number; likes: number; comments: number; bookmarks: number }>;
+  /** Sprint 16 (Admin Panel) — ModerationService's hide/remove/restore action. */
+  setModerationStatus(id: string, status: ModerationStatus): Promise<void>;
+  /** Sprint 16 (Admin Panel) — dashboard KPI: total portfolio uploads platform-wide. */
+  countAll(): Promise<number>;
 }

@@ -1,5 +1,6 @@
 import type { Types } from 'mongoose';
 import type { CommentDocument, CommentTargetType } from '@models/comment.model';
+import type { ModerationStatus } from '@models/moderation-status';
 import type { CursorPayload } from '@utils/cursor-pagination';
 
 export interface CreateCommentInput {
@@ -27,4 +28,6 @@ export interface ICommentRepository {
   listReplies(parentCommentId: string, cursor: CursorPayload | null, fetchLimit: number): Promise<CommentDocument[]>;
   incrementLikesCount(id: string, delta: number): Promise<void>;
   incrementRepliesCount(id: string, delta: number): Promise<void>;
+  /** Sprint 16 (Admin Panel) — ModerationService's hide/remove/restore action. */
+  setModerationStatus(id: string, status: ModerationStatus): Promise<void>;
 }

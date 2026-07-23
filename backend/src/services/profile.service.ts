@@ -109,6 +109,7 @@ function assertProfileTypeMatchesRole(profileType: ProfileType, role: UserRole):
     [UserRole.DESIGNER]: ['designer'],
     [UserRole.RECRUITER]: ['recruiter', 'brand'],
     [UserRole.ADMIN]: ['designer', 'recruiter', 'brand'],
+    [UserRole.SUPER_ADMIN]: ['designer', 'recruiter', 'brand'],
   };
 
   if (!allowed[role].includes(profileType)) {

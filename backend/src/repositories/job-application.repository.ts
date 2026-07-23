@@ -176,6 +176,10 @@ export class JobApplicationRepository implements IJobApplicationRepository {
 
     return row ? Math.round(row.avgScore) : null;
   }
+
+  async countAll(): Promise<number> {
+    return JobApplicationModel.countDocuments({});
+  }
 }
 
 export const jobApplicationRepository = new JobApplicationRepository();

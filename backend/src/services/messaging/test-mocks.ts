@@ -158,6 +158,7 @@ export function createMockMessageRepo(overrides: Partial<IMessageRepository> = {
     incrementCount: vi.fn(),
     countSince: vi.fn().mockResolvedValue(0),
     deleteByConversation: vi.fn(),
+    countAll: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }
@@ -244,6 +245,13 @@ export function createMockUserRepo(overrides: Partial<IUserRepository> = {}): IU
     markEmailVerified: vi.fn(),
     updateLastLoginAt: vi.fn(),
     countCreatedBetween: vi.fn().mockResolvedValue(0),
+    listAdmin: vi.fn().mockResolvedValue({ items: [], totalItems: 0 }),
+    setSuspended: vi.fn().mockResolvedValue(null),
+    setRole: vi.fn().mockResolvedValue(null),
+    setVerified: vi.fn().mockResolvedValue(null),
+    deleteById: vi.fn().mockResolvedValue(undefined),
+    count: vi.fn().mockResolvedValue(0),
+    countActiveSince: vi.fn().mockResolvedValue(0),
     ...overrides,
   };
 }

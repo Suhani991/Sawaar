@@ -33,4 +33,6 @@ export interface UpsertTrendScoreInput {
 export interface ITrendScoreRepository {
   upsertByOwner(input: UpsertTrendScoreInput): Promise<TrendScoreDocument>;
   findByOwner(ownerId: string): Promise<TrendScoreDocument | null>;
+  /** Sprint 16 (Admin Panel/AI Monitoring) — TrendPulse volume: designers with a computed score. */
+  countAll(): Promise<number>;
 }

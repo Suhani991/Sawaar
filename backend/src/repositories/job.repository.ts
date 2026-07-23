@@ -1,5 +1,6 @@
 import { JobModel, type JobDocument, type JobStatus } from '@models/job.model';
 import type {
+  AdminJobFilters,
   CreateJobInput,
   IJobRepository,
   JobCountField,
@@ -8,6 +9,7 @@ import type {
   UpdateJobInput,
 } from '@interfaces/job-repository.interface';
 import type { NormalizedPagination } from '@utils/pagination';
+import { escapeRegex } from '@utils/text';
 
 export class JobRepository implements IJobRepository {
   async create(input: CreateJobInput): Promise<JobDocument> {
@@ -96,6 +98,42 @@ export class JobRepository implements IJobRepository {
     ]);
 
     return { items, totalItems };
+  }
+
+  async listAdmin(filters: AdminJobFilters, pagination: NormalizedPagination): Promise<JobListResult> {
+    const query: Record<string, unknown> = {};
+    if (filters.status) {
+      query.status = filters.status;
+    }
+    if (filters.recruiterId) {
+      query.recruiterId = filters.recruiterId;
+    }
+    if (filters.category) {
+      query.category = filters.category;
+    }
+    if (filters.expiredOnly) {
+      query.status = 'open';
+      query.deadline = { $ne: null, $lt: new Date() };
+    }
+    if (filters.q) {
+      const pattern = new RegExp(escapeRegex(filters.q.trim()), 'i');
+      query.$or = [{ title: pattern }, { companyName: pattern }];
+    }
+
+    const [items, totalItems] = await Promise.all([
+      JobModel.find(query).sort({ createdAt: -1 }).skip(pagination.skip).limit(pagination.limit),
+      JobModel.countDocuments(query),
+    ]);
+
+    return { items, totalItems };
+  }
+
+  async count(filters: { status?: JobStatus }): Promise<number> {
+    const query: Record<string, unknown> = {};
+    if (filters.status) {
+      query.status = filters.status;
+    }
+    return JobModel.countDocuments(query);
   }
 }
 

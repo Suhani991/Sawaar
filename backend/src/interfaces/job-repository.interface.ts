@@ -46,6 +46,16 @@ export interface JobListResult {
 
 export type JobCountField = 'viewsCount' | 'bookmarksCount' | 'applicationsCount';
 
+/** Sprint 16 (Admin Panel) — Job Moderation's admin-wide (not recruiter-scoped) listing. */
+export interface AdminJobFilters {
+  status?: JobStatus;
+  recruiterId?: string;
+  category?: string;
+  q?: string;
+  /** Open jobs whose deadline has already passed. */
+  expiredOnly?: boolean;
+}
+
 export interface IJobRepository {
   create(input: CreateJobInput): Promise<JobDocument>;
   findById(id: string): Promise<JobDocument | null>;
@@ -57,4 +67,8 @@ export interface IJobRepository {
   listPublic(filters: PublicJobFilters, pagination: NormalizedPagination): Promise<JobListResult>;
   incrementCount(id: string, field: JobCountField, delta: number): Promise<void>;
   setStatus(id: string, status: JobStatus): Promise<JobDocument | null>;
+  /** Admin-wide job listing across every recruiter — Job Moderation's table. */
+  listAdmin(filters: AdminJobFilters, pagination: NormalizedPagination): Promise<JobListResult>;
+  /** Dashboard KPIs: total jobs, or scoped by status. */
+  count(filters: { status?: JobStatus }): Promise<number>;
 }

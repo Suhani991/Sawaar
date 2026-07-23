@@ -22,6 +22,10 @@ export class TrendScoreRepository implements ITrendScoreRepository {
   async findByOwner(ownerId: string): Promise<TrendScoreDocument | null> {
     return TrendScoreModel.findOne({ ownerId });
   }
+
+  async countAll(): Promise<number> {
+    return TrendScoreModel.countDocuments({});
+  }
 }
 
 export const trendScoreRepository = new TrendScoreRepository();

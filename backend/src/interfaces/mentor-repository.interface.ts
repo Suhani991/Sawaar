@@ -64,4 +64,6 @@ export interface IMentorHistoryRepository {
     limit: number,
   ): Promise<MentorHistoryDocument[]>;
   deleteByConversation(conversationId: string): Promise<void>;
+  /** Sprint 16 (Admin Panel/AI Monitoring) — Style Mentor volume: total prompt/response turns. */
+  countAll(): Promise<number>;
 }

@@ -59,4 +59,6 @@ export interface IJobRecommendationRepository {
    * ever read per-job (recruiter-facing), never per-designer.
    */
   listByDesigner(designerId: string, limit: number): Promise<JobRecommendationDocument[]>;
+  /** Sprint 16 (Admin Panel/AI Monitoring) — TalentMatch volume: total recommendations ever generated. */
+  countAll(): Promise<number>;
 }

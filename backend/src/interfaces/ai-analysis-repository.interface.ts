@@ -1,5 +1,5 @@
 import type { Types } from 'mongoose';
-import type { AIImageAnalysisDocument } from '@models/ai-image-analysis.model';
+import type { AIImageAnalysisDocument, AnalysisStatus } from '@models/ai-image-analysis.model';
 import type { AnalysisResultFields } from '@interfaces/vision-service.interface';
 
 export interface CreateAnalysisInput {
@@ -43,4 +43,8 @@ export interface IAIAnalysisRepository {
     limit: number,
     sinceDate?: Date,
   ): Promise<Array<{ term: string; count: number }>>;
+  /** Sprint 16 (Admin Panel/AI Monitoring) — StyleSense queue depth: total, or scoped by status. */
+  countByStatus(status?: AnalysisStatus): Promise<number>;
+  /** Sprint 16 (Admin Panel/AI Monitoring) — "Failed AI Requests" list, newest first. */
+  listRecentByStatus(status: AnalysisStatus, limit: number): Promise<AIImageAnalysisDocument[]>;
 }

@@ -1,5 +1,5 @@
 import type { PipelineStage } from 'mongoose';
-import { AIImageAnalysisModel, type AIImageAnalysisDocument } from '@models/ai-image-analysis.model';
+import { AIImageAnalysisModel, type AIImageAnalysisDocument, type AnalysisStatus } from '@models/ai-image-analysis.model';
 import type {
   CreateAnalysisInput,
   IAIAnalysisRepository,
@@ -88,6 +88,14 @@ export class AIImageAnalysisRepository implements IAIAnalysisRepository {
     );
     const rows = await AIImageAnalysisModel.aggregate<{ _id: string; count: number }>(pipeline);
     return rows.map((row) => ({ term: row._id, count: row.count }));
+  }
+
+  async countByStatus(status?: AnalysisStatus): Promise<number> {
+    return AIImageAnalysisModel.countDocuments(status ? { status } : {});
+  }
+
+  async listRecentByStatus(status: AnalysisStatus, limit: number): Promise<AIImageAnalysisDocument[]> {
+    return AIImageAnalysisModel.find({ status }).sort({ updatedAt: -1 }).limit(limit);
   }
 }
 

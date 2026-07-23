@@ -91,6 +91,10 @@ export class MessageRepository implements IMessageRepository {
   async deleteByConversation(conversationId: string): Promise<void> {
     await MessageModel.deleteMany({ conversationId });
   }
+
+  async countAll(): Promise<number> {
+    return MessageModel.countDocuments({});
+  }
 }
 
 export const messageRepository = new MessageRepository();

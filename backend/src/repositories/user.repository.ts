@@ -1,5 +1,13 @@
+import type { UserRole } from '@sawaar/shared';
 import { UserModel, type UserDocument } from '@models/user.model';
-import type { CreateUserInput, IUserRepository } from '@interfaces/user-repository.interface';
+import type {
+  AdminUserFilters,
+  AdminUserListResult,
+  CreateUserInput,
+  IUserRepository,
+} from '@interfaces/user-repository.interface';
+import type { NormalizedPagination } from '@utils/pagination';
+import { escapeRegex } from '@utils/text';
 
 const SECRET_FIELDS =
   '+passwordHash +refreshTokenHash +emailVerificationTokenHash +emailVerificationExpires +passwordResetTokenHash +passwordResetExpires';
@@ -103,6 +111,63 @@ export class UserRepository implements IUserRepository {
   async countCreatedBetween(start: Date, end: Date): Promise<number> {
     return UserModel.countDocuments({ createdAt: { $gte: start, $lt: end } });
   }
+
+  async listAdmin(filters: AdminUserFilters, pagination: NormalizedPagination): Promise<AdminUserListResult> {
+    const query = buildAdminUserQuery(filters);
+
+    const [items, totalItems] = await Promise.all([
+      UserModel.find(query).sort({ createdAt: -1 }).skip(pagination.skip).limit(pagination.limit),
+      UserModel.countDocuments(query),
+    ]);
+
+    return { items, totalItems };
+  }
+
+  async setSuspended(userId: string, isSuspended: boolean, reason: string | null): Promise<UserDocument | null> {
+    return UserModel.findByIdAndUpdate(
+      userId,
+      { $set: { isSuspended, suspendedReason: isSuspended ? reason : null } },
+      { new: true },
+    );
+  }
+
+  async setRole(userId: string, role: UserRole): Promise<UserDocument | null> {
+    return UserModel.findByIdAndUpdate(userId, { $set: { role } }, { new: true });
+  }
+
+  async setVerified(userId: string, isVerified: boolean): Promise<UserDocument | null> {
+    return UserModel.findByIdAndUpdate(userId, { $set: { isVerified } }, { new: true });
+  }
+
+  async deleteById(userId: string): Promise<void> {
+    await UserModel.deleteOne({ _id: userId });
+  }
+
+  async count(filters: AdminUserFilters): Promise<number> {
+    return UserModel.countDocuments(buildAdminUserQuery(filters));
+  }
+
+  async countActiveSince(since: Date): Promise<number> {
+    return UserModel.countDocuments({ lastLoginAt: { $gte: since } });
+  }
+}
+
+function buildAdminUserQuery(filters: AdminUserFilters): Record<string, unknown> {
+  const query: Record<string, unknown> = {};
+  if (filters.role) {
+    query.role = filters.role;
+  }
+  if (filters.isSuspended !== undefined) {
+    query.isSuspended = filters.isSuspended;
+  }
+  if (filters.isVerified !== undefined) {
+    query.isVerified = filters.isVerified;
+  }
+  if (filters.q) {
+    const pattern = new RegExp(escapeRegex(filters.q.trim()), 'i');
+    query.$or = [{ name: pattern }, { username: pattern }, { email: pattern }];
+  }
+  return query;
 }
 
 export const userRepository = new UserRepository();

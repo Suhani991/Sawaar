@@ -1,7 +1,9 @@
 import { CommentModel, type CommentDocument } from '@models/comment.model';
 import type { CommentTargetType } from '@models/comment.model';
+import type { ModerationStatus } from '@models/moderation-status';
 import type { CreateCommentInput, ICommentRepository } from '@interfaces/comment-repository.interface';
 import { cursorFilterAsc, cursorFilterDesc, type CursorPayload } from '@utils/cursor-pagination';
+import { PUBLIC_MODERATION_FILTER } from '@models/moderation-status';
 
 export class CommentRepository implements ICommentRepository {
   async create(input: CreateCommentInput): Promise<CommentDocument> {
@@ -38,6 +40,7 @@ export class CommentRepository implements ICommentRepository {
       targetType,
       targetId,
       parentCommentId: null,
+      ...PUBLIC_MODERATION_FILTER,
       ...cursorFilterDesc(cursor, 'createdAt', (v) => new Date(v)),
     };
     return CommentModel.find(query).sort({ createdAt: -1, _id: -1 }).limit(fetchLimit);
@@ -50,6 +53,7 @@ export class CommentRepository implements ICommentRepository {
   ): Promise<CommentDocument[]> {
     const query = {
       parentCommentId,
+      ...PUBLIC_MODERATION_FILTER,
       ...cursorFilterAsc(cursor, 'createdAt', (v) => new Date(v)),
     };
     return CommentModel.find(query).sort({ createdAt: 1, _id: 1 }).limit(fetchLimit);
@@ -61,6 +65,10 @@ export class CommentRepository implements ICommentRepository {
 
   async incrementRepliesCount(id: string, delta: number): Promise<void> {
     await CommentModel.updateOne({ _id: id }, { $inc: { repliesCount: delta } });
+  }
+
+  async setModerationStatus(id: string, status: ModerationStatus): Promise<void> {
+    await CommentModel.updateOne({ _id: id }, { $set: { moderationStatus: status } });
   }
 }
 
