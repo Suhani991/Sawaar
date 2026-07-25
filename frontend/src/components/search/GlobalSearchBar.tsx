@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Search } from 'lucide-react';
 import { useGlobalSearch } from '@hooks/useGlobalSearch';
 import { SearchResultRow } from '@components/search/SearchResultRow';
-import { Spinner } from '@components/ui/Spinner';
+import { Icon, Spinner } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 
 /** The unified global search bar — lives in the navbar, open to both designers and recruiters. */
@@ -38,6 +39,7 @@ export function GlobalSearchBar() {
 
   return (
     <div ref={containerRef} className="relative w-full max-w-xs">
+      <Icon icon={Search} size="sm" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone" />
       <input
         type="text"
         value={query}
@@ -50,7 +52,8 @@ export function GlobalSearchBar() {
           if (e.key === 'Enter') goToFullResults();
         }}
         placeholder="Search designers, jobs, portfolios…"
-        className="w-full rounded-full border border-beige bg-linen/80 px-4 py-1.5 text-sm text-charcoal placeholder:text-stone focus:border-clay focus:outline-none"
+        aria-label="Search designers, jobs, portfolios"
+        className="w-full rounded-full border border-beige bg-linen/80 py-1.5 pl-9 pr-4 text-sm text-charcoal placeholder:text-stone transition-colors duration-150 focus:border-clay focus:outline-none"
       />
 
       {open && query.trim().length >= 2 && (

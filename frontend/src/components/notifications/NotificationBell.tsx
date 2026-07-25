@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Bell } from 'lucide-react';
 import { useNotifications } from '@hooks/useNotifications';
 import { NotificationCard } from '@components/notifications/NotificationCard';
-import { Spinner } from '@components/ui/Spinner';
+import { Icon, Spinner } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 
 /** Navbar bell — unread badge + a dropdown preview of recent notifications. */
@@ -26,10 +27,10 @@ export function NotificationBell() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="relative flex h-9 w-9 items-center justify-center rounded-full text-charcoal hover:bg-linen hover:text-clay"
-        aria-label="Notifications"
+        className="relative flex h-9 w-9 items-center justify-center rounded-full text-charcoal transition-colors duration-150 hover:bg-linen hover:text-clay"
+        aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'}
       >
-        🔔
+        <Icon icon={Bell} size="md" />
         {unreadCount > 0 && (
           <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-charcoal px-1 text-[10px] font-semibold text-ivory">
             {unreadCount > 99 ? '99+' : unreadCount}
