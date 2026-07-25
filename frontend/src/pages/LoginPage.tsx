@@ -3,10 +3,10 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { AlertCircle } from 'lucide-react';
 import { useAuth } from '@hooks/useAuth';
-import { Button } from '@components/ui/Button';
+import { Button, Card, Icon } from '@design-system/components';
 import { Input } from '@components/ui/Input';
-import { Card } from '@components/ui/Card';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 
@@ -42,19 +42,21 @@ export function LoginPage() {
   }
 
   return (
-    <section className="flex min-h-screen items-center justify-center px-4">
-      <Card className="w-full max-w-md">
-        <h1 className="font-display text-2xl font-semibold text-clay">Welcome back</h1>
-        <p className="mt-1 text-sm text-stone">Sign in to your SAWAAR account.</p>
+    <Card className="animate-slide-up w-full">
+      <p className="text-eyebrow text-clay">Welcome back</p>
+      <h1 className="mt-2 font-display text-3xl text-charcoal">Sign in to SAWAAR</h1>
+      <p className="mt-2 text-sm text-stone">Continue building your story.</p>
 
-        <form className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
-          <Input
-            label="Email"
-            type="email"
-            autoComplete="email"
-            error={errors.email?.message}
-            {...register('email')}
-          />
+      <form className="mt-8 flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <Input
+          label="Email"
+          type="email"
+          autoComplete="email"
+          autoFocus
+          error={errors.email?.message}
+          {...register('email')}
+        />
+        <div className="flex flex-col gap-1.5">
           <Input
             label="Password"
             type="password"
@@ -62,21 +64,36 @@ export function LoginPage() {
             error={errors.password?.message}
             {...register('password')}
           />
-
-          {formError && <p className="text-sm text-terracotta">{formError}</p>}
-
-          <Button type="submit" isLoading={isSubmitting} className="mt-2 w-full">
-            Sign in
-          </Button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-stone">
-          Don&apos;t have an account?{' '}
-          <Link to={ROUTES.REGISTER} className="text-clay hover:text-clay">
-            Create one
+          <Link
+            to={ROUTES.FORGOT_PASSWORD}
+            className="self-end text-xs text-stone transition-colors duration-150 hover:text-clay"
+          >
+            Forgot password?
           </Link>
-        </p>
-      </Card>
-    </section>
+        </div>
+
+        {formError && (
+          <div
+            role="alert"
+            aria-live="polite"
+            className="flex items-center gap-2 rounded-lg border border-terracotta/30 bg-terracotta/5 px-3 py-2 text-sm text-terracotta"
+          >
+            <Icon icon={AlertCircle} size="sm" className="shrink-0" />
+            {formError}
+          </div>
+        )}
+
+        <Button type="submit" isLoading={isSubmitting} className="mt-2 w-full">
+          Sign in
+        </Button>
+      </form>
+
+      <p className="mt-8 text-center text-sm text-stone">
+        Don&apos;t have an account?{' '}
+        <Link to={ROUTES.REGISTER} className="font-medium text-clay transition-colors duration-150 hover:underline">
+          Create one
+        </Link>
+      </p>
+    </Card>
   );
 }

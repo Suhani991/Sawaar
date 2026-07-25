@@ -54,4 +54,12 @@ export const authApi = {
   async resetPassword(token: string, newPassword: string): Promise<void> {
     await axiosClient.post(`/auth/reset-password/${token}`, { newPassword });
   },
+
+  async verifyEmail(token: string): Promise<void> {
+    await axiosClient.get(`/auth/verify-email/${token}`);
+  },
+
+  async resendVerification(email: string): Promise<void> {
+    await axiosClient.post('/auth/resend-verification', { email });
+  },
 };

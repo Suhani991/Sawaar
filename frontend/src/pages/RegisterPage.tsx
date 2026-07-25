@@ -3,10 +3,10 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Link, useNavigate } from 'react-router-dom';
+import { AlertCircle } from 'lucide-react';
 import { useAuth } from '@hooks/useAuth';
-import { Button } from '@components/ui/Button';
+import { Button, Card, Icon } from '@design-system/components';
 import { Input } from '@components/ui/Input';
-import { Card } from '@components/ui/Card';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 
@@ -63,72 +63,64 @@ export function RegisterPage() {
   }
 
   return (
-    <section className="flex min-h-screen items-center justify-center px-4 py-12">
-      <Card className="w-full max-w-md">
-        <h1 className="font-display text-2xl font-semibold text-clay">Join SAWAAR</h1>
-        <p className="mt-1 text-sm text-stone">Create your designer or recruiter account.</p>
+    <Card className="animate-slide-up w-full">
+      <p className="text-eyebrow text-clay">Join the atelier</p>
+      <h1 className="mt-2 font-display text-3xl text-charcoal">Create your account</h1>
+      <p className="mt-2 text-sm text-stone">A designer or recruiter account — free to start.</p>
 
-        <form className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
-          <div className="flex gap-3">
-            {(['designer', 'recruiter'] as const).map((role) => (
-              <label
-                key={role}
-                className="flex flex-1 cursor-pointer items-center justify-center rounded-lg border border-beige bg-linen/80 px-3 py-2.5 text-sm capitalize text-charcoal has-[:checked]:border-clay has-[:checked]:text-clay"
-              >
-                <input type="radio" value={role} className="sr-only" {...register('role')} />
-                {role}
-              </label>
-            ))}
+      <form className="mt-8 flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <div className="flex gap-3" role="radiogroup" aria-label="Account type">
+          {(['designer', 'recruiter'] as const).map((role) => (
+            <label
+              key={role}
+              className="flex flex-1 cursor-pointer items-center justify-center rounded-xl border border-beige bg-linen px-3 py-2.5 text-sm capitalize text-charcoal transition-colors duration-150 has-[:checked]:border-clay has-[:checked]:bg-rose-400/10 has-[:checked]:text-clay"
+            >
+              <input type="radio" value={role} className="sr-only" {...register('role')} />
+              {role}
+            </label>
+          ))}
+        </div>
+
+        <Input label="Full name" autoComplete="name" autoFocus error={errors.name?.message} {...register('name')} />
+        <Input label="Username" autoComplete="username" error={errors.username?.message} {...register('username')} />
+        <Input label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} />
+        <Input
+          label="Password"
+          type="password"
+          autoComplete="new-password"
+          error={errors.password?.message}
+          {...register('password')}
+        />
+        <Input
+          label="Confirm password"
+          type="password"
+          autoComplete="new-password"
+          error={errors.confirmPassword?.message}
+          {...register('confirmPassword')}
+        />
+
+        {formError && (
+          <div
+            role="alert"
+            aria-live="polite"
+            className="flex items-center gap-2 rounded-lg border border-terracotta/30 bg-terracotta/5 px-3 py-2 text-sm text-terracotta"
+          >
+            <Icon icon={AlertCircle} size="sm" className="shrink-0" />
+            {formError}
           </div>
+        )}
 
-          <Input
-            label="Full name"
-            autoComplete="name"
-            error={errors.name?.message}
-            {...register('name')}
-          />
-          <Input
-            label="Username"
-            autoComplete="username"
-            error={errors.username?.message}
-            {...register('username')}
-          />
-          <Input
-            label="Email"
-            type="email"
-            autoComplete="email"
-            error={errors.email?.message}
-            {...register('email')}
-          />
-          <Input
-            label="Password"
-            type="password"
-            autoComplete="new-password"
-            error={errors.password?.message}
-            {...register('password')}
-          />
-          <Input
-            label="Confirm password"
-            type="password"
-            autoComplete="new-password"
-            error={errors.confirmPassword?.message}
-            {...register('confirmPassword')}
-          />
+        <Button type="submit" isLoading={isSubmitting} className="mt-2 w-full">
+          Create account
+        </Button>
+      </form>
 
-          {formError && <p className="text-sm text-terracotta">{formError}</p>}
-
-          <Button type="submit" isLoading={isSubmitting} className="mt-2 w-full">
-            Create account
-          </Button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-stone">
-          Already have an account?{' '}
-          <Link to={ROUTES.LOGIN} className="text-clay hover:text-clay">
-            Sign in
-          </Link>
-        </p>
-      </Card>
-    </section>
+      <p className="mt-8 text-center text-sm text-stone">
+        Already have an account?{' '}
+        <Link to={ROUTES.LOGIN} className="font-medium text-clay transition-colors duration-150 hover:underline">
+          Sign in
+        </Link>
+      </p>
+    </Card>
   );
 }

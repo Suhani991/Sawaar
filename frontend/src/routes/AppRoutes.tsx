@@ -1,9 +1,13 @@
 import { Route, Routes } from 'react-router-dom';
 import { MainLayout } from '@layouts/MainLayout';
+import { AuthLayout } from '@layouts/AuthLayout';
 import { HomePage } from '@pages/HomePage';
 import { NotFoundPage } from '@pages/NotFoundPage';
 import { LoginPage } from '@pages/LoginPage';
 import { RegisterPage } from '@pages/RegisterPage';
+import { ForgotPasswordPage } from '@pages/ForgotPasswordPage';
+import { ResetPasswordPage } from '@pages/ResetPasswordPage';
+import { VerifyEmailPage } from '@pages/VerifyEmailPage';
 import { MyProfilePage } from '@pages/MyProfilePage';
 import { EditProfilePage } from '@pages/EditProfilePage';
 import { PublicProfilePage } from '@pages/PublicProfilePage';
@@ -59,8 +63,6 @@ export function AppRoutes() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route path={ROUTES.HOME} element={<HomePage />} />
-        <Route path={ROUTES.LOGIN} element={<LoginPage />} />
-        <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
 
         <Route
           path={ROUTES.PROFILE_ME}
@@ -283,6 +285,14 @@ export function AppRoutes() {
         <Route path="/collaborations/:id" element={<CollaborationDetailPage />} />
 
         <Route path="*" element={<NotFoundPage />} />
+      </Route>
+
+      <Route element={<AuthLayout />}>
+        <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+        <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+        <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
+        <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
+        <Route path="/verify-email/:token" element={<VerifyEmailPage />} />
       </Route>
 
       <Route
