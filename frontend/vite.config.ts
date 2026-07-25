@@ -13,6 +13,7 @@ export default defineConfig({
       '@api': path.resolve(import.meta.dirname, './src/api'),
       '@assets': path.resolve(import.meta.dirname, './src/assets'),
       '@components': path.resolve(import.meta.dirname, './src/components'),
+      '@design-system': path.resolve(import.meta.dirname, './src/design-system'),
       '@pages': path.resolve(import.meta.dirname, './src/pages'),
       '@layouts': path.resolve(import.meta.dirname, './src/layouts'),
       '@hooks': path.resolve(import.meta.dirname, './src/hooks'),

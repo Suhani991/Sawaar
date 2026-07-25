@@ -9,6 +9,15 @@ All tokens live in [`src/styles/index.css`](../src/styles/index.css) under the
 Tailwind v4 `@theme` block (there is **no** `tailwind.config.js`). Components
 consume tokens exclusively through Tailwind utilities — never hard-coded hex.
 
+**Two representations, one source of truth.** The CSS `@theme` block above is
+authoritative for anything styled with Tailwind utilities or `var(--color-*)`.
+[`src/design-system/tokens/`](../src/design-system/tokens/) is a typed TS
+mirror of the same values for code that needs a raw value in JavaScript
+(chart fills, canvas, computed inline styles) and cannot use a Tailwind class.
+There is no codegen between the two — when a value changes, update both. See
+[COMPONENT-LIBRARY.md](./COMPONENT-LIBRARY.md) for the full component
+reference built on top of these tokens (Sprint 17A).
+
 ---
 
 ## 1. Color tokens
@@ -55,6 +64,23 @@ section titles.
 - Cards: `rounded-2xl` + `p-6` (see `Card`).
 - Breakpoints: desktop-first, Tailwind defaults (`sm/md/lg/xl`).
 
+## 3a. Elevation (added Sprint 17A)
+
+Three shadow tiers, all soft/warm-tinted — real Tailwind utilities via the
+`--shadow-*` theme namespace:
+
+| Tier | Utility | Used by |
+| --- | --- | --- |
+| Whisper | `shadow-whisper` | Resting `Card` / `.surface` |
+| Raised | `shadow-raised` | `.hover-lift:hover` |
+| Floating | `shadow-floating` | `Modal`, `Drawer`, `Tooltip`, `Toast` |
+
+## 3b. Z-index scale (added Sprint 17A)
+
+Named tiers, used as plain `z-*` Tailwind classes: `stickyNav`(10) ·
+`dropdown`(20) · `drawer`(30) · `modal`(40) · `toast`(50) · `tooltip`(60, via
+`z-[60]`). See [`tokens/zIndex.ts`](../src/design-system/tokens/zIndex.ts).
+
 ## 4. Motion
 
 200–300ms, ease-out only (`--ease-editorial`). Fade / scale / slide — never
@@ -79,15 +105,13 @@ bounce or elastic. Available as theme animations and helper classes:
 | `.hairline` | Fashion-plate horizontal divider |
 | `.text-eyebrow` | Tracked uppercase label |
 
-## 6. Component library (`src/components/ui/`)
+## 6. Component library
 
-| Component | Notes |
-| --- | --- |
-| `Button` | `primary` (charcoal/ivory), `secondary` (surface + hairline), `ghost`, `danger` (terracotta) |
-| `Card` | The `.surface` primitive; every elevated panel composes it |
-| `Input` / `TextArea` / `Select` | `linen` field, `beige` border, `clay` focus ring, `terracotta` error |
-| `Badge` | tones `gold` (→ rose/clay accent), `neutral`, `success` (sage), `danger` (terracotta) |
-| `Spinner` | clay ring |
+The original seven primitives still live in `src/components/ui/` (Button,
+Card, Input, TextArea, Select, Badge, Spinner) — unmoved, since ~120 existing
+imports already point at them. Sprint 17A added a full library around them
+under `src/design-system/`, importable as `@design-system` or
+`@design-system/components`. **Full reference: [COMPONENT-LIBRARY.md](./COMPONENT-LIBRARY.md).**
 
 ## 7. Accessibility
 
