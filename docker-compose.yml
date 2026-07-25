@@ -5,9 +5,17 @@ services:
     restart: unless-stopped
     ports:
       - '27017:27017'
+    environment:
+      # Matches backend/.env's MONGO_URI so local dev (host) and the
+      # containerized backend both authenticate against the same user.
+      # Only applied by the Mongo image on first init of an empty volume —
+      # safe to leave in place permanently.
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-password}
     volumes:
       - mongo-data:/data/db
     healthcheck:
+      # `ping` doesn't require auth, so this keeps working once --auth is enabled.
       test: echo 'db.runCommand("ping").ok' | mongosh --quiet
       interval: 10s
       timeout: 5s
@@ -29,7 +37,7 @@ services:
       PORT: 5000
       API_PREFIX: /api/v1
       CORS_ORIGIN: http://localhost:8080
-      MONGO_URI: mongodb://mongo:27017/sawaar
+      MONGO_URI: mongodb://${MONGO_ROOT_USERNAME:-admin}:${MONGO_ROOT_PASSWORD:-password}@mongo:27017/sawaar?authSource=admin
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-dev-access-secret-change-me}
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-dev-refresh-secret-change-me}
       JWT_ACCESS_EXPIRY: 15m
