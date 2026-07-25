@@ -24,8 +24,8 @@ export function PeriodToggle({ value, onChange }: PeriodToggleProps) {
           className={cn(
             'rounded-full px-3 py-1 text-xs font-medium transition',
             value === option.value
-              ? 'bg-gold-500 text-obsidian-950'
-              : 'bg-obsidian-800 text-ivory-300 hover:bg-obsidian-700',
+              ? 'bg-charcoal text-ivory'
+              : 'bg-linen text-stone hover:bg-sand',
           )}
         >
           {option.label}

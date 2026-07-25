@@ -22,7 +22,7 @@ export function ProtectedRoute({ children, roles }: ProtectedRouteProps) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-ivory-400">Loading…</div>
+      <div className="flex min-h-screen items-center justify-center text-stone">Loading…</div>
     );
   }
 

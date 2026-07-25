@@ -67,18 +67,18 @@ export function ChatWindow({ conversation, isOnline, onForward, onOpenSettings, 
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-3 border-b border-obsidian-600/60 p-3">
+      <div className="flex items-center gap-3 border-b border-beige/60 p-3">
         {onBack && (
-          <button type="button" onClick={onBack} className="text-ivory-400 hover:text-gold-300 md:hidden">
+          <button type="button" onClick={onBack} className="text-stone hover:text-clay md:hidden">
             ←
           </button>
         )}
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="truncate font-display text-base text-ivory-50">{conversation.title}</span>
+            <span className="truncate font-display text-base text-charcoal">{conversation.title}</span>
             {conversation.type === 'direct' && <OnlineBadge online={otherOnline} />}
           </div>
-          <p className="text-xs text-ivory-500">
+          <p className="text-xs text-stone">
             {isGroup
               ? `${conversation.membersCount} members`
               : otherOnline
@@ -87,7 +87,7 @@ export function ChatWindow({ conversation, isOnline, onForward, onOpenSettings, 
           </p>
         </div>
         {isGroup && (
-          <button type="button" onClick={onOpenSettings} className="text-sm text-ivory-400 hover:text-gold-300">
+          <button type="button" onClick={onOpenSettings} className="text-sm text-stone hover:text-clay">
             ⚙ Settings
           </button>
         )}
@@ -102,7 +102,7 @@ export function ChatWindow({ conversation, isOnline, onForward, onOpenSettings, 
               <button
                 type="button"
                 onClick={loadOlder}
-                className="mx-auto block text-xs text-ivory-500 hover:text-gold-300"
+                className="mx-auto block text-xs text-stone hover:text-clay"
               >
                 Load older messages
               </button>
@@ -131,7 +131,7 @@ export function ChatWindow({ conversation, isOnline, onForward, onOpenSettings, 
         )}
       </div>
 
-      {error && <p className="px-4 py-1 text-xs text-red-400">{error}</p>}
+      {error && <p className="px-4 py-1 text-xs text-terracotta">{error}</p>}
       <TypingIndicator names={typingNames} />
 
       <MessageComposer

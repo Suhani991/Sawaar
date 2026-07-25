@@ -11,9 +11,9 @@ export function PortfolioCard({ project }: PortfolioCardProps) {
   return (
     <Link
       to={ROUTES.PORTFOLIO_DETAIL(project.id)}
-      className="group glass-panel block overflow-hidden rounded-2xl transition-colors hover:border-gold-400/40"
+      className="group surface hover-lift block overflow-hidden rounded-2xl hover:border-clay/40"
     >
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-obsidian-700">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand">
         {project.thumbnailUrl ? (
           <img
             src={project.thumbnailUrl}
@@ -21,7 +21,7 @@ export function PortfolioCard({ project }: PortfolioCardProps) {
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-ivory-600">
+          <div className="flex h-full w-full items-center justify-center text-stone">
             No media yet
           </div>
         )}
@@ -32,8 +32,8 @@ export function PortfolioCard({ project }: PortfolioCardProps) {
         )}
       </div>
       <div className="p-4">
-        <p className="truncate font-medium text-ivory-50">{project.title}</p>
-        <p className="text-xs text-ivory-500">{project.category}</p>
+        <p className="truncate font-medium text-charcoal">{project.title}</p>
+        <p className="text-xs text-stone">{project.category}</p>
       </div>
     </Link>
   );

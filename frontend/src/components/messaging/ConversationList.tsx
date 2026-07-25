@@ -26,8 +26,8 @@ export function ConversationList({
 }: ConversationListProps) {
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between gap-2 border-b border-obsidian-600/60 p-3">
-        <h1 className="font-display text-lg text-ivory-50">Messages</h1>
+      <div className="flex items-center justify-between gap-2 border-b border-beige/60 p-3">
+        <h1 className="font-display text-lg text-charcoal">Messages</h1>
         <Button variant="secondary" onClick={onNew}>
           New
         </Button>
@@ -38,7 +38,7 @@ export function ConversationList({
           value={search}
           onChange={(event) => onSearch(event.target.value)}
           placeholder="Search conversations…"
-          className="w-full rounded-xl border border-obsidian-500 bg-obsidian-800/80 px-3 py-2 text-sm text-ivory-50 placeholder:text-ivory-600 focus:border-gold-500 focus:outline-none"
+          className="w-full rounded-xl border border-beige bg-linen/80 px-3 py-2 text-sm text-charcoal placeholder:text-stone focus:border-clay focus:outline-none"
         />
       </div>
 
@@ -48,7 +48,7 @@ export function ConversationList({
             <Spinner label="Loading conversations…" />
           </div>
         ) : conversations.length === 0 ? (
-          <p className="px-3 pt-6 text-sm text-ivory-500">
+          <p className="px-3 pt-6 text-sm text-stone">
             No conversations yet. Start one with the “New” button.
           </p>
         ) : (

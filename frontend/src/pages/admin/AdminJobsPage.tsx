@@ -54,7 +54,7 @@ export function AdminJobsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-ivory-50">Job Moderation</h1>
+      <h1 className="font-display text-2xl text-charcoal">Job Moderation</h1>
 
       <Card>
         <div className="flex flex-wrap items-end gap-3">
@@ -88,7 +88,7 @@ export function AdminJobsPage() {
         </div>
       </Card>
 
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-terracotta">{error}</p>}
 
       {isLoading ? (
         <Spinner label="Loading jobs…" />
@@ -96,7 +96,7 @@ export function AdminJobsPage() {
         <Card className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="text-ivory-600">
+              <tr className="text-stone">
                 <th className="py-2 font-normal">Job</th>
                 <th className="py-2 font-normal">Category</th>
                 <th className="py-2 font-normal">Status</th>
@@ -105,14 +105,14 @@ export function AdminJobsPage() {
                 <th className="py-2 font-normal">Actions</th>
               </tr>
             </thead>
-            <tbody className="text-ivory-200">
+            <tbody className="text-charcoal">
               {jobs.map((job) => {
                 const isPending = pendingId === job.id;
                 return (
-                  <tr key={job.id} className="border-t border-obsidian-700">
+                  <tr key={job.id} className="border-t border-sand">
                     <td className="py-2">
-                      <p className="text-ivory-50">{job.title}</p>
-                      <p className="text-xs text-ivory-600">{job.companyName ?? 'Independent'}</p>
+                      <p className="text-charcoal">{job.title}</p>
+                      <p className="text-xs text-stone">{job.companyName ?? 'Independent'}</p>
                     </td>
                     <td className="py-2">{job.category}</td>
                     <td className="py-2">
@@ -146,7 +146,7 @@ export function AdminJobsPage() {
               })}
               {jobs.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="py-6 text-center text-ivory-600">
+                  <td colSpan={6} className="py-6 text-center text-stone">
                     No jobs match these filters.
                   </td>
                 </tr>
@@ -162,7 +162,7 @@ export function AdminJobsPage() {
             >
               Previous
             </Button>
-            <span className="text-xs text-ivory-600">
+            <span className="text-xs text-stone">
               Page {filters.page ?? 1} of {totalPages}
             </span>
             <Button

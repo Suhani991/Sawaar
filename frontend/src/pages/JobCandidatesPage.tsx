@@ -102,10 +102,10 @@ export function JobCandidatesPage() {
     <section className="mx-auto max-w-5xl px-4 py-10">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ivory-50">
+          <h1 className="font-display text-2xl font-semibold text-charcoal">
             {job?.title ?? 'Job'}
           </h1>
-          <p className="mt-1 text-sm text-gold-400">
+          <p className="mt-1 text-sm text-clay">
             {job?.companyName ?? 'No company'} · {job?.category}
           </p>
         </div>
@@ -119,10 +119,10 @@ export function JobCandidatesPage() {
         </div>
       </div>
 
-      {notice && <p className="mt-4 text-sm text-gold-300">{notice}</p>}
-      {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
+      {notice && <p className="mt-4 text-sm text-clay">{notice}</p>}
+      {error && <p className="mt-4 text-sm text-terracotta">{error}</p>}
 
-      <div className="glass-panel mt-6 flex flex-wrap items-end gap-3 rounded-2xl p-4">
+      <div className="surface mt-6 flex flex-wrap items-end gap-3 rounded-2xl p-4">
         <div className="min-w-[10rem] flex-1">
           <Input
             label="Search candidates"
@@ -166,7 +166,7 @@ export function JobCandidatesPage() {
 
       <div className="mt-6 flex flex-col gap-4">
         {visibleCandidates.length === 0 ? (
-          <p className="text-sm text-ivory-500">
+          <p className="text-sm text-stone">
             No candidates yet. Click "Generate Recommendations" to have TalentMatch AI rank designers
             for this role.
           </p>
@@ -178,7 +178,7 @@ export function JobCandidatesPage() {
       </div>
 
       {candidates.length > 0 && (
-        <p className="mt-4 text-xs text-ivory-600">
+        <p className="mt-4 text-xs text-stone">
           Showing {visibleCandidates.length} of {candidates.length} candidate(s).{' '}
           <Badge tone="neutral">Recommendations expire and can be refreshed anytime</Badge>
         </p>

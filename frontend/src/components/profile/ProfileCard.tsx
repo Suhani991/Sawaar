@@ -12,9 +12,9 @@ interface ProfileCardProps {
 export function ProfileCard({ profile }: ProfileCardProps) {
   return (
     <Link to={ROUTES.PROFILE_BY_USERNAME(profile.username)}>
-      <Card className="flex h-full flex-col gap-3 transition-colors hover:border-gold-400/40">
+      <Card className="flex h-full flex-col gap-3 transition-colors hover:border-clay/40">
         <div className="flex items-center gap-3">
-          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-obsidian-600">
+          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-beige">
             {profile.photoUrl && (
               <img
                 src={profile.photoUrl}
@@ -24,12 +24,12 @@ export function ProfileCard({ profile }: ProfileCardProps) {
             )}
           </div>
           <div className="min-w-0">
-            <p className="truncate font-medium text-ivory-50">{profile.displayName}</p>
-            <p className="truncate text-xs text-ivory-500">@{profile.username}</p>
+            <p className="truncate font-medium text-charcoal">{profile.displayName}</p>
+            <p className="truncate text-xs text-stone">@{profile.username}</p>
           </div>
         </div>
 
-        {profile.headline && <p className="text-sm text-gold-300">{profile.headline}</p>}
+        {profile.headline && <p className="text-sm text-clay">{profile.headline}</p>}
 
         {profile.skills.length > 0 && (
           <div className="flex flex-wrap gap-1.5">

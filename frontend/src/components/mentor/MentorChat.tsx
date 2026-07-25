@@ -75,8 +75,8 @@ export function MentorChat({ conversationId, onConversationStarted }: MentorChat
           <Spinner label="Loading conversation…" />
         ) : turns.length === 0 && !pending ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <p className="text-sm text-ivory-200">Ask Style Mentor about your work.</p>
-            <p className="mt-2 max-w-sm text-xs text-ivory-600">
+            <p className="text-sm text-charcoal">Ask Style Mentor about your work.</p>
+            <p className="mt-2 max-w-sm text-xs text-stone">
               It already knows your portfolio, your StyleSense tags and your TrendPulse score — so
               ask something specific, like “which project is weakest, and why?”
             </p>
@@ -93,7 +93,7 @@ export function MentorChat({ conversationId, onConversationStarted }: MentorChat
             {pending && (
               <div className="flex flex-col gap-3">
                 <Bubble role="you" text={pending} />
-                <div className="glass-panel max-w-[85%] rounded-2xl p-3">
+                <div className="surface max-w-[85%] rounded-2xl p-3">
                   <Spinner label="Style Mentor is thinking…" />
                 </div>
               </div>
@@ -103,11 +103,11 @@ export function MentorChat({ conversationId, onConversationStarted }: MentorChat
         <div ref={endRef} />
       </div>
 
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-xs text-terracotta">{error}</p>}
 
       <form className="mt-4 flex gap-2" onSubmit={handleSend}>
         <input
-          className="flex-1 rounded-lg border border-obsidian-500 bg-obsidian-800/80 px-3 py-2.5 text-sm text-ivory-50 placeholder:text-ivory-600 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500"
+          className="flex-1 rounded-lg border border-beige bg-linen/80 px-3 py-2.5 text-sm text-charcoal placeholder:text-stone focus:border-clay focus:outline-none focus:ring-1 focus:ring-clay"
           placeholder="Ask about your portfolio, skills, or next career step…"
           value={message}
           maxLength={2000}
@@ -129,11 +129,11 @@ function Bubble({ role, text }: { role: 'you' | 'mentor'; text: string }) {
       <div
         className={
           isYou
-            ? 'max-w-[85%] rounded-2xl bg-gold-500/15 px-3.5 py-2.5 text-sm text-ivory-100 ring-1 ring-inset ring-gold-500/25'
-            : 'glass-panel max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-sm text-ivory-200'
+            ? 'max-w-[85%] rounded-2xl bg-rose-400/15 px-3.5 py-2.5 text-sm text-charcoal ring-1 ring-inset ring-clay/25'
+            : 'surface max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-sm text-charcoal'
         }
       >
-        {!isYou && <p className="mb-1 font-display text-xs text-gold-400">Style Mentor</p>}
+        {!isYou && <p className="mb-1 font-display text-xs text-clay">Style Mentor</p>}
         {text}
       </div>
     </div>

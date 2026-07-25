@@ -39,38 +39,38 @@ export function JobAnalyticsPage() {
   if (error || !analytics) {
     return (
       <section className="mx-auto max-w-4xl px-4 py-10">
-        <p className="text-sm text-red-400">{error ?? 'Could not load analytics.'}</p>
+        <p className="text-sm text-terracotta">{error ?? 'Could not load analytics.'}</p>
       </section>
     );
   }
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-gold-400">
+      <h1 className="font-display text-2xl font-semibold text-clay">
         Analytics{job ? ` — ${job.title}` : ''}
       </h1>
 
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Card className="text-center">
-          <p className="font-display text-3xl text-gold-400">{analytics.jobViews}</p>
-          <p className="mt-1 text-xs text-ivory-500">Job Views</p>
+          <p className="font-display text-3xl text-clay">{analytics.jobViews}</p>
+          <p className="mt-1 text-xs text-stone">Job Views</p>
         </Card>
         <Card className="text-center">
-          <p className="font-display text-3xl text-gold-400">{analytics.applicationCount}</p>
-          <p className="mt-1 text-xs text-ivory-500">Applications</p>
+          <p className="font-display text-3xl text-clay">{analytics.applicationCount}</p>
+          <p className="mt-1 text-xs text-stone">Applications</p>
         </Card>
         <Card className="text-center">
-          <p className="font-display text-3xl text-gold-400">{analytics.averageMatchScore ?? '—'}</p>
-          <p className="mt-1 text-xs text-ivory-500">Avg. Match Score</p>
+          <p className="font-display text-3xl text-clay">{analytics.averageMatchScore ?? '—'}</p>
+          <p className="mt-1 text-xs text-stone">Avg. Match Score</p>
         </Card>
         <Card className="text-center">
-          <p className="font-display text-3xl text-gold-400">{analytics.mostActiveDesigners.length}</p>
-          <p className="mt-1 text-xs text-ivory-500">Active Designers</p>
+          <p className="font-display text-3xl text-clay">{analytics.mostActiveDesigners.length}</p>
+          <p className="mt-1 text-xs text-stone">Active Designers</p>
         </Card>
       </div>
 
       <Card className="mt-6">
-        <h2 className="font-display text-lg text-ivory-50">Hiring Funnel</h2>
+        <h2 className="font-display text-lg text-charcoal">Hiring Funnel</h2>
         <div className="mt-3 flex flex-wrap gap-3">
           {Object.entries(analytics.hiringFunnel).map(([stage, count]) => (
             <Badge key={stage} tone="gold">
@@ -81,10 +81,10 @@ export function JobAnalyticsPage() {
       </Card>
 
       <Card className="mt-6">
-        <h2 className="font-display text-lg text-ivory-50">Top Skills</h2>
+        <h2 className="font-display text-lg text-charcoal">Top Skills</h2>
         <div className="mt-3 flex flex-wrap gap-3">
           {analytics.topSkills.length === 0 ? (
-            <p className="text-sm text-ivory-500">No skills data yet.</p>
+            <p className="text-sm text-stone">No skills data yet.</p>
           ) : (
             analytics.topSkills.map((entry) => (
               <Badge key={entry.skill}>
@@ -96,15 +96,15 @@ export function JobAnalyticsPage() {
       </Card>
 
       <Card className="mt-6">
-        <h2 className="font-display text-lg text-ivory-50">Most Active Designers</h2>
+        <h2 className="font-display text-lg text-charcoal">Most Active Designers</h2>
         {analytics.mostActiveDesigners.length === 0 ? (
-          <p className="mt-2 text-sm text-ivory-500">No applicant activity yet.</p>
+          <p className="mt-2 text-sm text-stone">No applicant activity yet.</p>
         ) : (
           <ul className="mt-3 flex flex-col gap-2">
             {analytics.mostActiveDesigners.map((entry) => (
               <li key={entry.designer.userId} className="flex items-center justify-between text-sm">
-                <span className="text-ivory-200">{entry.designer.displayName}</span>
-                <span className="text-ivory-500">{entry.applicationCount} application(s)</span>
+                <span className="text-charcoal">{entry.designer.displayName}</span>
+                <span className="text-stone">{entry.applicationCount} application(s)</span>
               </li>
             ))}
           </ul>
@@ -112,7 +112,7 @@ export function JobAnalyticsPage() {
       </Card>
 
       <Card className="mt-6">
-        <h2 className="font-display text-lg text-ivory-50">TrendPulse Distribution</h2>
+        <h2 className="font-display text-lg text-charcoal">TrendPulse Distribution</h2>
         <div className="mt-3 flex flex-wrap gap-3">
           {analytics.trendPulseDistribution.map((bucket) => (
             <Badge key={bucket.bucket} tone="neutral">

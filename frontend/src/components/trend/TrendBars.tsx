@@ -32,10 +32,10 @@ export function TrendBars({
 }: TrendBarsProps) {
   return (
     <section>
-      {title && <h3 className="font-display text-sm text-gold-400">{title}</h3>}
+      {title && <h3 className="font-display text-sm text-clay">{title}</h3>}
 
       {data.length === 0 ? (
-        <p className="mt-2 text-xs text-ivory-600">{emptyMessage}</p>
+        <p className="mt-2 text-xs text-stone">{emptyMessage}</p>
       ) : (
         <ul className={title ? 'mt-3 flex flex-col gap-2.5' : 'flex flex-col gap-2.5'}>
           {data.map((datum) => {
@@ -43,23 +43,23 @@ export function TrendBars({
             const ratio = scale === 0 ? 0 : Math.max(0, Math.min(1, datum.value / scale));
             return (
               <li key={datum.label} className="grid grid-cols-[7rem_1fr_2.5rem] items-center gap-2">
-                <span className="truncate text-xs capitalize text-ivory-400" title={datum.label}>
+                <span className="truncate text-xs capitalize text-stone" title={datum.label}>
                   {datum.label}
                 </span>
 
                 {/* Track is one step off the surface; the bar carries the value. */}
                 <span
-                  className="w-full overflow-hidden rounded-full bg-obsidian-700"
+                  className="w-full overflow-hidden rounded-full bg-sand"
                   style={{ height: BAR_HEIGHT }}
                 >
                   <span
-                    className="block h-full rounded-r-[4px] bg-gold-500"
+                    className="block h-full rounded-r-[4px] bg-charcoal"
                     style={{ width: `${ratio * 100}%` }}
                   />
                 </span>
 
                 {/* Value at the tip, in a text token — never the data color. */}
-                <span className="text-right text-xs tabular-nums text-ivory-400">
+                <span className="text-right text-xs tabular-nums text-stone">
                   {Math.round(datum.value)}
                   {suffix}
                 </span>

@@ -24,14 +24,14 @@ export function PublicPortfolioPage() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="mb-6 font-display text-2xl font-semibold text-gold-400">
+      <h1 className="mb-6 font-display text-2xl font-semibold text-clay">
         @{username}&apos;s Portfolio
       </h1>
 
       {isLoading ? (
         <Spinner label="Loading portfolio…" />
       ) : error ? (
-        <p className="text-sm text-red-400">{error}</p>
+        <p className="text-sm text-terracotta">{error}</p>
       ) : (
         <PortfolioGrid projects={projects} emptyMessage="No public projects yet." />
       )}

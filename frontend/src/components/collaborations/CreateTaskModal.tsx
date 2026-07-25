@@ -49,9 +49,9 @@ export function CreateTaskModal({ collaborationId, members, onClose, onCreated }
   }
 
   return (
-    <div className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-obsidian-950/80 px-4 py-10">
+    <div className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-ivory/80 px-4 py-10">
       <Card className="w-full max-w-md">
-        <h2 className="font-display text-lg font-semibold text-gold-400">New Task</h2>
+        <h2 className="font-display text-lg font-semibold text-clay">New Task</h2>
         <div className="mt-4 flex flex-col gap-4">
           <Input label="Title" value={title} onChange={(event) => setTitle(event.target.value)} />
           <TextArea label="Description" value={description} onChange={(event) => setDescription(event.target.value)} />
@@ -75,7 +75,7 @@ export function CreateTaskModal({ collaborationId, members, onClose, onCreated }
             ))}
           </Select>
 
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-sm text-terracotta">{error}</p>}
 
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={onClose}>

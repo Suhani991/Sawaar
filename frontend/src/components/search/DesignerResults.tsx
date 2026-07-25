@@ -64,9 +64,9 @@ export function DesignerResults({ initialQuery }: DesignerResultsProps) {
         {isLoading ? (
           <Spinner label="Loading designers…" />
         ) : error ? (
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-sm text-terracotta">{error}</p>
         ) : items.length === 0 ? (
-          <p className="text-sm text-ivory-500">No designers match your filters.</p>
+          <p className="text-sm text-stone">No designers match your filters.</p>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {items.map((profile) => (
@@ -77,7 +77,7 @@ export function DesignerResults({ initialQuery }: DesignerResultsProps) {
       </div>
 
       {hasMore && (
-        <button type="button" onClick={loadMore} className="mx-auto mt-6 block text-xs text-ivory-500 hover:text-gold-300">
+        <button type="button" onClick={loadMore} className="mx-auto mt-6 block text-xs text-stone hover:text-clay">
           Load more designers
         </button>
       )}

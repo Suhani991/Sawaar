@@ -29,7 +29,7 @@ export function PostMediaCarousel({ media }: PostMediaCarouselProps) {
   }
 
   return (
-    <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-obsidian-700">
+    <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-sand">
       {current.type === 'video' ? (
         <video src={current.url} controls className="h-full w-full object-cover" />
       ) : (
@@ -42,7 +42,7 @@ export function PostMediaCarousel({ media }: PostMediaCarouselProps) {
             type="button"
             onClick={() => goTo(index - 1)}
             aria-label="Previous media"
-            className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-obsidian-950/70 text-ivory-100 opacity-0 transition-opacity group-hover:opacity-100"
+            className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-ivory/70 text-charcoal opacity-0 transition-opacity group-hover:opacity-100"
           >
             ‹
           </button>
@@ -50,7 +50,7 @@ export function PostMediaCarousel({ media }: PostMediaCarouselProps) {
             type="button"
             onClick={() => goTo(index + 1)}
             aria-label="Next media"
-            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-obsidian-950/70 text-ivory-100 opacity-0 transition-opacity group-hover:opacity-100"
+            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-ivory/70 text-charcoal opacity-0 transition-opacity group-hover:opacity-100"
           >
             ›
           </button>
@@ -60,7 +60,7 @@ export function PostMediaCarousel({ media }: PostMediaCarouselProps) {
                 key={item.publicId}
                 className={cn(
                   'h-1.5 w-1.5 rounded-full transition-colors',
-                  i === index ? 'bg-gold-400' : 'bg-ivory-50/40',
+                  i === index ? 'bg-rose-400' : 'bg-charcoal/40',
                 )}
               />
             ))}

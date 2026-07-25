@@ -154,7 +154,7 @@ export function EditProfilePage() {
 
   if (loadError || !profile) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-red-400">
+      <div className="flex min-h-screen items-center justify-center text-sm text-terracotta">
         {loadError ?? 'Profile not found.'}
       </div>
     );
@@ -164,11 +164,11 @@ export function EditProfilePage() {
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-gold-400">Edit Profile</h1>
+      <h1 className="font-display text-2xl font-semibold text-clay">Edit Profile</h1>
 
       <Card className="mt-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-obsidian-600">
+          <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-beige">
             {profile.photoUrl && (
               <img src={profile.photoUrl} alt="Profile" className="h-full w-full object-cover" />
             )}
@@ -225,7 +225,7 @@ export function EditProfilePage() {
         </Card>
 
         <Card className="flex flex-col gap-4">
-          <h2 className="font-display text-lg text-gold-400">Skills</h2>
+          <h2 className="font-display text-lg text-clay">Skills</h2>
           <Input
             label="Skills (comma-separated)"
             placeholder="Pattern Making, Sustainable Design"
@@ -239,7 +239,7 @@ export function EditProfilePage() {
         </Card>
 
         <Card className="flex flex-col gap-4">
-          <h2 className="font-display text-lg text-gold-400">Social links</h2>
+          <h2 className="font-display text-lg text-clay">Social links</h2>
           <Input label="Website" {...register('website')} />
           <Input label="Instagram" {...register('instagram')} />
           <Input label="LinkedIn" {...register('linkedin')} />
@@ -248,14 +248,14 @@ export function EditProfilePage() {
 
         {isRecruiter && (
           <Card className="flex flex-col gap-4">
-            <h2 className="font-display text-lg text-gold-400">Company</h2>
+            <h2 className="font-display text-lg text-clay">Company</h2>
             <Input label="Company name" {...register('companyName')} />
             <Input label="Industry" {...register('companyIndustry')} />
             <TextArea label="Description" {...register('companyDescription')} />
           </Card>
         )}
 
-        {formError && <p className="text-sm text-red-400">{formError}</p>}
+        {formError && <p className="text-sm text-terracotta">{formError}</p>}
 
         <div className="flex gap-3">
           <Button type="submit" isLoading={isSubmitting}>

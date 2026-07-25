@@ -4,12 +4,12 @@
  * CSS custom properties with a light/dark branch. Every chart here is
  * hand-rolled SVG (matching `components/trend/TrendTimeline.tsx` and
  * `TrendBars.tsx` — no charting library dependency), so gridlines/axis text
- * reference the existing `var(--color-obsidian-600)`/Tailwind ivory tokens
+ * reference the existing `var(--color-beige)`/Tailwind ivory tokens
  * directly; only the series/sequential/status roles, which those components
  * don't already define, live here.
  *
  * `CHART_CATEGORICAL` is the dataviz skill's validated 8-hue dark-mode order,
- * re-validated against our actual obsidian-900 chart surface (#0d0d10):
+ * re-validated against our actual ivory chart surface (#0d0d10):
  * `node scripts/validate_palette.js "<hexes>" --mode dark --surface "#0d0d10"`
  * → all six checks pass (worst adjacent CVD ΔE 8.4, normal-vision ΔE 19.3).
  * The order is the CVD-safety mechanism — never reorder or cycle past 8

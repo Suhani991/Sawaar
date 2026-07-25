@@ -15,18 +15,18 @@ export function CollaborationCard({ collaboration }: CollaborationCardProps) {
         <div>
           <Link
             to={ROUTES.COLLABORATION_DETAIL(collaboration.id)}
-            className="font-display text-lg text-ivory-50 hover:text-gold-300"
+            className="font-display text-lg text-charcoal hover:text-clay"
           >
             {collaboration.title}
           </Link>
-          <p className="text-xs text-ivory-500">{collaboration.category}</p>
+          <p className="text-xs text-stone">{collaboration.category}</p>
         </div>
         <Badge tone="gold" className="capitalize">
           {collaboration.projectType}
         </Badge>
       </div>
 
-      <p className="line-clamp-2 text-sm text-ivory-300">{collaboration.description}</p>
+      <p className="line-clamp-2 text-sm text-stone">{collaboration.description}</p>
 
       {collaboration.requiredSkills.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
@@ -36,7 +36,7 @@ export function CollaborationCard({ collaboration }: CollaborationCardProps) {
         </div>
       )}
 
-      <div className="flex items-center justify-between border-t border-obsidian-600/60 pt-3 text-xs text-ivory-500">
+      <div className="flex items-center justify-between border-t border-beige/60 pt-3 text-xs text-stone">
         <span>
           {collaboration.membersCount}/{collaboration.maxTeamSize} members
         </span>

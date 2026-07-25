@@ -83,7 +83,7 @@ export function JobResults({ initialQuery }: JobResultsProps) {
           <option value="senior">Senior</option>
         </Select>
       </div>
-      <label className="mt-3 flex items-center gap-2 text-sm text-ivory-300">
+      <label className="mt-3 flex items-center gap-2 text-sm text-stone">
         <input
           type="checkbox"
           checked={remote}
@@ -99,9 +99,9 @@ export function JobResults({ initialQuery }: JobResultsProps) {
         {isLoading ? (
           <Spinner label="Loading jobs…" />
         ) : error ? (
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-sm text-terracotta">{error}</p>
         ) : jobs.length === 0 ? (
-          <p className="text-sm text-ivory-500">No jobs match your filters.</p>
+          <p className="text-sm text-stone">No jobs match your filters.</p>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {jobs.map((job) => (
@@ -116,7 +116,7 @@ export function JobResults({ initialQuery }: JobResultsProps) {
           <Button variant="ghost" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
             Previous
           </Button>
-          <span className="text-sm text-ivory-500">
+          <span className="text-sm text-stone">
             Page {page} of {totalPages}
           </span>
           <Button variant="ghost" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>

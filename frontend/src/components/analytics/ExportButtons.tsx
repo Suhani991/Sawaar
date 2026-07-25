@@ -32,7 +32,7 @@ export function ExportButtons({ onExport }: ExportButtonsProps) {
       <Button variant="secondary" isLoading={pending === 'pdf'} onClick={() => handleExport('pdf')}>
         Export PDF
       </Button>
-      {error && <span className="text-xs text-red-400">{error}</span>}
+      {error && <span className="text-xs text-terracotta">{error}</span>}
     </div>
   );
 }

@@ -8,11 +8,13 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   children: ReactNode;
 }
 
+// `gold` is retained as the accent tone's name for API compatibility with
+// existing callers; it now renders in the dusty-rose/clay editorial accent.
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  gold: 'bg-gold-500/15 text-gold-300 ring-1 ring-inset ring-gold-500/30',
-  neutral: 'bg-obsidian-600/60 text-ivory-200 ring-1 ring-inset ring-ivory-600/20',
-  success: 'bg-emerald-500/15 text-emerald-300 ring-1 ring-inset ring-emerald-500/30',
-  danger: 'bg-red-500/15 text-red-300 ring-1 ring-inset ring-red-500/30',
+  gold: 'bg-rose-400/20 text-clay ring-1 ring-inset ring-clay/25',
+  neutral: 'bg-sand text-stone ring-1 ring-inset ring-beige',
+  success: 'bg-sage/12 text-sage ring-1 ring-inset ring-sage/30',
+  danger: 'bg-terracotta/12 text-terracotta ring-1 ring-inset ring-terracotta/30',
 };
 
 export function Badge({ tone = 'neutral', className, children, ...rest }: BadgeProps) {

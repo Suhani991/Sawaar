@@ -5,13 +5,12 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
 }
 
-/** The glassmorphism surface primitive — every elevated panel in the app composes this. */
+/** The editorial surface primitive — a solid warm-linen panel with a hairline
+ * beige border. Every elevated panel in the app composes this (replaces the
+ * retired glassmorphism card). */
 export function Card({ className, children, ...rest }: CardProps) {
   return (
-    <div
-      className={cn('glass-panel rounded-2xl p-6 shadow-xl shadow-black/30', className)}
-      {...rest}
-    >
+    <div className={cn('surface rounded-2xl p-6', className)} {...rest}>
       {children}
     </div>
   );

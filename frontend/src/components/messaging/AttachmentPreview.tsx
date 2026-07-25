@@ -24,7 +24,7 @@ export function AttachmentPreview({ attachment }: AttachmentPreviewProps) {
       href={attachment.url}
       target="_blank"
       rel="noreferrer"
-      className="flex items-center gap-2 rounded-lg bg-obsidian-700 px-3 py-2 text-sm text-gold-300 hover:underline"
+      className="flex items-center gap-2 rounded-lg bg-sand px-3 py-2 text-sm text-clay hover:underline"
     >
       📎 {attachment.filename}
     </a>

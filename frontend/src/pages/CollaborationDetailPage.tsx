@@ -103,7 +103,7 @@ export function CollaborationDetailPage() {
   if (error && !collaboration) {
     return (
       <section className="mx-auto max-w-4xl px-4 py-10">
-        <p className="text-sm text-red-400">{error}</p>
+        <p className="text-sm text-terracotta">{error}</p>
       </section>
     );
   }
@@ -123,8 +123,8 @@ export function CollaborationDetailPage() {
       <Card>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl text-ivory-50">{collaboration.title}</h1>
-            <p className="mt-1 text-sm text-ivory-400">{collaboration.category}</p>
+            <h1 className="font-display text-2xl text-charcoal">{collaboration.title}</h1>
+            <p className="mt-1 text-sm text-stone">{collaboration.category}</p>
           </div>
           <Badge tone={STATUS_TONE[collaboration.status] ?? 'neutral'} className="capitalize">
             {collaboration.status}
@@ -135,7 +135,7 @@ export function CollaborationDetailPage() {
           <img src={collaboration.moodBoardUrl} alt="Mood board" className="mt-4 max-h-64 w-full rounded-xl object-cover" />
         )}
 
-        <p className="mt-4 whitespace-pre-line text-sm text-ivory-200">{collaboration.description}</p>
+        <p className="mt-4 whitespace-pre-line text-sm text-charcoal">{collaboration.description}</p>
 
         {collaboration.requiredSkills.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5">
@@ -147,12 +147,12 @@ export function CollaborationDetailPage() {
           </div>
         )}
 
-        <p className="mt-3 text-xs text-ivory-500">
+        <p className="mt-3 text-xs text-stone">
           {collaboration.membersCount}/{collaboration.maxTeamSize} members
         </p>
 
         {isMember && collaboration.status === 'active' && (
-          <div className="mt-4 flex flex-wrap gap-2 border-t border-obsidian-600/60 pt-4">
+          <div className="mt-4 flex flex-wrap gap-2 border-t border-beige/60 pt-4">
             {canManage && (
               <>
                 <Button variant="secondary" onClick={handleComplete} isLoading={actionPending}>
@@ -177,7 +177,7 @@ export function CollaborationDetailPage() {
         )}
       </Card>
 
-      <div className="mt-6 flex flex-wrap gap-2 border-b border-obsidian-600/60 pb-3">
+      <div className="mt-6 flex flex-wrap gap-2 border-b border-beige/60 pb-3">
         {tabs.map((t) => (
           <button
             key={t.key}
@@ -185,8 +185,8 @@ export function CollaborationDetailPage() {
             onClick={() => setTab(t.key)}
             className={
               tab === t.key
-                ? 'rounded-full bg-gold-500/15 px-3 py-1.5 text-sm font-medium text-gold-300 ring-1 ring-inset ring-gold-500/30'
-                : 'rounded-full px-3 py-1.5 text-sm text-ivory-300 hover:text-gold-300'
+                ? 'rounded-full bg-rose-400/15 px-3 py-1.5 text-sm font-medium text-clay ring-1 ring-inset ring-clay/30'
+                : 'rounded-full px-3 py-1.5 text-sm text-stone hover:text-clay'
             }
           >
             {t.label}
@@ -196,10 +196,10 @@ export function CollaborationDetailPage() {
 
       <div className="mt-6">
         {tab === 'overview' && (
-          <div className="text-sm text-ivory-400">
+          <div className="text-sm text-stone">
             {collaboration.expectedDeliverables.length > 0 && (
               <>
-                <h3 className="text-xs font-medium uppercase tracking-wide text-ivory-500">Expected Deliverables</h3>
+                <h3 className="text-xs font-medium uppercase tracking-wide text-stone">Expected Deliverables</h3>
                 <ul className="mt-2 list-inside list-disc">
                   {collaboration.expectedDeliverables.map((item) => (
                     <li key={item}>{item}</li>

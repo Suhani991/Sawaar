@@ -8,7 +8,7 @@ interface PortfolioGridProps {
 
 export function PortfolioGrid({ projects, emptyMessage = 'No projects yet.' }: PortfolioGridProps) {
   if (projects.length === 0) {
-    return <p className="py-12 text-center text-sm text-ivory-500">{emptyMessage}</p>;
+    return <p className="py-12 text-center text-sm text-stone">{emptyMessage}</p>;
   }
 
   return (

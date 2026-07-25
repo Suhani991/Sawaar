@@ -25,15 +25,15 @@ export function AdminAiMonitoringPage() {
   }
 
   if (error || !data) {
-    return <p className="text-sm text-red-400">{error ?? 'Could not load AI monitoring data.'}</p>;
+    return <p className="text-sm text-terracotta">{error ?? 'Could not load AI monitoring data.'}</p>;
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-ivory-50">AI Monitoring</h1>
+      <h1 className="font-display text-2xl text-charcoal">AI Monitoring</h1>
 
       <Card>
-        <h2 className="font-display text-lg text-gold-400">StyleSense Queue</h2>
+        <h2 className="font-display text-lg text-clay">StyleSense Queue</h2>
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
           <StatCard label="Total Analyses" value={data.styleSense.total} />
           <StatCard label="Pending" value={data.styleSense.pending} />
@@ -49,16 +49,16 @@ export function AdminAiMonitoringPage() {
       </div>
 
       <Card>
-        <h2 className="font-display text-lg text-gold-400">Failed AI Requests</h2>
+        <h2 className="font-display text-lg text-clay">Failed AI Requests</h2>
         {data.recentFailures.length === 0 ? (
-          <p className="mt-2 text-sm text-ivory-500">No failed requests recently.</p>
+          <p className="mt-2 text-sm text-stone">No failed requests recently.</p>
         ) : (
           <ul className="mt-3 flex flex-col gap-2">
             {data.recentFailures.map((failure) => (
-              <li key={failure.id} className="flex items-center justify-between gap-3 border-t border-obsidian-700 pt-2 text-sm">
+              <li key={failure.id} className="flex items-center justify-between gap-3 border-t border-sand pt-2 text-sm">
                 <div>
-                  <p className="text-ivory-200">{failure.errorMessage ?? 'Unknown error'}</p>
-                  <p className="text-xs text-ivory-600">
+                  <p className="text-charcoal">{failure.errorMessage ?? 'Unknown error'}</p>
+                  <p className="text-xs text-stone">
                     media {failure.mediaId} · retried {failure.retryCount}×
                   </p>
                 </div>

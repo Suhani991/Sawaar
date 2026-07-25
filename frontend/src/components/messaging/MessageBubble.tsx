@@ -48,23 +48,23 @@ export function MessageBubble({
   return (
     <div className={cn('group flex flex-col', isMine ? 'items-end' : 'items-start')}>
       {isGroup && !isMine && !message.isDeleted && (
-        <span className="mb-0.5 px-1 text-[11px] text-ivory-500">{message.sender.displayName}</span>
+        <span className="mb-0.5 px-1 text-[11px] text-stone">{message.sender.displayName}</span>
       )}
 
       <div className={cn('flex items-end gap-2', isMine ? 'flex-row-reverse' : 'flex-row')}>
         <div
           className={cn(
             'max-w-md rounded-2xl px-3 py-2 text-sm',
-            isMine ? 'bg-gold-500/20 text-ivory-50' : 'bg-obsidian-700 text-ivory-100',
-            message.isDeleted && 'italic text-ivory-500',
+            isMine ? 'bg-rose-400/20 text-charcoal' : 'bg-sand text-charcoal',
+            message.isDeleted && 'italic text-stone',
           )}
         >
           {message.isForwarded && !message.isDeleted && (
-            <p className="mb-1 text-[10px] uppercase tracking-wide text-ivory-500">Forwarded</p>
+            <p className="mb-1 text-[10px] uppercase tracking-wide text-stone">Forwarded</p>
           )}
 
           {message.replyTo && !message.isDeleted && (
-            <div className="mb-1 border-l-2 border-gold-500/50 pl-2 text-xs text-ivory-400">
+            <div className="mb-1 border-l-2 border-clay/50 pl-2 text-xs text-stone">
               {message.replyTo.text ?? 'Attachment'}
             </div>
           )}
@@ -76,13 +76,13 @@ export function MessageBubble({
               <textarea
                 value={editText}
                 onChange={(event) => setEditText(event.target.value)}
-                className="min-h-[3rem] w-64 rounded-md bg-obsidian-800 p-2 text-sm text-ivory-50 focus:outline-none"
+                className="min-h-[3rem] w-64 rounded-md bg-linen p-2 text-sm text-charcoal focus:outline-none"
               />
               <div className="flex gap-2 text-xs">
-                <button type="button" onClick={saveEdit} className="text-gold-300 hover:underline">
+                <button type="button" onClick={saveEdit} className="text-clay hover:underline">
                   Save
                 </button>
-                <button type="button" onClick={() => setIsEditing(false)} className="text-ivory-500 hover:underline">
+                <button type="button" onClick={() => setIsEditing(false)} className="text-stone hover:underline">
                   Cancel
                 </button>
               </div>
@@ -101,7 +101,7 @@ export function MessageBubble({
             </>
           )}
 
-          <div className={cn('mt-0.5 flex items-center gap-1 text-[10px] text-ivory-500', isMine && 'justify-end')}>
+          <div className={cn('mt-0.5 flex items-center gap-1 text-[10px] text-stone', isMine && 'justify-end')}>
             <span>{formatTime(message.createdAt)}</span>
             {message.isEdited && !message.isDeleted && <span>· edited</span>}
             {isMine && !message.isDeleted && <span>{seen ? '✓✓' : '✓'}</span>}
@@ -115,7 +115,7 @@ export function MessageBubble({
             <button
               type="button"
               onClick={() => setShowEmoji((value) => !value)}
-              className="text-xs text-ivory-500 hover:text-gold-300"
+              className="text-xs text-stone hover:text-clay"
               aria-label="React"
             >
               😊
@@ -123,7 +123,7 @@ export function MessageBubble({
             <button
               type="button"
               onClick={() => onReply(message)}
-              className="text-xs text-ivory-500 hover:text-gold-300"
+              className="text-xs text-stone hover:text-clay"
               aria-label="Reply"
             >
               ↩
@@ -131,7 +131,7 @@ export function MessageBubble({
             <button
               type="button"
               onClick={() => onForward(message)}
-              className="text-xs text-ivory-500 hover:text-gold-300"
+              className="text-xs text-stone hover:text-clay"
               aria-label="Forward"
             >
               ➦
@@ -143,7 +143,7 @@ export function MessageBubble({
                   setEditText(message.text ?? '');
                   setIsEditing(true);
                 }}
-                className="text-xs text-ivory-500 hover:text-gold-300"
+                className="text-xs text-stone hover:text-clay"
                 aria-label="Edit"
               >
                 ✎
@@ -153,7 +153,7 @@ export function MessageBubble({
               <button
                 type="button"
                 onClick={() => onDelete(message.id)}
-                className="text-xs text-ivory-500 hover:text-red-400"
+                className="text-xs text-stone hover:text-terracotta"
                 aria-label="Delete"
               >
                 🗑

@@ -45,7 +45,7 @@ export function CollaborationResults({ initialQuery }: CollaborationResultsProps
           }}
           className="sm:col-span-2"
         />
-        <label className="flex items-center gap-2 text-sm text-ivory-300">
+        <label className="flex items-center gap-2 text-sm text-stone">
           <input
             type="checkbox"
             checked={hasOpenPositions}
@@ -62,9 +62,9 @@ export function CollaborationResults({ initialQuery }: CollaborationResultsProps
         {isLoading ? (
           <Spinner label="Loading collaborations…" />
         ) : error ? (
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-sm text-terracotta">{error}</p>
         ) : items.length === 0 ? (
-          <p className="text-sm text-ivory-500">No collaborations match your filters.</p>
+          <p className="text-sm text-stone">No collaborations match your filters.</p>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {items.map((collaboration) => (
@@ -79,7 +79,7 @@ export function CollaborationResults({ initialQuery }: CollaborationResultsProps
           <Button variant="ghost" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
             Previous
           </Button>
-          <span className="text-sm text-ivory-500">
+          <span className="text-sm text-stone">
             Page {page} of {totalPages}
           </span>
           <Button variant="ghost" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>

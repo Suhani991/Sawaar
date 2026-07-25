@@ -33,14 +33,14 @@ export function ConversationListItem({ conversation, isActive, online, onClick }
       onClick={onClick}
       className={cn(
         'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition',
-        isActive ? 'bg-gold-500/10 ring-1 ring-inset ring-gold-500/30' : 'hover:bg-obsidian-800/60',
+        isActive ? 'bg-rose-400/10 ring-1 ring-inset ring-clay/30' : 'hover:bg-linen/60',
       )}
     >
       <div className="relative shrink-0">
         {conversation.avatarUrl ? (
           <img src={conversation.avatarUrl} alt="" className="h-11 w-11 rounded-full object-cover" />
         ) : (
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-obsidian-600 text-sm font-semibold text-ivory-200">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-beige text-sm font-semibold text-charcoal">
             {initials(conversation.title)}
           </div>
         )}
@@ -51,18 +51,18 @@ export function ConversationListItem({ conversation, isActive, online, onClick }
 
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="flex items-center gap-1 truncate text-sm font-medium text-ivory-100">
-            {conversation.isPinned && <span className="text-gold-400">📌</span>}
+          <span className="flex items-center gap-1 truncate text-sm font-medium text-charcoal">
+            {conversation.isPinned && <span className="text-clay">📌</span>}
             {conversation.title}
           </span>
-          <span className="shrink-0 text-[11px] text-ivory-500">{formatTime(conversation.lastMessageAt)}</span>
+          <span className="shrink-0 text-[11px] text-stone">{formatTime(conversation.lastMessageAt)}</span>
         </div>
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-xs text-ivory-500">
+          <span className="truncate text-xs text-stone">
             {conversation.lastMessagePreview ?? 'No messages yet'}
           </span>
           <div className="flex shrink-0 items-center gap-1">
-            {conversation.isMuted && <span className="text-[11px] text-ivory-600">🔕</span>}
+            {conversation.isMuted && <span className="text-[11px] text-stone">🔕</span>}
             <UnreadBadge count={conversation.unreadCount} />
           </div>
         </div>

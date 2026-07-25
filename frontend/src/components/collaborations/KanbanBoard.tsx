@@ -58,18 +58,18 @@ export function KanbanBoard({ collaborationId }: KanbanBoardProps) {
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="font-display text-lg text-ivory-50">Task Board</h2>
+        <h2 className="font-display text-lg text-charcoal">Task Board</h2>
         <Button onClick={() => setShowCreateModal(true)}>New Task</Button>
       </div>
 
-      {error && <p className="mb-3 text-sm text-red-400">{error}</p>}
+      {error && <p className="mb-3 text-sm text-terracotta">{error}</p>}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
         {TASK_BOARD_COLUMNS.map((column) => {
           const columnTasks = tasks.filter((task) => task.status === column);
           return (
             <div key={column} className="flex flex-col gap-3">
-              <h3 className="text-xs font-medium uppercase tracking-wide text-ivory-500">
+              <h3 className="text-xs font-medium uppercase tracking-wide text-stone">
                 {TASK_STATUS_LABELS[column]} ({columnTasks.length})
               </h3>
               <div className="flex flex-col gap-2">
@@ -82,7 +82,7 @@ export function KanbanBoard({ collaborationId }: KanbanBoardProps) {
                           key={target}
                           type="button"
                           onClick={() => handleQuickStatusChange(task, target)}
-                          className="rounded bg-obsidian-700 px-1.5 py-0.5 text-[10px] text-ivory-400 hover:text-gold-300"
+                          className="rounded bg-sand px-1.5 py-0.5 text-[10px] text-stone hover:text-clay"
                         >
                           → {TASK_STATUS_LABELS[target]}
                         </button>

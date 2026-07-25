@@ -2,10 +2,10 @@ import { cn } from '@utils/cn';
 import type { NotificationPriority } from '@/types/notification.types';
 
 const COLOR_BY_PRIORITY: Record<NotificationPriority, string> = {
-  low: 'bg-ivory-600/60',
-  normal: 'bg-sky-400',
-  high: 'bg-gold-400',
-  urgent: 'bg-red-400',
+  low: 'bg-stone/60',
+  normal: 'bg-olive-400',
+  high: 'bg-rose-400',
+  urgent: 'bg-terracotta',
 };
 
 interface PriorityDotProps {

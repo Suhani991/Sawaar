@@ -34,7 +34,7 @@ export function DesignerAnalyticsSection({ data }: { data: DesignerAnalytics }) 
 
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-lg text-gold-400">Activity Over Time</h2>
+          <h2 className="font-display text-lg text-clay">Activity Over Time</h2>
           <PeriodToggle value={period} onChange={setPeriod} />
         </div>
         <div className="mt-4">
@@ -52,25 +52,25 @@ export function DesignerAnalyticsSection({ data }: { data: DesignerAnalytics }) 
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Career &amp; Collaboration</h2>
+          <h2 className="font-display text-lg text-clay">Career &amp; Collaboration</h2>
           <div className="mt-4 flex flex-wrap justify-around gap-4">
             <ProgressRing value={data.kpis.engagementRate} label="Engagement Rate" />
             <ProgressRing value={data.aiInsights.talentMatchSuccessRate} label="TalentMatch Success" />
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 text-center text-sm">
             <div>
-              <p className="text-gold-400">{data.kpis.jobApplications}</p>
-              <p className="text-xs text-ivory-500">Job Applications</p>
+              <p className="text-clay">{data.kpis.jobApplications}</p>
+              <p className="text-xs text-stone">Job Applications</p>
             </div>
             <div>
-              <p className="text-gold-400">{data.kpis.acceptedCollaborations}</p>
-              <p className="text-xs text-ivory-500">Accepted Collaborations</p>
+              <p className="text-clay">{data.kpis.acceptedCollaborations}</p>
+              <p className="text-xs text-stone">Accepted Collaborations</p>
             </div>
           </div>
         </Card>
 
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Portfolio Categories</h2>
+          <h2 className="font-display text-lg text-clay">Portfolio Categories</h2>
           <div className="mt-4">
             <RankedBarChart data={data.aiInsights.styleSenseCategoryDistribution} />
           </div>
@@ -80,8 +80,8 @@ export function DesignerAnalyticsSection({ data }: { data: DesignerAnalytics }) 
       {data.aiInsights.trendPulseScoreHistory.length > 0 && (
         <Card>
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg text-gold-400">TrendPulse Score History</h2>
-            {latestTrend && <p className="text-2xl font-semibold text-ivory-50">{latestTrend.score}</p>}
+            <h2 className="font-display text-lg text-clay">TrendPulse Score History</h2>
+            {latestTrend && <p className="text-2xl font-semibold text-charcoal">{latestTrend.score}</p>}
           </div>
           <div className="mt-4">
             <ActivityLineChart

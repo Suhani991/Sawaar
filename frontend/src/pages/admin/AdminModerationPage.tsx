@@ -73,7 +73,7 @@ export function AdminModerationPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-ivory-50">Content Moderation</h1>
+      <h1 className="font-display text-2xl text-charcoal">Content Moderation</h1>
 
       <Card>
         <div className="flex flex-wrap items-end gap-3">
@@ -114,21 +114,21 @@ export function AdminModerationPage() {
             Restore
           </Button>
         </div>
-        {message && <p className="mt-3 text-sm text-emerald-400">{message}</p>}
-        {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+        {message && <p className="mt-3 text-sm text-sage">{message}</p>}
+        {error && <p className="mt-3 text-sm text-terracotta">{error}</p>}
       </Card>
 
       {history && (
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Moderation History</h2>
+          <h2 className="font-display text-lg text-clay">Moderation History</h2>
           {history.length === 0 ? (
-            <p className="mt-2 text-sm text-ivory-500">No moderation actions recorded for this content yet.</p>
+            <p className="mt-2 text-sm text-stone">No moderation actions recorded for this content yet.</p>
           ) : (
             <ul className="mt-3 flex flex-col gap-2">
               {history.map((entry) => (
                 <li key={entry.id} className="flex items-center justify-between text-sm">
-                  <span className="capitalize text-ivory-200">{entry.action.replace(/_/g, ' ')}</span>
-                  <span className="text-xs text-ivory-600">{new Date(entry.createdAt).toLocaleString()}</span>
+                  <span className="capitalize text-charcoal">{entry.action.replace(/_/g, ' ')}</span>
+                  <span className="text-xs text-stone">{new Date(entry.createdAt).toLocaleString()}</span>
                 </li>
               ))}
             </ul>
@@ -137,20 +137,20 @@ export function AdminModerationPage() {
       )}
 
       <Card>
-        <h2 className="font-display text-lg text-gold-400">Recent Moderation Activity</h2>
+        <h2 className="font-display text-lg text-clay">Recent Moderation Activity</h2>
         {recentActions.length === 0 ? (
-          <p className="mt-2 text-sm text-ivory-500">No moderation actions taken yet.</p>
+          <p className="mt-2 text-sm text-stone">No moderation actions taken yet.</p>
         ) : (
           <ul className="mt-3 flex flex-col gap-2">
             {recentActions.map((entry) => (
-              <li key={entry.id} className="flex items-center justify-between gap-3 border-t border-obsidian-700 pt-2 text-sm">
+              <li key={entry.id} className="flex items-center justify-between gap-3 border-t border-sand pt-2 text-sm">
                 <div className="flex items-center gap-2">
                   <Badge tone="gold" className="capitalize">
                     {entry.targetType}
                   </Badge>
-                  <span className="capitalize text-ivory-200">{entry.action.replace(/_/g, ' ')}</span>
+                  <span className="capitalize text-charcoal">{entry.action.replace(/_/g, ' ')}</span>
                 </div>
-                <span className="text-xs text-ivory-600">{new Date(entry.createdAt).toLocaleString()}</span>
+                <span className="text-xs text-stone">{new Date(entry.createdAt).toLocaleString()}</span>
               </li>
             ))}
           </ul>

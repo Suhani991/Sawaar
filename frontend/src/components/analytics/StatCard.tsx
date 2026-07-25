@@ -26,10 +26,10 @@ export function StatCard({ label, value, deltaPct, className }: StatCardProps) {
 
   return (
     <Card className={cn('text-center', className)}>
-      <p className="font-sans text-3xl font-semibold text-gold-400">{displayValue}</p>
-      <p className="mt-1 text-xs text-ivory-500">{label}</p>
+      <p className="font-sans text-3xl font-semibold text-clay">{displayValue}</p>
+      <p className="mt-1 text-xs text-stone">{label}</p>
       {hasDelta && (
-        <p className={cn('mt-1 text-xs font-medium', deltaPct! > 0 ? 'text-emerald-400' : 'text-red-400')}>
+        <p className={cn('mt-1 text-xs font-medium', deltaPct! > 0 ? 'text-sage' : 'text-terracotta')}>
           {deltaPct! > 0 ? '▲' : '▼'} {Math.abs(deltaPct!)}%
         </p>
       )}

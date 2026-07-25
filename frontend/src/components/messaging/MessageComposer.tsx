@@ -55,24 +55,24 @@ export function MessageComposer({ replyTo, onCancelReply, onSendText, onSendFile
   }
 
   return (
-    <div className="border-t border-obsidian-600/60 p-3">
+    <div className="border-t border-beige/60 p-3">
       {replyTo && (
-        <div className="mb-2 flex items-center justify-between rounded-lg bg-obsidian-800/70 px-3 py-1.5 text-xs text-ivory-400">
+        <div className="mb-2 flex items-center justify-between rounded-lg bg-linen/70 px-3 py-1.5 text-xs text-stone">
           <span className="truncate">Replying to: {replyTo.text ?? 'Attachment'}</span>
-          <button type="button" onClick={onCancelReply} className="ml-2 text-ivory-500 hover:text-red-400">
+          <button type="button" onClick={onCancelReply} className="ml-2 text-stone hover:text-terracotta">
             ✕
           </button>
         </div>
       )}
 
       {files.length > 0 && (
-        <div className="mb-2 flex flex-wrap gap-2 text-xs text-ivory-400">
+        <div className="mb-2 flex flex-wrap gap-2 text-xs text-stone">
           {files.map((file) => (
-            <span key={file.name} className="rounded bg-obsidian-700 px-2 py-1">
+            <span key={file.name} className="rounded bg-sand px-2 py-1">
               📎 {file.name}
             </span>
           ))}
-          <button type="button" onClick={() => setFiles([])} className="text-ivory-500 hover:text-red-400">
+          <button type="button" onClick={() => setFiles([])} className="text-stone hover:text-terracotta">
             clear
           </button>
         </div>
@@ -82,7 +82,7 @@ export function MessageComposer({ replyTo, onCancelReply, onSendText, onSendFile
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="pb-2 text-lg text-ivory-400 hover:text-gold-300"
+          className="pb-2 text-lg text-stone hover:text-clay"
           aria-label="Attach files"
         >
           📎
@@ -105,7 +105,7 @@ export function MessageComposer({ replyTo, onCancelReply, onSendText, onSendFile
           }}
           placeholder="Write a message…"
           rows={1}
-          className="max-h-32 flex-1 resize-none rounded-xl border border-obsidian-500 bg-obsidian-800/80 px-3 py-2 text-sm text-ivory-50 placeholder:text-ivory-600 focus:border-gold-500 focus:outline-none"
+          className="max-h-32 flex-1 resize-none rounded-xl border border-beige bg-linen/80 px-3 py-2 text-sm text-charcoal placeholder:text-stone focus:border-clay focus:outline-none"
         />
         <Button onClick={handleSend} disabled={!text.trim() && files.length === 0}>
           Send

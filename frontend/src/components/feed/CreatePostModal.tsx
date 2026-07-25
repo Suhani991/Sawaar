@@ -81,11 +81,11 @@ export function CreatePostModal({ onClose, onCreated }: CreatePostModalProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-obsidian-950/80 px-4 py-10">
+    <div className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-ivory/80 px-4 py-10">
       <Card className="w-full max-w-xl">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-semibold text-gold-400">New Post</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-ivory-400 hover:text-ivory-100">
+          <h2 className="font-display text-lg font-semibold text-clay">New Post</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-stone hover:text-charcoal">
             ×
           </button>
         </div>
@@ -110,9 +110,9 @@ export function CreatePostModal({ onClose, onCreated }: CreatePostModalProps) {
             onChange={(event) => setText(event.target.value)}
           />
 
-          <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-obsidian-500 bg-obsidian-800/50 px-6 py-8 text-center transition-colors hover:border-gold-500/50">
-            <span className="text-sm text-ivory-300">Click to add images or videos</span>
-            <span className="text-xs text-ivory-600">Up to {MAX_FILES} files</span>
+          <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-beige bg-linen/50 px-6 py-8 text-center transition-colors hover:border-clay/50">
+            <span className="text-sm text-stone">Click to add images or videos</span>
+            <span className="text-xs text-stone">Up to {MAX_FILES} files</span>
             <input
               ref={inputRef}
               type="file"
@@ -141,7 +141,7 @@ export function CreatePostModal({ onClose, onCreated }: CreatePostModalProps) {
           )}
 
           <input
-            className="rounded-lg border border-obsidian-500 bg-obsidian-800/80 px-3 py-2.5 text-sm text-ivory-50 placeholder:text-ivory-600 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500"
+            className="rounded-lg border border-beige bg-linen/80 px-3 py-2.5 text-sm text-charcoal placeholder:text-stone focus:border-clay focus:outline-none focus:ring-1 focus:ring-clay"
             placeholder="Hashtags (comma-separated): couture, sustainable"
             value={hashtags}
             onChange={(event) => setHashtags(event.target.value)}
@@ -152,7 +152,7 @@ export function CreatePostModal({ onClose, onCreated }: CreatePostModalProps) {
             <option value="followers">Followers only</option>
           </Select>
 
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-sm text-terracotta">{error}</p>}
 
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => handleSubmit('draft')} isLoading={isSubmitting}>

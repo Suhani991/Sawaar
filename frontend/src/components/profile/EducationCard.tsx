@@ -14,10 +14,10 @@ interface EducationCardProps {
 
 export function EducationCard({ entry }: EducationCardProps) {
   return (
-    <div className="border-l-2 border-gold-700/50 pl-4">
-      <p className="font-medium text-ivory-50">{entry.degree}</p>
-      <p className="text-sm text-gold-400">{entry.institute}</p>
-      <p className="text-xs text-ivory-600">{formatRange(entry.from, entry.to)}</p>
+    <div className="border-l-2 border-clay/50 pl-4">
+      <p className="font-medium text-charcoal">{entry.degree}</p>
+      <p className="text-sm text-clay">{entry.institute}</p>
+      <p className="text-xs text-stone">{formatRange(entry.from, entry.to)}</p>
     </div>
   );
 }

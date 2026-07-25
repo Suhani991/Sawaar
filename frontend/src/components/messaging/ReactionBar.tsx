@@ -20,8 +20,8 @@ export function ReactionBar({ reactions, onToggle }: ReactionBarProps) {
           className={cn(
             'rounded-full px-2 py-0.5 text-xs ring-1 transition',
             reaction.reactedByMe
-              ? 'bg-gold-500/20 text-gold-200 ring-gold-500/40'
-              : 'bg-obsidian-700 text-ivory-300 ring-obsidian-600 hover:ring-ivory-500/40',
+              ? 'bg-rose-400/20 text-clay ring-clay/40'
+              : 'bg-sand text-stone ring-beige hover:ring-stone/40',
           )}
         >
           {reaction.emoji} {reaction.count}

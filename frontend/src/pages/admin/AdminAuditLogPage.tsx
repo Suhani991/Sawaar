@@ -38,7 +38,7 @@ export function AdminAuditLogPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-ivory-50">Audit Log</h1>
+      <h1 className="font-display text-2xl text-charcoal">Audit Log</h1>
 
       <Card>
         <Select label="Entity Type" value={entityType} onChange={(e) => setEntityType(e.target.value)}>
@@ -51,7 +51,7 @@ export function AdminAuditLogPage() {
         </Select>
       </Card>
 
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-terracotta">{error}</p>}
 
       {isLoading && entries.length === 0 ? (
         <Spinner label="Loading audit log…" />
@@ -59,7 +59,7 @@ export function AdminAuditLogPage() {
         <Card className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="text-ivory-600">
+              <tr className="text-stone">
                 <th className="py-2 font-normal">Action</th>
                 <th className="py-2 font-normal">Entity</th>
                 <th className="py-2 font-normal">Admin</th>
@@ -67,9 +67,9 @@ export function AdminAuditLogPage() {
                 <th className="py-2 font-normal">When</th>
               </tr>
             </thead>
-            <tbody className="text-ivory-200">
+            <tbody className="text-charcoal">
               {entries.map((entry) => (
-                <tr key={entry.id} className="border-t border-obsidian-700">
+                <tr key={entry.id} className="border-t border-sand">
                   <td className="py-2">
                     <Badge tone="gold" className="capitalize">
                       {entry.action.replace(/_/g, ' ')}
@@ -86,7 +86,7 @@ export function AdminAuditLogPage() {
               ))}
               {entries.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="py-6 text-center text-ivory-600">
+                  <td colSpan={5} className="py-6 text-center text-stone">
                     No audit log entries yet.
                   </td>
                 </tr>

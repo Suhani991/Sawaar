@@ -16,17 +16,17 @@ export function TrendInsightLists({ strengths, weaknesses, recommendations }: In
   return (
     <div className="grid gap-6 sm:grid-cols-3">
       <section>
-        <h3 className="font-display text-sm text-gold-400">Most trending</h3>
+        <h3 className="font-display text-sm text-clay">Most trending</h3>
         {strengths.length === 0 ? (
-          <p className="mt-2 text-xs text-ivory-600">No on-trend elements detected yet.</p>
+          <p className="mt-2 text-xs text-stone">No on-trend elements detected yet.</p>
         ) : (
           <ul className="mt-3 flex flex-col gap-2">
             {strengths.map((item) => (
               <li key={`${item.dimension}-${item.label}`} className="flex items-center gap-2">
-                <span aria-hidden="true" className="text-xs text-gold-400">
+                <span aria-hidden="true" className="text-xs text-clay">
                   ✓
                 </span>
-                <span className="truncate text-xs capitalize text-ivory-200">{item.label}</span>
+                <span className="truncate text-xs capitalize text-charcoal">{item.label}</span>
                 <Badge tone="neutral" className="ml-auto shrink-0 capitalize">
                   {item.dimension}
                 </Badge>
@@ -37,17 +37,17 @@ export function TrendInsightLists({ strengths, weaknesses, recommendations }: In
       </section>
 
       <section>
-        <h3 className="font-display text-sm text-gold-400">Least trending</h3>
+        <h3 className="font-display text-sm text-clay">Least trending</h3>
         {weaknesses.length === 0 ? (
-          <p className="mt-2 text-xs text-ivory-600">Nothing notably off-trend.</p>
+          <p className="mt-2 text-xs text-stone">Nothing notably off-trend.</p>
         ) : (
           <ul className="mt-3 flex flex-col gap-2">
             {weaknesses.map((item) => (
               <li key={`${item.dimension}-${item.label}`} className="flex items-center gap-2">
-                <span aria-hidden="true" className="text-xs text-ivory-600">
+                <span aria-hidden="true" className="text-xs text-stone">
                   ·
                 </span>
-                <span className="truncate text-xs capitalize text-ivory-400">{item.label}</span>
+                <span className="truncate text-xs capitalize text-stone">{item.label}</span>
                 <Badge tone="neutral" className="ml-auto shrink-0 capitalize">
                   {item.dimension}
                 </Badge>
@@ -58,11 +58,11 @@ export function TrendInsightLists({ strengths, weaknesses, recommendations }: In
       </section>
 
       <section>
-        <h3 className="font-display text-sm text-gold-400">Suggestions</h3>
+        <h3 className="font-display text-sm text-clay">Suggestions</h3>
         <ul className="mt-3 flex flex-col gap-2">
           {recommendations.map((recommendation) => (
-            <li key={recommendation} className="flex gap-2 text-xs text-ivory-200">
-              <span aria-hidden="true" className="text-gold-400">
+            <li key={recommendation} className="flex gap-2 text-xs text-charcoal">
+              <span aria-hidden="true" className="text-clay">
                 •
               </span>
               <span>{recommendation}</span>
@@ -90,15 +90,15 @@ export function TrendDimensionCards({ dimensions }: DimensionCardsProps) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {Object.entries(dimensions).map(([key, analysis]) => (
-        <div key={key} className="glass-panel rounded-xl p-4">
+        <div key={key} className="surface rounded-xl p-4">
           <div className="flex items-baseline justify-between gap-2">
-            <h3 className="font-display text-sm text-gold-400">
+            <h3 className="font-display text-sm text-clay">
               {DIMENSION_LABEL[key] ?? key} analysis
             </h3>
-            <span className="text-xs tabular-nums text-ivory-400">{analysis.score}/100</span>
+            <span className="text-xs tabular-nums text-stone">{analysis.score}/100</span>
           </div>
 
-          <p className="mt-2 text-xs text-ivory-300">{analysis.summary}</p>
+          <p className="mt-2 text-xs text-stone">{analysis.summary}</p>
 
           {analysis.trendingElements.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1">
@@ -112,7 +112,7 @@ export function TrendDimensionCards({ dimensions }: DimensionCardsProps) {
 
           {analysis.missingElements.length > 0 && (
             <div className="mt-2 flex flex-wrap items-center gap-1">
-              <span className="text-xs text-ivory-600">Missing</span>
+              <span className="text-xs text-stone">Missing</span>
               {analysis.missingElements.map((element) => (
                 <Badge key={element} tone="neutral" className="capitalize">
                   {element}

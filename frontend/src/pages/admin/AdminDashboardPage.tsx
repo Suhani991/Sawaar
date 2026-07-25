@@ -25,12 +25,12 @@ export function AdminDashboardPage() {
   }
 
   if (error || !dashboard) {
-    return <p className="text-sm text-red-400">{error ?? 'Could not load the admin dashboard.'}</p>;
+    return <p className="text-sm text-terracotta">{error ?? 'Could not load the admin dashboard.'}</p>;
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-ivory-50">Platform Overview</h1>
+      <h1 className="font-display text-2xl text-charcoal">Platform Overview</h1>
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         <StatCard label="Total Users" value={dashboard.totalUsers} />
@@ -54,7 +54,7 @@ export function AdminDashboardPage() {
       </div>
 
       <Card>
-        <h2 className="font-display text-lg text-gold-400">Platform Health</h2>
+        <h2 className="font-display text-lg text-clay">Platform Health</h2>
         <div className="mt-4 flex flex-wrap gap-4">
           <Badge tone={dashboard.platformHealth.databaseConnected ? 'success' : 'danger'}>
             Database: {dashboard.platformHealth.databaseState}

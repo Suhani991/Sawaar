@@ -24,8 +24,8 @@ function FactRow({ label, value }: FactRowProps) {
   }
   return (
     <div className="truncate">
-      <span className="text-ivory-600">{label} </span>
-      <span className="capitalize text-ivory-300">{value}</span>
+      <span className="text-stone">{label} </span>
+      <span className="capitalize text-stone">{value}</span>
     </div>
   );
 }
@@ -56,7 +56,7 @@ export function AIAnalysisCard({ mediaId, analysis, isOwner, onRetried }: AIAnal
 
   if (!analysis || analysis.status === 'pending') {
     return (
-      <div className="glass-panel mt-2 rounded-xl p-3 text-xs text-ivory-400">
+      <div className="surface mt-2 rounded-xl p-3 text-xs text-stone">
         <Spinner label="StyleSense is analyzing this image…" />
       </div>
     );
@@ -64,11 +64,11 @@ export function AIAnalysisCard({ mediaId, analysis, isOwner, onRetried }: AIAnal
 
   if (analysis.status === 'failed') {
     return (
-      <div className="glass-panel mt-2 rounded-xl p-3 text-xs">
-        <p className="text-red-400">
+      <div className="surface mt-2 rounded-xl p-3 text-xs">
+        <p className="text-terracotta">
           AI analysis failed{analysis.errorMessage ? `: ${analysis.errorMessage}` : '.'}
         </p>
-        {retryError && <p className="mt-1 text-red-400">{retryError}</p>}
+        {retryError && <p className="mt-1 text-terracotta">{retryError}</p>}
         {isOwner && (
           <Button
             variant="secondary"
@@ -84,15 +84,15 @@ export function AIAnalysisCard({ mediaId, analysis, isOwner, onRetried }: AIAnal
   }
 
   return (
-    <div className="glass-panel mt-2 space-y-2 rounded-xl p-3 text-xs">
+    <div className="surface mt-2 space-y-2 rounded-xl p-3 text-xs">
       <div className="flex items-center justify-between gap-2">
-        <p className="font-display text-sm text-gold-400">StyleSense AI</p>
+        <p className="font-display text-sm text-clay">StyleSense AI</p>
         {analysis.confidenceScore !== null && (
           <Badge tone="gold">{Math.round(analysis.confidenceScore)}% confidence</Badge>
         )}
       </div>
 
-      {analysis.summary && <p className="text-ivory-300">{analysis.summary}</p>}
+      {analysis.summary && <p className="text-stone">{analysis.summary}</p>}
 
       <div className="grid grid-cols-2 gap-x-3 gap-y-1">
         <FactRow label="Garment" value={analysis.garmentType} />
@@ -105,7 +105,7 @@ export function AIAnalysisCard({ mediaId, analysis, isOwner, onRetried }: AIAnal
 
       {analysis.colorPalette.length > 0 && (
         <div className="flex flex-wrap items-center gap-1">
-          <span className="mr-1 text-ivory-600">Colors</span>
+          <span className="mr-1 text-stone">Colors</span>
           {analysis.colorPalette.map((color) => (
             <Badge key={color} tone="neutral" className="capitalize">
               {color}

@@ -54,8 +54,8 @@ export function CollaborationsBoardPage() {
     <section className="mx-auto max-w-5xl px-4 py-10">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-gold-400">Peers & Collaboration Hub</h1>
-          <p className="mt-1 text-sm text-ivory-400">Find collaborators, join projects, build together.</p>
+          <h1 className="font-display text-2xl font-semibold text-clay">Peers & Collaboration Hub</h1>
+          <p className="mt-1 text-sm text-stone">Find collaborators, join projects, build together.</p>
         </div>
         {isAuthenticated && user?.role === 'designer' && (
           <div className="flex gap-2">
@@ -71,7 +71,7 @@ export function CollaborationsBoardPage() {
 
       {suggestedSkills.length > 0 && (
         <div className="mb-6 flex flex-wrap items-center gap-2">
-          <span className="text-xs uppercase tracking-wide text-ivory-500">Trending skills:</span>
+          <span className="text-xs uppercase tracking-wide text-stone">Trending skills:</span>
           {suggestedSkills.slice(0, 8).map((entry) => (
             <Badge key={entry.skill} tone="gold">
               {entry.skill}
@@ -120,9 +120,9 @@ export function CollaborationsBoardPage() {
         {isLoading ? (
           <Spinner label="Loading collaborations…" />
         ) : error ? (
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-sm text-terracotta">{error}</p>
         ) : collaborations.length === 0 ? (
-          <p className="text-sm text-ivory-500">No collaborations match your filters.</p>
+          <p className="text-sm text-stone">No collaborations match your filters.</p>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {collaborations.map((collaboration) => (
@@ -137,7 +137,7 @@ export function CollaborationsBoardPage() {
           <Button variant="ghost" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
             Previous
           </Button>
-          <span className="text-sm text-ivory-500">
+          <span className="text-sm text-stone">
             Page {page} of {totalPages}
           </span>
           <Button variant="ghost" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>

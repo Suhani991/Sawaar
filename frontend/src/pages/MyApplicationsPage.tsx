@@ -61,18 +61,18 @@ export function MyApplicationsPage() {
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-gold-400">My Applications</h1>
-      <p className="mt-1 text-sm text-ivory-400">Track the status of every role you've applied to.</p>
+      <h1 className="font-display text-2xl font-semibold text-clay">My Applications</h1>
+      <p className="mt-1 text-sm text-stone">Track the status of every role you've applied to.</p>
 
       <div className="mt-6">
         {isLoading ? (
           <Spinner label="Loading your applications…" />
         ) : error ? (
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-sm text-terracotta">{error}</p>
         ) : applications.length === 0 ? (
-          <p className="text-sm text-ivory-500">
+          <p className="text-sm text-stone">
             You haven't applied to any jobs yet.{' '}
-            <Link to={ROUTES.JOB_BOARD} className="text-gold-400 hover:underline">
+            <Link to={ROUTES.JOB_BOARD} className="text-clay hover:underline">
               Browse the job board
             </Link>
             .
@@ -82,7 +82,7 @@ export function MyApplicationsPage() {
             {applications.map((application) => (
               <Card key={application.id} className="flex items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-base text-ivory-50">
+                  <h2 className="font-display text-base text-charcoal">
                     {jobTitles[application.jobId] ?? 'Loading job…'}
                   </h2>
                   <div className="mt-1 flex items-center gap-2">
@@ -90,10 +90,10 @@ export function MyApplicationsPage() {
                       {APPLICATION_STATUS_LABELS[application.status]}
                     </Badge>
                     {application.matchScore && (
-                      <span className="text-xs text-ivory-500">Match: {application.matchScore.score}/100</span>
+                      <span className="text-xs text-stone">Match: {application.matchScore.score}/100</span>
                     )}
                   </div>
-                  <p className="mt-1 text-xs text-ivory-500">
+                  <p className="mt-1 text-xs text-stone">
                     Applied {new Date(application.createdAt).toLocaleDateString()}
                   </p>
                 </div>

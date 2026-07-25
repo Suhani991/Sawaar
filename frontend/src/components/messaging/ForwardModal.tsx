@@ -28,11 +28,11 @@ export function ForwardModal({ message, conversations, onClose, onForwarded }: F
   }
 
   return (
-    <div className="fixed inset-0 z-30 flex items-start justify-center overflow-y-auto bg-obsidian-950/80 px-4 py-10">
+    <div className="fixed inset-0 z-30 flex items-start justify-center overflow-y-auto bg-ivory/80 px-4 py-10">
       <Card className="w-full max-w-sm">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-semibold text-gold-400">Forward to…</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-ivory-400 hover:text-ivory-100">
+          <h2 className="font-display text-lg font-semibold text-clay">Forward to…</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-stone hover:text-charcoal">
             ✕
           </button>
         </div>
@@ -44,17 +44,17 @@ export function ForwardModal({ message, conversations, onClose, onForwarded }: F
               type="button"
               disabled={isSubmitting}
               onClick={() => forwardTo(conversation.id)}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition hover:bg-obsidian-800/60"
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition hover:bg-linen/60"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-obsidian-600 text-xs text-ivory-200">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-beige text-xs text-charcoal">
                 {conversation.title.slice(0, 1).toUpperCase()}
               </div>
-              <span className="truncate text-sm text-ivory-100">{conversation.title}</span>
+              <span className="truncate text-sm text-charcoal">{conversation.title}</span>
             </button>
           ))}
         </div>
 
-        {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+        {error && <p className="mt-3 text-sm text-terracotta">{error}</p>}
       </Card>
     </div>
   );

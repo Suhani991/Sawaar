@@ -42,7 +42,7 @@ export function JobDetailPage() {
   if (error || !job) {
     return (
       <section className="mx-auto max-w-3xl px-4 py-10">
-        <p className="text-sm text-red-400">{error ?? 'Job not found.'}</p>
+        <p className="text-sm text-terracotta">{error ?? 'Job not found.'}</p>
       </section>
     );
   }
@@ -54,8 +54,8 @@ export function JobDetailPage() {
       <Card>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl text-ivory-50">{job.title}</h1>
-            <p className="mt-1 text-sm text-ivory-400">
+            <h1 className="font-display text-2xl text-charcoal">{job.title}</h1>
+            <p className="mt-1 text-sm text-stone">
               {job.companyName ?? 'Independent studio'} · {job.category}
             </p>
           </div>
@@ -64,7 +64,7 @@ export function JobDetailPage() {
           </Badge>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-4 text-sm text-ivory-400">
+        <div className="mt-4 flex flex-wrap gap-4 text-sm text-stone">
           <span className="capitalize">{job.type.replace('-', ' ')}</span>
           {job.experienceLevel && <span className="capitalize">{job.experienceLevel} level</span>}
           {job.location?.city && <span>{job.location.city}</span>}
@@ -80,7 +80,7 @@ export function JobDetailPage() {
 
         {job.requiredSkills.length > 0 && (
           <div className="mt-4">
-            <h3 className="text-xs font-medium uppercase tracking-wide text-ivory-500">Required Skills</h3>
+            <h3 className="text-xs font-medium uppercase tracking-wide text-stone">Required Skills</h3>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {job.requiredSkills.map((skill) => (
                 <Badge key={skill} tone="gold">
@@ -93,7 +93,7 @@ export function JobDetailPage() {
 
         {job.preferredSkills.length > 0 && (
           <div className="mt-3">
-            <h3 className="text-xs font-medium uppercase tracking-wide text-ivory-500">Preferred Skills</h3>
+            <h3 className="text-xs font-medium uppercase tracking-wide text-stone">Preferred Skills</h3>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {job.preferredSkills.map((skill) => (
                 <Badge key={skill}>{skill}</Badge>
@@ -102,9 +102,9 @@ export function JobDetailPage() {
           </div>
         )}
 
-        <p className="mt-4 whitespace-pre-line text-sm text-ivory-200">{job.description}</p>
+        <p className="mt-4 whitespace-pre-line text-sm text-charcoal">{job.description}</p>
 
-        <div className="mt-6 flex items-center justify-between border-t border-obsidian-600/60 pt-4">
+        <div className="mt-6 flex items-center justify-between border-t border-beige/60 pt-4">
           <EngagementButton
             active={job.bookmarkedByMe}
             count={job.bookmarksCount}

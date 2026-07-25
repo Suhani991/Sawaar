@@ -26,26 +26,26 @@ export function NotificationBell() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="relative flex h-9 w-9 items-center justify-center rounded-full text-ivory-200 hover:bg-obsidian-800 hover:text-gold-400"
+        className="relative flex h-9 w-9 items-center justify-center rounded-full text-charcoal hover:bg-linen hover:text-clay"
         aria-label="Notifications"
       >
         🔔
         {unreadCount > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-gold-500 px-1 text-[10px] font-semibold text-obsidian-950">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-charcoal px-1 text-[10px] font-semibold text-ivory">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="glass-panel absolute right-0 top-11 z-20 w-80 max-h-[28rem] overflow-y-auto rounded-2xl p-2 shadow-xl">
+        <div className="surface absolute right-0 top-11 z-20 w-80 max-h-[28rem] overflow-y-auto rounded-2xl p-2 shadow-xl">
           <div className="flex items-center justify-between px-2 py-1.5">
-            <span className="font-display text-sm text-ivory-100">Notifications</span>
+            <span className="font-display text-sm text-charcoal">Notifications</span>
             {unreadCount > 0 && (
               <button
                 type="button"
                 onClick={() => void markAllRead()}
-                className="text-xs text-gold-400 hover:text-gold-300"
+                className="text-xs text-clay hover:text-clay"
               >
                 Mark all read
               </button>
@@ -57,7 +57,7 @@ export function NotificationBell() {
               <Spinner label="Loading…" />
             </div>
           ) : notifications.length === 0 ? (
-            <p className="px-2 py-6 text-center text-xs text-ivory-500">You're all caught up.</p>
+            <p className="px-2 py-6 text-center text-xs text-stone">You're all caught up.</p>
           ) : (
             <div className="space-y-0.5">
               {notifications.slice(0, 8).map((notification) => (
@@ -76,7 +76,7 @@ export function NotificationBell() {
           <Link
             to={ROUTES.NOTIFICATIONS}
             onClick={() => setOpen(false)}
-            className="mt-1 block rounded-lg px-2 py-2 text-center text-xs text-gold-400 hover:bg-obsidian-800 hover:text-gold-300"
+            className="mt-1 block rounded-lg px-2 py-2 text-center text-xs text-clay hover:bg-linen hover:text-clay"
           >
             View all notifications
           </Link>

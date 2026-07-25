@@ -40,7 +40,7 @@ export function ReportButton({ targetType, targetId }: ReportButtonProps) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="rounded-full px-2 py-1 text-xs text-ivory-500 hover:text-red-400"
+        className="rounded-full px-2 py-1 text-xs text-stone hover:text-terracotta"
       >
         Report
       </button>
@@ -48,7 +48,7 @@ export function ReportButton({ targetType, targetId }: ReportButtonProps) {
   }
 
   if (status === 'done') {
-    return <p className="text-xs text-ivory-500">Report submitted.</p>;
+    return <p className="text-xs text-stone">Report submitted.</p>;
   }
 
   return (
@@ -68,10 +68,10 @@ export function ReportButton({ targetType, targetId }: ReportButtonProps) {
       <Button variant="danger" onClick={handleSubmit} isLoading={status === 'submitting'} className="!px-3 !py-1 text-xs">
         Submit
       </Button>
-      <button type="button" onClick={() => setIsOpen(false)} className="text-xs text-ivory-500">
+      <button type="button" onClick={() => setIsOpen(false)} className="text-xs text-stone">
         Cancel
       </button>
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-terracotta">{error}</p>}
     </div>
   );
 }

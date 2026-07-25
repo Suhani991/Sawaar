@@ -67,48 +67,48 @@ export function NotificationPreferencesPage() {
 
   return (
     <section className="mx-auto max-w-2xl px-4 py-8">
-      <Link to={ROUTES.NOTIFICATIONS} className="text-sm text-ivory-400 hover:text-gold-300">
+      <Link to={ROUTES.NOTIFICATIONS} className="text-sm text-stone hover:text-clay">
         ← Back to notifications
       </Link>
-      <h1 className="mb-1 mt-3 font-display text-2xl text-ivory-50">Notification preferences</h1>
-      <p className="mb-6 text-sm text-ivory-500">Choose which categories you want to hear from, and whether we push them to you live.</p>
+      <h1 className="mb-1 mt-3 font-display text-2xl text-charcoal">Notification preferences</h1>
+      <p className="mb-6 text-sm text-stone">Choose which categories you want to hear from, and whether we push them to you live.</p>
 
-      {error && <p className="mb-4 text-sm text-red-400">{error}</p>}
+      {error && <p className="mb-4 text-sm text-terracotta">{error}</p>}
 
-      <div className="glass-panel mb-6 flex items-center justify-between rounded-xl p-4">
+      <div className="surface mb-6 flex items-center justify-between rounded-xl p-4">
         <div>
-          <p className="text-sm font-medium text-ivory-100">Realtime delivery</p>
-          <p className="text-xs text-ivory-500">Push new notifications to you instantly while you're online.</p>
+          <p className="text-sm font-medium text-charcoal">Realtime delivery</p>
+          <p className="text-xs text-stone">Push new notifications to you instantly while you're online.</p>
         </div>
         <button
           type="button"
           role="switch"
           aria-checked={realtimeEnabled}
           onClick={() => setRealtimeEnabled((prev) => !prev)}
-          className={`h-6 w-11 rounded-full transition ${realtimeEnabled ? 'bg-gold-500' : 'bg-obsidian-600'}`}
+          className={`h-6 w-11 rounded-full transition ${realtimeEnabled ? 'bg-charcoal' : 'bg-beige'}`}
         >
           <span
-            className={`block h-5 w-5 translate-x-0.5 rounded-full bg-obsidian-950 transition ${
+            className={`block h-5 w-5 translate-x-0.5 rounded-full bg-ivory transition ${
               realtimeEnabled ? 'translate-x-[1.375rem]' : ''
             }`}
           />
         </button>
       </div>
 
-      <div className="glass-panel divide-y divide-obsidian-700 rounded-xl">
+      <div className="surface divide-y divide-sand rounded-xl">
         {CATEGORY_OPTIONS.map((option) => {
           const muted = mutedCategories.includes(option.value);
           return (
             <div key={option.value} className="flex items-center justify-between gap-4 p-4">
               <div>
-                <p className="text-sm font-medium text-ivory-100">{option.label}</p>
-                <p className="text-xs text-ivory-500">{option.description}</p>
+                <p className="text-sm font-medium text-charcoal">{option.label}</p>
+                <p className="text-xs text-stone">{option.description}</p>
               </div>
               <button
                 type="button"
                 onClick={() => toggleCategory(option.value)}
                 className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition ${
-                  muted ? 'bg-obsidian-700 text-ivory-400' : 'bg-gold-500/15 text-gold-300'
+                  muted ? 'bg-sand text-stone' : 'bg-rose-400/15 text-clay'
                 }`}
               >
                 {muted ? 'Muted' : 'On'}

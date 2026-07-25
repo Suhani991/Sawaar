@@ -49,18 +49,18 @@ export function AdminSettingsPage() {
   }
 
   if (!config) {
-    return <p className="text-sm text-red-400">{error ?? 'Could not load platform settings.'}</p>;
+    return <p className="text-sm text-terracotta">{error ?? 'Could not load platform settings.'}</p>;
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-ivory-50">Platform Settings</h1>
-      {message && <p className="text-sm text-emerald-400">{message}</p>}
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      <h1 className="font-display text-2xl text-charcoal">Platform Settings</h1>
+      {message && <p className="text-sm text-sage">{message}</p>}
+      {error && <p className="text-sm text-terracotta">{error}</p>}
 
       <Card>
-        <h2 className="font-display text-lg text-gold-400">Maintenance Mode</h2>
-        <p className="mt-1 text-xs text-ivory-600">
+        <h2 className="font-display text-lg text-clay">Maintenance Mode</h2>
+        <p className="mt-1 text-xs text-stone">
           When enabled, non-admin traffic should be shown the maintenance message below (enforcement is a
           frontend/infra concern outside this panel).
         </p>
@@ -84,7 +84,7 @@ export function AdminSettingsPage() {
       </Card>
 
       <Card>
-        <h2 className="font-display text-lg text-gold-400">AI Feature Toggles</h2>
+        <h2 className="font-display text-lg text-clay">AI Feature Toggles</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {(Object.keys(AI_TOGGLE_LABELS) as Array<keyof AiFeatureToggles>).map((key) => (
             <Button
@@ -100,7 +100,7 @@ export function AdminSettingsPage() {
       </Card>
 
       <Card>
-        <h2 className="font-display text-lg text-gold-400">Homepage Configuration</h2>
+        <h2 className="font-display text-lg text-clay">Homepage Configuration</h2>
         <div className="mt-3 flex flex-col gap-3">
           <Input
             label="Hero Headline"

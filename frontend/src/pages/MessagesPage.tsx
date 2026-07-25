@@ -60,7 +60,7 @@ export function MessagesPage() {
     <section className="mx-auto flex h-[calc(100vh-4rem)] max-w-6xl gap-0 px-0 md:px-4 md:py-4">
       <div
         className={cn(
-          'w-full border-r border-obsidian-600/60 md:w-80 md:shrink-0',
+          'w-full border-r border-beige/60 md:w-80 md:shrink-0',
           activeConversation ? 'hidden md:block' : 'block',
         )}
       >
@@ -90,7 +90,7 @@ export function MessagesPage() {
             }}
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-sm text-ivory-500">
+          <div className="flex h-full items-center justify-center text-sm text-stone">
             Select a conversation to start messaging.
           </div>
         )}

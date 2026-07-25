@@ -89,7 +89,7 @@ export function AdminReportsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-ivory-50">Report Management</h1>
+      <h1 className="font-display text-2xl text-charcoal">Report Management</h1>
 
       <Card>
         <div className="flex flex-wrap gap-3">
@@ -114,13 +114,13 @@ export function AdminReportsPage() {
         </div>
       </Card>
 
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-terracotta">{error}</p>}
 
       {isLoading && reports.length === 0 ? (
         <Spinner label="Loading reports…" />
       ) : (
         <div className="flex flex-col gap-3">
-          {reports.length === 0 && <p className="text-sm text-ivory-500">No reports match these filters.</p>}
+          {reports.length === 0 && <p className="text-sm text-stone">No reports match these filters.</p>}
           {reports.map((report) => {
             const isPending = pendingId === report.id;
             return (
@@ -134,10 +134,10 @@ export function AdminReportsPage() {
                       <Badge tone={report.status === 'open' ? 'danger' : report.status === 'resolved' ? 'success' : 'neutral'}>
                         {report.status}
                       </Badge>
-                      <span className="text-xs capitalize text-ivory-500">{report.reason.replace(/_/g, ' ')}</span>
+                      <span className="text-xs capitalize text-stone">{report.reason.replace(/_/g, ' ')}</span>
                     </div>
-                    {report.details && <p className="mt-2 text-sm text-ivory-200">{report.details}</p>}
-                    <p className="mt-1 text-xs text-ivory-600">Target id: {report.targetId}</p>
+                    {report.details && <p className="mt-2 text-sm text-charcoal">{report.details}</p>}
+                    <p className="mt-1 text-xs text-stone">Target id: {report.targetId}</p>
                   </div>
                   {report.status === 'open' && (
                     <div className="flex flex-wrap gap-2">

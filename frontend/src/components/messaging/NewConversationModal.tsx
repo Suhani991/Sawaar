@@ -77,11 +77,11 @@ export function NewConversationModal({ onClose, onCreated }: NewConversationModa
   }
 
   return (
-    <div className="fixed inset-0 z-30 flex items-start justify-center overflow-y-auto bg-obsidian-950/80 px-4 py-10">
+    <div className="fixed inset-0 z-30 flex items-start justify-center overflow-y-auto bg-ivory/80 px-4 py-10">
       <Card className="w-full max-w-md">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-semibold text-gold-400">New conversation</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-ivory-400 hover:text-ivory-100">
+          <h2 className="font-display text-lg font-semibold text-clay">New conversation</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-stone hover:text-charcoal">
             ✕
           </button>
         </div>
@@ -90,14 +90,14 @@ export function NewConversationModal({ onClose, onCreated }: NewConversationModa
           <button
             type="button"
             onClick={() => setMode('direct')}
-            className={mode === 'direct' ? 'rounded-full bg-gold-500/15 px-3 py-1 text-sm text-gold-300' : 'px-3 py-1 text-sm text-ivory-400'}
+            className={mode === 'direct' ? 'rounded-full bg-rose-400/15 px-3 py-1 text-sm text-clay' : 'px-3 py-1 text-sm text-stone'}
           >
             Direct
           </button>
           <button
             type="button"
             onClick={() => setMode('group')}
-            className={mode === 'group' ? 'rounded-full bg-gold-500/15 px-3 py-1 text-sm text-gold-300' : 'px-3 py-1 text-sm text-ivory-400'}
+            className={mode === 'group' ? 'rounded-full bg-rose-400/15 px-3 py-1 text-sm text-clay' : 'px-3 py-1 text-sm text-stone'}
           >
             Group
           </button>
@@ -109,7 +109,7 @@ export function NewConversationModal({ onClose, onCreated }: NewConversationModa
             {selected.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1">
                 {selected.map((profile) => (
-                  <span key={profile.userId} className="rounded-full bg-obsidian-700 px-2 py-0.5 text-xs text-ivory-200">
+                  <span key={profile.userId} className="rounded-full bg-sand px-2 py-0.5 text-xs text-charcoal">
                     {profile.displayName} ✕
                   </span>
                 ))}
@@ -136,25 +136,25 @@ export function NewConversationModal({ onClose, onCreated }: NewConversationModa
                 type="button"
                 disabled={isSubmitting}
                 onClick={() => (mode === 'direct' ? startDirect(profile) : toggleSelected(profile))}
-                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition hover:bg-obsidian-800/60 ${isSelected ? 'ring-1 ring-inset ring-gold-500/40' : ''}`}
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition hover:bg-linen/60 ${isSelected ? 'ring-1 ring-inset ring-clay/40' : ''}`}
               >
                 {profile.photoUrl ? (
                   <img src={profile.photoUrl} alt="" className="h-9 w-9 rounded-full object-cover" />
                 ) : (
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-obsidian-600 text-xs text-ivory-200">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-beige text-xs text-charcoal">
                     {profile.displayName.slice(0, 1).toUpperCase()}
                   </div>
                 )}
                 <div className="min-w-0">
-                  <p className="truncate text-sm text-ivory-100">{profile.displayName}</p>
-                  <p className="truncate text-xs text-ivory-500">@{profile.username}</p>
+                  <p className="truncate text-sm text-charcoal">{profile.displayName}</p>
+                  <p className="truncate text-xs text-stone">@{profile.username}</p>
                 </div>
               </button>
             );
           })}
         </div>
 
-        {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+        {error && <p className="mt-3 text-sm text-terracotta">{error}</p>}
 
         {mode === 'group' && (
           <div className="mt-4 flex justify-end">

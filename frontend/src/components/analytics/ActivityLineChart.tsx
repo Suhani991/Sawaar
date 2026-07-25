@@ -53,7 +53,7 @@ export function ActivityLineChart({ data, series, emptyMessage = 'Not enough dat
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
 
   if (data.length === 0 || series.length === 0) {
-    return <p className="text-xs text-ivory-600">{emptyMessage}</p>;
+    return <p className="text-xs text-stone">{emptyMessage}</p>;
   }
 
   const isSingleSeries = series.length === 1;
@@ -109,8 +109,8 @@ export function ActivityLineChart({ data, series, emptyMessage = 'Not enough dat
             const y = yFor(tick);
             return (
               <g key={tick}>
-                <line x1={PAD_LEFT} y1={y} x2={WIDTH - PAD_RIGHT} y2={y} stroke="var(--color-obsidian-600)" strokeWidth={1} />
-                <text x={PAD_LEFT - 8} y={y + 3} textAnchor="end" className="fill-ivory-600 text-[9px] tabular-nums">
+                <line x1={PAD_LEFT} y1={y} x2={WIDTH - PAD_RIGHT} y2={y} stroke="var(--color-beige)" strokeWidth={1} />
+                <text x={PAD_LEFT - 8} y={y + 3} textAnchor="end" className="fill-stone text-[9px] tabular-nums">
                   {tick}
                 </text>
               </g>
@@ -118,7 +118,7 @@ export function ActivityLineChart({ data, series, emptyMessage = 'Not enough dat
           })}
 
           {activeX !== null && (
-            <line x1={activeX} y1={PAD_TOP} x2={activeX} y2={PAD_TOP + PLOT_H} stroke="var(--color-gold-400)" strokeOpacity={0.4} strokeWidth={1} />
+            <line x1={activeX} y1={PAD_TOP} x2={activeX} y2={PAD_TOP + PLOT_H} stroke="var(--color-rose-400)" strokeOpacity={0.4} strokeWidth={1} />
           )}
 
           {seriesLines.map((line) => (
@@ -140,18 +140,18 @@ export function ActivityLineChart({ data, series, emptyMessage = 'Not enough dat
                   cy={point.y}
                   r={hoverIndex === index ? 5 : 4}
                   fill={line.color}
-                  stroke="var(--color-obsidian-900)"
+                  stroke="var(--color-linen)"
                   strokeWidth={2}
                 />
               ))}
             </g>
           ))}
 
-          <text x={PAD_LEFT} y={HEIGHT - 8} textAnchor="start" className="fill-ivory-600 text-[9px]">
+          <text x={PAD_LEFT} y={HEIGHT - 8} textAnchor="start" className="fill-stone text-[9px]">
             {formatDate(data[0].periodStart)}
           </text>
           {data.length > 1 && (
-            <text x={WIDTH - PAD_RIGHT} y={HEIGHT - 8} textAnchor="end" className="fill-ivory-600 text-[9px]">
+            <text x={WIDTH - PAD_RIGHT} y={HEIGHT - 8} textAnchor="end" className="fill-stone text-[9px]">
               {formatDate(data[data.length - 1].periodStart)}
             </text>
           )}
@@ -159,12 +159,12 @@ export function ActivityLineChart({ data, series, emptyMessage = 'Not enough dat
 
         {hoverIndex !== null && activeX !== null && (
           <div
-            className="glass-panel pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-lg px-2.5 py-1.5 text-xs"
+            className="surface pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-lg px-2.5 py-1.5 text-xs"
             style={{ left: `${(activeX / WIDTH) * 100}%`, top: `${(yFor(rawMax) / HEIGHT) * 100}%` }}
           >
-            <p className="text-ivory-600">{formatDate(data[hoverIndex].periodStart)}</p>
+            <p className="text-stone">{formatDate(data[hoverIndex].periodStart)}</p>
             {seriesLines.map((line) => (
-              <p key={line.key} className="flex items-center gap-1.5 font-medium text-ivory-50">
+              <p key={line.key} className="flex items-center gap-1.5 font-medium text-charcoal">
                 <span className="h-2 w-2 rounded-full" style={{ backgroundColor: line.color }} aria-hidden="true" />
                 {line.name}: {line.points[hoverIndex].value}
               </p>
@@ -176,7 +176,7 @@ export function ActivityLineChart({ data, series, emptyMessage = 'Not enough dat
       {!isSingleSeries && (
         <div className="mt-2 flex flex-wrap gap-3" data-testid="chart-legend">
           {seriesLines.map((line) => (
-            <span key={line.key} className="flex items-center gap-1.5 text-xs text-ivory-400">
+            <span key={line.key} className="flex items-center gap-1.5 text-xs text-stone">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: line.color }} aria-hidden="true" />
               {line.name}
             </span>
@@ -185,10 +185,10 @@ export function ActivityLineChart({ data, series, emptyMessage = 'Not enough dat
       )}
 
       <details className="mt-3">
-        <summary className="cursor-pointer text-xs text-ivory-600 hover:text-gold-400">View data</summary>
+        <summary className="cursor-pointer text-xs text-stone hover:text-clay">View data</summary>
         <table className="mt-2 w-full text-left text-xs">
           <thead>
-            <tr className="text-ivory-600">
+            <tr className="text-stone">
               <th scope="col" className="py-1 font-normal">
                 Date
               </th>
@@ -199,7 +199,7 @@ export function ActivityLineChart({ data, series, emptyMessage = 'Not enough dat
               ))}
             </tr>
           </thead>
-          <tbody className="text-ivory-400">
+          <tbody className="text-stone">
             {data.map((point) => (
               <tr key={point.periodStart}>
                 <td className="py-1">{formatDate(point.periodStart)}</td>

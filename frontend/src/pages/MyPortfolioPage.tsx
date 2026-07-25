@@ -24,7 +24,7 @@ export function MyPortfolioPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-display text-2xl font-semibold text-gold-400">My Portfolio</h1>
+        <h1 className="font-display text-2xl font-semibold text-clay">My Portfolio</h1>
         <Link to={ROUTES.PORTFOLIO_NEW}>
           <Button>New Project</Button>
         </Link>
@@ -33,7 +33,7 @@ export function MyPortfolioPage() {
       {isLoading ? (
         <Spinner label="Loading your projects…" />
       ) : error ? (
-        <p className="text-sm text-red-400">{error}</p>
+        <p className="text-sm text-terracotta">{error}</p>
       ) : (
         <PortfolioGrid
           projects={projects}

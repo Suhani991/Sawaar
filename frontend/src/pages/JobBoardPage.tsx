@@ -35,8 +35,8 @@ export function JobBoardPage() {
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-gold-400">Job Board</h1>
-      <p className="mt-1 text-sm text-ivory-400">Find your next role in fashion.</p>
+      <h1 className="font-display text-2xl font-semibold text-clay">Job Board</h1>
+      <p className="mt-1 text-sm text-stone">Find your next role in fashion.</p>
 
       <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-4">
         <Input
@@ -62,7 +62,7 @@ export function JobBoardPage() {
             </option>
           ))}
         </Select>
-        <label className="flex items-center gap-2 text-sm text-ivory-300">
+        <label className="flex items-center gap-2 text-sm text-stone">
           <input
             type="checkbox"
             checked={remote}
@@ -79,9 +79,9 @@ export function JobBoardPage() {
         {isLoading ? (
           <Spinner label="Loading jobs…" />
         ) : error ? (
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-sm text-terracotta">{error}</p>
         ) : jobs.length === 0 ? (
-          <p className="text-sm text-ivory-500">No jobs match your filters.</p>
+          <p className="text-sm text-stone">No jobs match your filters.</p>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {jobs.map((job) => (
@@ -96,7 +96,7 @@ export function JobBoardPage() {
           <Button variant="ghost" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
             Previous
           </Button>
-          <span className="text-sm text-ivory-500">
+          <span className="text-sm text-stone">
             Page {page} of {totalPages}
           </span>
           <Button variant="ghost" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>

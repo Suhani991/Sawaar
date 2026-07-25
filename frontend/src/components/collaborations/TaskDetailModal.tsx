@@ -94,16 +94,16 @@ export function TaskDetailModal({ task, members, onClose, onUpdated, onDeleted }
   }
 
   return (
-    <div className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-obsidian-950/80 px-4 py-10">
+    <div className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-ivory/80 px-4 py-10">
       <Card className="w-full max-w-lg">
         <div className="flex items-start justify-between gap-3">
-          <h2 className="font-display text-lg font-semibold text-gold-400">{task.title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-ivory-400 hover:text-ivory-100">
+          <h2 className="font-display text-lg font-semibold text-clay">{task.title}</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-stone hover:text-charcoal">
             ×
           </button>
         </div>
 
-        {task.description && <p className="mt-2 text-sm text-ivory-300">{task.description}</p>}
+        {task.description && <p className="mt-2 text-sm text-stone">{task.description}</p>}
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Select label="Status" value={task.status} onChange={(event) => handleStatusChange(event.target.value as Task['status'])}>
@@ -134,7 +134,7 @@ export function TaskDetailModal({ task, members, onClose, onUpdated, onDeleted }
         ) : (
           <>
             <div className="mt-4">
-              <h3 className="text-xs font-medium uppercase tracking-wide text-ivory-500">Attachments</h3>
+              <h3 className="text-xs font-medium uppercase tracking-wide text-stone">Attachments</h3>
               <div className="mt-2 flex flex-wrap gap-2">
                 {attachments.map((attachment) => (
                   <a
@@ -142,7 +142,7 @@ export function TaskDetailModal({ task, members, onClose, onUpdated, onDeleted }
                     href={attachment.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-md bg-obsidian-700 px-2 py-1 text-xs text-gold-300 hover:underline"
+                    className="rounded-md bg-sand px-2 py-1 text-xs text-clay hover:underline"
                   >
                     {attachment.filename}
                   </a>
@@ -152,18 +152,18 @@ export function TaskDetailModal({ task, members, onClose, onUpdated, onDeleted }
                 type="file"
                 multiple
                 onChange={(event) => handleUploadAttachment(event.target.files)}
-                className="mt-2 text-xs text-ivory-400"
+                className="mt-2 text-xs text-stone"
               />
             </div>
 
-            <div className="mt-4 border-t border-obsidian-600/60 pt-4">
-              <h3 className="text-xs font-medium uppercase tracking-wide text-ivory-500">Comments</h3>
+            <div className="mt-4 border-t border-beige/60 pt-4">
+              <h3 className="text-xs font-medium uppercase tracking-wide text-stone">Comments</h3>
               <div className="mt-2 flex flex-col gap-2">
                 {comments.length === 0 ? (
-                  <p className="text-sm text-ivory-500">No comments yet.</p>
+                  <p className="text-sm text-stone">No comments yet.</p>
                 ) : (
                   comments.map((comment) => (
-                    <div key={comment.id} className="text-sm text-ivory-200">
+                    <div key={comment.id} className="text-sm text-charcoal">
                       {comment.text}
                     </div>
                   ))
@@ -184,9 +184,9 @@ export function TaskDetailModal({ task, members, onClose, onUpdated, onDeleted }
           </>
         )}
 
-        {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+        {error && <p className="mt-3 text-sm text-terracotta">{error}</p>}
 
-        <div className="mt-4 flex justify-end border-t border-obsidian-600/60 pt-4">
+        <div className="mt-4 flex justify-end border-t border-beige/60 pt-4">
           <Button variant="danger" onClick={handleDelete}>
             Delete Task
           </Button>

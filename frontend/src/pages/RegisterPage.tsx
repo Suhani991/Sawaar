@@ -65,15 +65,15 @@ export function RegisterPage() {
   return (
     <section className="flex min-h-screen items-center justify-center px-4 py-12">
       <Card className="w-full max-w-md">
-        <h1 className="font-display text-2xl font-semibold text-gold-400">Join SAWAAR</h1>
-        <p className="mt-1 text-sm text-ivory-400">Create your designer or recruiter account.</p>
+        <h1 className="font-display text-2xl font-semibold text-clay">Join SAWAAR</h1>
+        <p className="mt-1 text-sm text-stone">Create your designer or recruiter account.</p>
 
         <form className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
           <div className="flex gap-3">
             {(['designer', 'recruiter'] as const).map((role) => (
               <label
                 key={role}
-                className="flex flex-1 cursor-pointer items-center justify-center rounded-lg border border-obsidian-500 bg-obsidian-800/80 px-3 py-2.5 text-sm capitalize text-ivory-200 has-[:checked]:border-gold-500 has-[:checked]:text-gold-300"
+                className="flex flex-1 cursor-pointer items-center justify-center rounded-lg border border-beige bg-linen/80 px-3 py-2.5 text-sm capitalize text-charcoal has-[:checked]:border-clay has-[:checked]:text-clay"
               >
                 <input type="radio" value={role} className="sr-only" {...register('role')} />
                 {role}
@@ -115,16 +115,16 @@ export function RegisterPage() {
             {...register('confirmPassword')}
           />
 
-          {formError && <p className="text-sm text-red-400">{formError}</p>}
+          {formError && <p className="text-sm text-terracotta">{formError}</p>}
 
           <Button type="submit" isLoading={isSubmitting} className="mt-2 w-full">
             Create account
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-ivory-400">
+        <p className="mt-6 text-center text-sm text-stone">
           Already have an account?{' '}
-          <Link to={ROUTES.LOGIN} className="text-gold-400 hover:text-gold-300">
+          <Link to={ROUTES.LOGIN} className="text-clay hover:text-clay">
             Sign in
           </Link>
         </p>

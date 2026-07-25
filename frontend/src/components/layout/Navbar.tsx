@@ -16,8 +16,8 @@ export function Navbar() {
   }
 
   return (
-    <header className="glass-panel sticky top-0 z-10 flex items-center justify-between px-6 py-3">
-      <Link to={ROUTES.HOME} className="font-display text-lg font-semibold text-gold-400">
+    <header className="sticky top-0 z-10 flex items-center justify-between border-b border-beige bg-ivory/85 px-6 py-3 backdrop-blur-sm">
+      <Link to={ROUTES.HOME} className="font-display text-2xl font-semibold tracking-tight text-charcoal">
         SAWAAR
       </Link>
 
@@ -28,56 +28,56 @@ export function Navbar() {
           {isAuthenticated && user ? (
             <>
               {isAdmin ? (
-                <Link to={ROUTES.ADMIN_DASHBOARD} className="text-sm text-ivory-200 hover:text-gold-400">
+                <Link to={ROUTES.ADMIN_DASHBOARD} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                   Admin Panel
                 </Link>
               ) : (
                 <>
-                  <Link to={ROUTES.FEED} className="text-sm text-ivory-200 hover:text-gold-400">
+                  <Link to={ROUTES.FEED} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                     Feed
                   </Link>
-                  <Link to={ROUTES.DISCOVER} className="text-sm text-ivory-200 hover:text-gold-400">
+                  <Link to={ROUTES.DISCOVER} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                     Discover
                   </Link>
-                  <Link to={ROUTES.MESSAGES} className="text-sm text-ivory-200 hover:text-gold-400">
+                  <Link to={ROUTES.MESSAGES} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                     Messages
                   </Link>
                   {user.role === 'recruiter' ? (
                     <>
-                      <Link to={ROUTES.JOBS_MY} className="text-sm text-ivory-200 hover:text-gold-400">
+                      <Link to={ROUTES.JOBS_MY} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                         My Jobs
                       </Link>
-                      <Link to={ROUTES.RECRUITER_DASHBOARD} className="text-sm text-ivory-200 hover:text-gold-400">
+                      <Link to={ROUTES.RECRUITER_DASHBOARD} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                         Dashboard
                       </Link>
-                      <Link to={ROUTES.ANALYTICS} className="text-sm text-ivory-200 hover:text-gold-400">
+                      <Link to={ROUTES.ANALYTICS} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                         Analytics
                       </Link>
                     </>
                   ) : (
                     <>
-                      <Link to={ROUTES.PORTFOLIO_MY} className="text-sm text-ivory-200 hover:text-gold-400">
+                      <Link to={ROUTES.PORTFOLIO_MY} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                         Portfolio
                       </Link>
-                      <Link to={ROUTES.JOB_BOARD} className="text-sm text-ivory-200 hover:text-gold-400">
+                      <Link to={ROUTES.JOB_BOARD} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                         Jobs
                       </Link>
-                      <Link to={ROUTES.MY_APPLICATIONS} className="text-sm text-ivory-200 hover:text-gold-400">
+                      <Link to={ROUTES.MY_APPLICATIONS} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                         My Applications
                       </Link>
-                      <Link to={ROUTES.SAVED_JOBS} className="text-sm text-ivory-200 hover:text-gold-400">
+                      <Link to={ROUTES.SAVED_JOBS} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                         Saved
                       </Link>
-                      <Link to={ROUTES.TRENDS} className="text-sm text-ivory-200 hover:text-gold-400">
+                      <Link to={ROUTES.TRENDS} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                         Trends
                       </Link>
-                      <Link to={ROUTES.MENTOR} className="text-sm text-ivory-200 hover:text-gold-400">
+                      <Link to={ROUTES.MENTOR} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                         Mentor
                       </Link>
-                      <Link to={ROUTES.ANALYTICS} className="text-sm text-ivory-200 hover:text-gold-400">
+                      <Link to={ROUTES.ANALYTICS} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                         Analytics
                       </Link>
-                      <Link to={ROUTES.COLLABORATIONS_BROWSE} className="text-sm text-ivory-200 hover:text-gold-400">
+                      <Link to={ROUTES.COLLABORATIONS_BROWSE} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                         Collaborate
                       </Link>
                     </>
@@ -85,7 +85,7 @@ export function Navbar() {
                 </>
               )}
               <NotificationBell />
-              <Link to={ROUTES.PROFILE_ME} className="text-sm text-ivory-200 hover:text-gold-400">
+              <Link to={ROUTES.PROFILE_ME} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                 {user.name}
               </Link>
               <Button variant="ghost" onClick={handleLogout}>
@@ -94,7 +94,7 @@ export function Navbar() {
             </>
           ) : (
             <>
-              <Link to={ROUTES.LOGIN} className="text-sm text-ivory-200 hover:text-gold-400">
+              <Link to={ROUTES.LOGIN} className="text-sm text-charcoal transition-colors duration-200 hover:text-clay">
                 Sign in
               </Link>
               <Link to={ROUTES.REGISTER}>

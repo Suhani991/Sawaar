@@ -12,10 +12,10 @@ const TONE_DOT: Record<Insight['tone'], string> = {
 export function InsightList({ insights }: { insights: Insight[] }) {
   return (
     <Card>
-      <h2 className="font-display text-lg text-gold-400">AI Insights</h2>
+      <h2 className="font-display text-lg text-clay">AI Insights</h2>
       <ul className="mt-3 flex flex-col gap-2.5">
         {insights.map((insight) => (
-          <li key={insight.id} className="flex items-start gap-2.5 text-sm text-ivory-200">
+          <li key={insight.id} className="flex items-start gap-2.5 text-sm text-charcoal">
             <span
               className="mt-1.5 h-2 w-2 shrink-0 rounded-full"
               style={{ backgroundColor: TONE_DOT[insight.tone] }}

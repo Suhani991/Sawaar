@@ -42,7 +42,7 @@ export function MyProfilePage() {
 
   if (error || !profile) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-red-400">
+      <div className="flex min-h-screen items-center justify-center text-sm text-terracotta">
         {error ?? 'Profile not found.'}
       </div>
     );

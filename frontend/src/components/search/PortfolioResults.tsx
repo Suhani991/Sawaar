@@ -59,7 +59,7 @@ export function PortfolioResults({ initialQuery }: PortfolioResultsProps) {
             type="button"
             onClick={() => setStyle((prev) => (prev === term ? '' : term))}
             className={`rounded-full px-3 py-1 text-xs transition ${
-              style === term ? 'bg-gold-500 text-obsidian-950' : 'bg-obsidian-800 text-ivory-300 hover:bg-obsidian-700'
+              style === term ? 'bg-charcoal text-ivory' : 'bg-linen text-stone hover:bg-sand'
             }`}
           >
             {term}
@@ -68,7 +68,7 @@ export function PortfolioResults({ initialQuery }: PortfolioResultsProps) {
       </div>
 
       {garmentType && (
-        <button type="button" onClick={() => setGarmentType('')} className="mt-2 text-xs text-ivory-500 hover:text-gold-300">
+        <button type="button" onClick={() => setGarmentType('')} className="mt-2 text-xs text-stone hover:text-clay">
           Clear garment type: {garmentType} ✕
         </button>
       )}
@@ -77,9 +77,9 @@ export function PortfolioResults({ initialQuery }: PortfolioResultsProps) {
         {isLoading ? (
           <Spinner label="Loading portfolios…" />
         ) : error ? (
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-sm text-terracotta">{error}</p>
         ) : items.length === 0 ? (
-          <p className="text-sm text-ivory-500">No portfolio projects match your filters.</p>
+          <p className="text-sm text-stone">No portfolio projects match your filters.</p>
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
             {items.map((project) => (
@@ -90,7 +90,7 @@ export function PortfolioResults({ initialQuery }: PortfolioResultsProps) {
       </div>
 
       {hasMore && (
-        <button type="button" onClick={loadMore} className="mx-auto mt-6 block text-xs text-ivory-500 hover:text-gold-300">
+        <button type="button" onClick={loadMore} className="mx-auto mt-6 block text-xs text-stone hover:text-clay">
           Load more portfolios
         </button>
       )}

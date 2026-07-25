@@ -137,7 +137,7 @@ export function EditPortfolioProjectPage() {
 
   if (loadError || !project) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-red-400">
+      <div className="flex min-h-screen items-center justify-center text-sm text-terracotta">
         {loadError ?? 'Project not found.'}
       </div>
     );
@@ -145,7 +145,7 @@ export function EditPortfolioProjectPage() {
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-gold-400">Edit Project</h1>
+      <h1 className="font-display text-2xl font-semibold text-clay">Edit Project</h1>
 
       <Card className="mt-6">
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -169,7 +169,7 @@ export function EditPortfolioProjectPage() {
             <option value="draft">Draft</option>
           </Select>
 
-          {actionError && <p className="text-sm text-red-400">{actionError}</p>}
+          {actionError && <p className="text-sm text-terracotta">{actionError}</p>}
 
           <div className="flex gap-3">
             <Button type="submit" isLoading={isSubmitting}>
@@ -183,7 +183,7 @@ export function EditPortfolioProjectPage() {
       </Card>
 
       <Card className="mt-6">
-        <h2 className="font-display text-lg text-gold-400">Media</h2>
+        <h2 className="font-display text-lg text-clay">Media</h2>
 
         {media.length > 0 && (
           <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
@@ -210,7 +210,7 @@ export function EditPortfolioProjectPage() {
                   <button
                     type="button"
                     onClick={() => handleSetThumbnail(item.id)}
-                    className="text-xs text-ivory-500 hover:text-gold-400"
+                    className="text-xs text-stone hover:text-clay"
                   >
                     Set as thumbnail
                   </button>

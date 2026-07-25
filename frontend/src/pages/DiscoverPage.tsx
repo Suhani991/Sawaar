@@ -12,7 +12,7 @@ import { ROUTES } from '@constants/routes.constants';
 import type { SearchHistoryEntry } from '@/types/search.types';
 
 function SectionHeader({ title }: { title: string }) {
-  return <h2 className="mb-3 font-display text-lg text-ivory-50">{title}</h2>;
+  return <h2 className="mb-3 font-display text-lg text-charcoal">{title}</h2>;
 }
 
 function RecentActivity() {
@@ -38,7 +38,7 @@ function RecentActivity() {
               <Link
                 key={entry.id}
                 to={`${ROUTES.SEARCH}?q=${encodeURIComponent(entry.query ?? '')}`}
-                className="rounded-full bg-obsidian-800 px-3 py-1 text-xs text-ivory-300 hover:bg-obsidian-700"
+                className="rounded-full bg-linen px-3 py-1 text-xs text-stone hover:bg-sand"
               >
                 {entry.query}
               </Link>
@@ -49,7 +49,7 @@ function RecentActivity() {
       {viewed.length > 0 && (
         <section>
           <SectionHeader title="Recently viewed" />
-          <ul className="space-y-1 text-xs text-ivory-400">
+          <ul className="space-y-1 text-xs text-stone">
             {viewed.map((entry) => (
               <li key={entry.id} className="capitalize">
                 {entry.entityType?.replace('_', ' ')}
@@ -68,8 +68,8 @@ export function DiscoverPage() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-1 font-display text-2xl text-ivory-50">Discover</h1>
-      <p className="mb-8 text-sm text-ivory-500">Recommended for you, and what's trending across SAWAAR.</p>
+      <h1 className="mb-1 font-display text-2xl text-charcoal">Discover</h1>
+      <p className="mb-8 text-sm text-stone">Recommended for you, and what's trending across SAWAAR.</p>
 
       {isLoading ? (
         <Spinner label="Loading discovery…" />
@@ -122,7 +122,7 @@ export function DiscoverPage() {
           )}
 
           {!isAuthenticated && trendingPortfolios.length === 0 && (
-            <p className="text-sm text-ivory-500">Nothing to discover yet.</p>
+            <p className="text-sm text-stone">Nothing to discover yet.</p>
           )}
         </div>
       )}

@@ -26,7 +26,7 @@ function TabButton({
       onClick={onClick}
       className={cn(
         'rounded-full px-4 py-1.5 text-sm font-medium transition',
-        active ? 'bg-gold-500 text-obsidian-950' : 'bg-obsidian-800 text-ivory-300 hover:bg-obsidian-700',
+        active ? 'bg-charcoal text-ivory' : 'bg-linen text-stone hover:bg-sand',
       )}
     >
       {children}
@@ -38,7 +38,7 @@ function LoadingOrError({ isLoading, error }: { isLoading: boolean; error: strin
   if (isLoading) {
     return <Spinner label="Loading analytics…" />;
   }
-  return <p className="text-sm text-red-400">{error}</p>;
+  return <p className="text-sm text-terracotta">{error}</p>;
 }
 
 function useLazyFetch<T>(fetcher: () => Promise<T>, enabled: boolean) {
@@ -78,8 +78,8 @@ export function AnalyticsPage() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-1 font-display text-2xl text-ivory-50">Analytics &amp; Insights</h1>
-      <p className="mb-6 text-sm text-ivory-500">
+      <h1 className="mb-1 font-display text-2xl text-charcoal">Analytics &amp; Insights</h1>
+      <p className="mb-6 text-sm text-stone">
         Your performance, hiring, and community trends — powered by TrendPulse, StyleSense, and TalentMatch data.
       </p>
 

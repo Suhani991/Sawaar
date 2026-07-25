@@ -130,12 +130,12 @@ export function CommentSection({ targetType, targetId }: CommentSectionProps) {
         </Button>
       </div>
 
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-terracotta">{error}</p>}
 
       {isLoading ? (
         <Spinner label="Loading comments…" />
       ) : threads.length === 0 ? (
-        <p className="text-sm text-ivory-500">Be the first to comment.</p>
+        <p className="text-sm text-stone">Be the first to comment.</p>
       ) : (
         <ul className="flex flex-col gap-4">
           {threads.map((thread) => (
@@ -146,7 +146,7 @@ export function CommentSection({ targetType, targetId }: CommentSectionProps) {
                   <button
                     type="button"
                     onClick={() => toggleReplies(thread)}
-                    className="text-ivory-500 hover:text-gold-300"
+                    className="text-stone hover:text-clay"
                   >
                     {thread.repliesOpen ? 'Hide replies' : `View ${thread.comment.repliesCount} replies`}
                   </button>
@@ -154,7 +154,7 @@ export function CommentSection({ targetType, targetId }: CommentSectionProps) {
                 <button
                   type="button"
                   onClick={() => setReplyDraftFor(replyDraftFor === thread.comment.id ? null : thread.comment.id)}
-                  className="text-ivory-500 hover:text-gold-300"
+                  className="text-stone hover:text-clay"
                 >
                   Reply
                 </button>

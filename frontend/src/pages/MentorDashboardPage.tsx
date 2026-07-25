@@ -103,8 +103,8 @@ export function MentorDashboardPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
       <div>
-        <h1 className="font-display text-2xl font-semibold text-gold-400">Style Mentor AI</h1>
-        <p className="mt-1 max-w-2xl text-sm text-ivory-400">
+        <h1 className="font-display text-2xl font-semibold text-clay">Style Mentor AI</h1>
+        <p className="mt-1 max-w-2xl text-sm text-stone">
           A mentor that already knows your work. Every answer is grounded in your real portfolio,
           your StyleSense tags and your TrendPulse score — not generic advice.
         </p>
@@ -125,14 +125,14 @@ export function MentorDashboardPage() {
                     aria-pressed={isActive}
                     className={
                       isActive
-                        ? 'rounded-xl border border-gold-500/50 bg-gold-500/10 p-3 text-left'
-                        : 'rounded-xl border border-obsidian-500 p-3 text-left transition-colors hover:border-gold-400/40'
+                        ? 'rounded-xl border border-clay/50 bg-rose-400/10 p-3 text-left'
+                        : 'rounded-xl border border-beige p-3 text-left transition-colors hover:border-clay/40'
                     }
                   >
-                    <p className={isActive ? 'text-sm font-medium text-gold-300' : 'text-sm text-ivory-100'}>
+                    <p className={isActive ? 'text-sm font-medium text-clay' : 'text-sm text-charcoal'}>
                       {feature.label}
                     </p>
-                    <p className="mt-1 text-xs text-ivory-600">{feature.blurb}</p>
+                    <p className="mt-1 text-xs text-stone">{feature.blurb}</p>
                   </button>
                 );
               })}
@@ -175,7 +175,7 @@ export function MentorDashboardPage() {
               )}
             </div>
 
-            {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
+            {error && <p className="mt-4 text-sm text-terracotta">{error}</p>}
           </Card>
 
           {isRunning && !result && (
@@ -187,7 +187,7 @@ export function MentorDashboardPage() {
           {result && (
             <Card>
               <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-display text-lg text-gold-400">{active.label}</h2>
+                <h2 className="font-display text-lg text-clay">{active.label}</h2>
                 {result.cached && (
                   <Badge tone="neutral">
                     Cached — nothing changed since this was generated
@@ -201,8 +201,8 @@ export function MentorDashboardPage() {
 
         {/* Conversation */}
         <Card className="h-fit">
-          <h2 className="font-display text-lg text-gold-400">Ask anything</h2>
-          <p className="mb-4 mt-1 text-xs text-ivory-600">
+          <h2 className="font-display text-lg text-clay">Ask anything</h2>
+          <p className="mb-4 mt-1 text-xs text-stone">
             A conversation grounded in your portfolio.
           </p>
           <MentorChat conversationId={conversationId} onConversationStarted={setConversationId} />

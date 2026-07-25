@@ -18,7 +18,7 @@ const BAR_HEIGHT = 8;
  */
 export function RankedBarChart({ data, emptyMessage = 'Nothing to show yet.' }: RankedBarChartProps) {
   if (data.length === 0) {
-    return <p className="text-xs text-ivory-600">{emptyMessage}</p>;
+    return <p className="text-xs text-stone">{emptyMessage}</p>;
   }
 
   const max = Math.max(...data.map((row) => row.count), 1);
@@ -29,15 +29,15 @@ export function RankedBarChart({ data, emptyMessage = 'Nothing to show yet.' }: 
         const ratio = Math.max(0, Math.min(1, row.count / max));
         return (
           <li key={row.term} className="grid grid-cols-[7rem_1fr_2.5rem] items-center gap-2">
-            <span className="truncate text-xs text-ivory-400" title={row.term}>
+            <span className="truncate text-xs text-stone" title={row.term}>
               {row.term}
             </span>
 
-            <span className="w-full overflow-hidden rounded-full bg-obsidian-700" style={{ height: BAR_HEIGHT }}>
-              <span className="block h-full rounded-r-[4px] bg-gold-500" style={{ width: `${ratio * 100}%` }} />
+            <span className="w-full overflow-hidden rounded-full bg-sand" style={{ height: BAR_HEIGHT }}>
+              <span className="block h-full rounded-r-[4px] bg-charcoal" style={{ width: `${ratio * 100}%` }} />
             </span>
 
-            <span className="text-right text-xs tabular-nums text-ivory-400">{row.count}</span>
+            <span className="text-right text-xs tabular-nums text-stone">{row.count}</span>
           </li>
         );
       })}

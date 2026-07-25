@@ -61,8 +61,8 @@ export function CreateCollaborationPage() {
   return (
     <section className="mx-auto max-w-2xl px-4 py-10">
       <Card>
-        <h1 className="font-display text-2xl font-semibold text-gold-400">Start a Collaboration</h1>
-        <p className="mt-1 text-sm text-ivory-400">
+        <h1 className="font-display text-2xl font-semibold text-clay">Start a Collaboration</h1>
+        <p className="mt-1 text-sm text-stone">
           Describe your project so the right collaborators can find it — or you can invite them directly.
         </p>
 
@@ -118,28 +118,28 @@ export function CreateCollaborationPage() {
             onChange={(event) => setMaxTeamSize(Number(event.target.value))}
           />
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ivory-200">
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-charcoal">
             Mood board image (optional)
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
               onChange={(event) => setMoodBoard(event.target.files?.[0] ?? null)}
-              className="rounded-lg border border-obsidian-500 bg-obsidian-800/80 px-3 py-2.5 text-sm text-ivory-300 file:mr-3 file:rounded-md file:border-0 file:bg-gold-500 file:px-3 file:py-1.5 file:text-obsidian-950"
+              className="rounded-lg border border-beige bg-linen/80 px-3 py-2.5 text-sm text-stone file:mr-3 file:rounded-md file:border-0 file:bg-charcoal file:px-3 file:py-1.5 file:text-ivory"
             />
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ivory-200">
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-charcoal">
             Reference images (optional, up to 10)
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
               multiple
               onChange={(event) => setReferenceImages(Array.from(event.target.files ?? []).slice(0, 10))}
-              className="rounded-lg border border-obsidian-500 bg-obsidian-800/80 px-3 py-2.5 text-sm text-ivory-300 file:mr-3 file:rounded-md file:border-0 file:bg-gold-500 file:px-3 file:py-1.5 file:text-obsidian-950"
+              className="rounded-lg border border-beige bg-linen/80 px-3 py-2.5 text-sm text-stone file:mr-3 file:rounded-md file:border-0 file:bg-charcoal file:px-3 file:py-1.5 file:text-ivory"
             />
           </label>
 
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-sm text-terracotta">{error}</p>}
 
           <Button onClick={handleSubmit} isLoading={isSubmitting}>
             Create Collaboration

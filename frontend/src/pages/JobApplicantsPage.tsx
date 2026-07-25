@@ -51,14 +51,14 @@ function ApplicantRow({ application, onUpdated }: { application: Application; on
     <Card className="flex flex-col gap-3">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h3 className="font-display text-base text-ivory-50">
+          <h3 className="font-display text-base text-charcoal">
             {application.designer?.displayName ?? 'Unknown designer'}
           </h3>
           {application.designer?.headline && (
-            <p className="text-xs text-ivory-500">{application.designer.headline}</p>
+            <p className="text-xs text-stone">{application.designer.headline}</p>
           )}
           {application.matchScore && (
-            <p className="mt-1 text-xs text-gold-400">
+            <p className="mt-1 text-xs text-clay">
               Match score: {application.matchScore.score}/100 · Portfolio strength:{' '}
               {application.matchScore.portfolioStrength}/100
             </p>
@@ -78,18 +78,18 @@ function ApplicantRow({ application, onUpdated }: { application: Application; on
         </Select>
       </div>
 
-      {application.coverNote && <p className="text-sm text-ivory-300">{application.coverNote}</p>}
+      {application.coverNote && <p className="text-sm text-stone">{application.coverNote}</p>}
 
-      <div className="flex flex-wrap gap-3 text-xs text-ivory-500">
+      <div className="flex flex-wrap gap-3 text-xs text-stone">
         {application.resumeUrl && (
-          <a href={application.resumeUrl} target="_blank" rel="noreferrer" className="text-gold-400 hover:underline">
+          <a href={application.resumeUrl} target="_blank" rel="noreferrer" className="text-clay hover:underline">
             View resume
           </a>
         )}
         {application.matchScore && <span>{application.matchScore.explanation}</span>}
       </div>
 
-      <div className="flex items-end gap-2 border-t border-obsidian-600/60 pt-3">
+      <div className="flex items-end gap-2 border-t border-beige/60 pt-3">
         <TextArea
           label="Recruiter notes (private)"
           value={notes}
@@ -100,13 +100,13 @@ function ApplicantRow({ application, onUpdated }: { application: Application; on
           type="button"
           onClick={handleSaveNotes}
           disabled={isSavingNotes}
-          className="rounded-lg bg-obsidian-700 px-3 py-2.5 text-xs text-ivory-200 hover:bg-obsidian-600 disabled:opacity-60"
+          className="rounded-lg bg-sand px-3 py-2.5 text-xs text-charcoal hover:bg-beige disabled:opacity-60"
         >
           Save
         </button>
       </div>
 
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-terracotta">{error}</p>}
     </Card>
   );
 }
@@ -137,7 +137,7 @@ export function JobApplicantsPage() {
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-gold-400">
+      <h1 className="font-display text-2xl font-semibold text-clay">
         Applicants{job ? ` — ${job.title}` : ''}
       </h1>
 
@@ -156,9 +156,9 @@ export function JobApplicantsPage() {
         {isLoading ? (
           <Spinner label="Loading applicants…" />
         ) : error ? (
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-sm text-terracotta">{error}</p>
         ) : applications.length === 0 ? (
-          <p className="text-sm text-ivory-500">No applicants match this filter.</p>
+          <p className="text-sm text-stone">No applicants match this filter.</p>
         ) : (
           <div className="flex flex-col gap-4">
             {applications.map((application) => (

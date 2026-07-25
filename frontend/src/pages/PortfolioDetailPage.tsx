@@ -70,7 +70,7 @@ export function PortfolioDetailPage() {
 
   if (error || !data) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-red-400">
+      <div className="flex min-h-screen items-center justify-center text-sm text-terracotta">
         {error ?? 'Project not found.'}
       </div>
     );
@@ -84,14 +84,14 @@ export function PortfolioDetailPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-display text-2xl font-semibold text-ivory-50">{project.title}</h1>
+            <h1 className="font-display text-2xl font-semibold text-charcoal">{project.title}</h1>
             {project.visibility !== 'public' && (
               <Badge tone="neutral" className="capitalize">
                 {project.visibility}
               </Badge>
             )}
           </div>
-          <p className="mt-1 text-sm text-gold-400">
+          <p className="mt-1 text-sm text-clay">
             {project.category}
             {project.subcategory ? ` · ${project.subcategory}` : ''}
           </p>
@@ -109,7 +109,7 @@ export function PortfolioDetailPage() {
         )}
       </div>
 
-      {project.description && <p className="mt-4 text-ivory-200">{project.description}</p>}
+      {project.description && <p className="mt-4 text-charcoal">{project.description}</p>}
 
       {project.tags.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -123,7 +123,7 @@ export function PortfolioDetailPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {media.length === 0 ? (
-          <p className="col-span-full text-sm text-ivory-500">No media uploaded yet.</p>
+          <p className="col-span-full text-sm text-stone">No media uploaded yet.</p>
         ) : (
           media.map((item) =>
             item.type === 'video' ? (
@@ -145,14 +145,14 @@ export function PortfolioDetailPage() {
 
       {project.designProcess && (
         <Card className="mt-8">
-          <h2 className="font-display text-lg text-gold-400">Design Process</h2>
-          <p className="mt-2 whitespace-pre-line text-sm text-ivory-200">{project.designProcess}</p>
+          <h2 className="font-display text-lg text-clay">Design Process</h2>
+          <p className="mt-2 whitespace-pre-line text-sm text-charcoal">{project.designProcess}</p>
         </Card>
       )}
 
       {project.materialsUsed.length > 0 && (
         <Card className="mt-6">
-          <h2 className="font-display text-lg text-gold-400">Materials Used</h2>
+          <h2 className="font-display text-lg text-clay">Materials Used</h2>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {project.materialsUsed.map((material) => (
               <Badge key={material} tone="neutral">

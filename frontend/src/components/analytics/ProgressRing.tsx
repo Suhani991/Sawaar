@@ -47,12 +47,12 @@ export function ProgressRing({ value, label, size = 96 }: ProgressRingProps) {
           y="50%"
           dominantBaseline="middle"
           textAnchor="middle"
-          className="fill-ivory-50 font-sans text-lg font-semibold"
+          className="fill-charcoal font-sans text-lg font-semibold"
         >
           {clamped}%
         </text>
       </svg>
-      <p className="text-center text-xs text-ivory-500">{label}</p>
+      <p className="text-center text-xs text-stone">{label}</p>
     </div>
   );
 }

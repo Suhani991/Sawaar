@@ -32,8 +32,8 @@ export function SearchPage() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-1 font-display text-2xl text-ivory-50">Search SAWAAR</h1>
-      <p className="mb-6 text-sm text-ivory-500">
+      <h1 className="mb-1 font-display text-2xl text-charcoal">Search SAWAAR</h1>
+      <p className="mb-6 text-sm text-stone">
         Designers, portfolios, jobs, collaborations, and feed posts — powered by StyleSense AI tagging.
       </p>
 
@@ -52,7 +52,7 @@ export function SearchPage() {
             onClick={() => setCategory(tab.value)}
             className={cn(
               'rounded-full px-3 py-1 text-xs font-medium transition',
-              category === tab.value ? 'bg-gold-500 text-obsidian-950' : 'bg-obsidian-800 text-ivory-300 hover:bg-obsidian-700',
+              category === tab.value ? 'bg-charcoal text-ivory' : 'bg-linen text-stone hover:bg-sand',
             )}
           >
             {tab.label}

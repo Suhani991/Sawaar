@@ -11,10 +11,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-gold-500 text-obsidian-950 hover:bg-gold-400 focus-visible:outline-gold-400 disabled:bg-gold-700',
-  secondary: 'glass-panel text-ivory-50 hover:border-gold-400/40 focus-visible:outline-gold-400',
-  ghost: 'text-ivory-200 hover:bg-obsidian-700 focus-visible:outline-gold-400',
-  danger: 'bg-red-900/80 text-ivory-50 hover:bg-red-800 focus-visible:outline-red-500',
+    'bg-charcoal text-ivory hover:bg-charcoal/90 focus-visible:outline-clay disabled:bg-stone',
+  secondary: 'surface text-charcoal hover:border-clay/40 focus-visible:outline-clay',
+  ghost: 'text-charcoal hover:bg-sand focus-visible:outline-clay',
+  danger: 'bg-terracotta text-ivory hover:bg-terracotta/90 focus-visible:outline-terracotta',
 };
 
 export function Button({

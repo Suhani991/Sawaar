@@ -34,7 +34,7 @@ export function TrendTimeline({ history }: TrendTimelineProps) {
 
   if (history.length === 0) {
     return (
-      <p className="text-xs text-ivory-600">
+      <p className="text-xs text-stone">
         No history yet — your timeline builds up each time you run an analysis.
       </p>
     );
@@ -101,14 +101,14 @@ export function TrendTimeline({ history }: TrendTimelineProps) {
                   y1={y}
                   x2={WIDTH - PAD_RIGHT}
                   y2={y}
-                  stroke="var(--color-obsidian-600)"
+                  stroke="var(--color-beige)"
                   strokeWidth={1}
                 />
                 <text
                   x={PAD_LEFT - 8}
                   y={y + 3}
                   textAnchor="end"
-                  className="fill-ivory-600 text-[9px] tabular-nums"
+                  className="fill-stone text-[9px] tabular-nums"
                 >
                   {tick}
                 </text>
@@ -116,13 +116,13 @@ export function TrendTimeline({ history }: TrendTimelineProps) {
             );
           })}
 
-          {areaPath && <path d={areaPath} fill="var(--color-gold-500)" fillOpacity={0.1} />}
+          {areaPath && <path d={areaPath} fill="var(--color-rose-400)" fillOpacity={0.1} />}
 
           {points.length > 1 && (
             <path
               d={linePath}
               fill="none"
-              stroke="var(--color-gold-500)"
+              stroke="var(--color-rose-400)"
               strokeWidth={2}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -135,7 +135,7 @@ export function TrendTimeline({ history }: TrendTimelineProps) {
               y1={PAD_TOP}
               x2={active.x}
               y2={PAD_TOP + PLOT_H}
-              stroke="var(--color-gold-400)"
+              stroke="var(--color-rose-400)"
               strokeOpacity={0.4}
               strokeWidth={1}
             />
@@ -147,9 +147,9 @@ export function TrendTimeline({ history }: TrendTimelineProps) {
               cx={point.x}
               cy={point.y}
               r={hoverIndex === index ? 5 : 4}
-              fill="var(--color-gold-500)"
+              fill="var(--color-rose-400)"
               // 2px ring in the surface color keeps overlapping markers legible.
-              stroke="var(--color-obsidian-900)"
+              stroke="var(--color-linen)"
               strokeWidth={2}
             />
           ))}
@@ -159,7 +159,7 @@ export function TrendTimeline({ history }: TrendTimelineProps) {
             x={Math.min(last.x + 8, WIDTH - PAD_RIGHT)}
             y={last.y - 10}
             textAnchor={last.x > WIDTH - 60 ? 'end' : 'start'}
-            className="fill-ivory-200 text-[11px] font-medium"
+            className="fill-charcoal text-[11px] font-medium"
           >
             {last.overallScore}
           </text>
@@ -168,7 +168,7 @@ export function TrendTimeline({ history }: TrendTimelineProps) {
             x={PAD_LEFT}
             y={HEIGHT - 8}
             textAnchor="start"
-            className="fill-ivory-600 text-[9px]"
+            className="fill-stone text-[9px]"
           >
             {formatDate(points[0].computedAt)}
           </text>
@@ -177,7 +177,7 @@ export function TrendTimeline({ history }: TrendTimelineProps) {
               x={WIDTH - PAD_RIGHT}
               y={HEIGHT - 8}
               textAnchor="end"
-              className="fill-ivory-600 text-[9px]"
+              className="fill-stone text-[9px]"
             >
               {formatDate(last.computedAt)}
             </text>
@@ -186,23 +186,23 @@ export function TrendTimeline({ history }: TrendTimelineProps) {
 
         {active && (
           <div
-            className="glass-panel pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-lg px-2.5 py-1.5 text-xs"
+            className="surface pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-lg px-2.5 py-1.5 text-xs"
             style={{ left: `${(active.x / WIDTH) * 100}%`, top: `${(active.y / HEIGHT) * 100}%` }}
           >
-            <p className="font-medium text-ivory-50">{active.overallScore}/100</p>
-            <p className="text-ivory-600">{formatDate(active.computedAt)}</p>
+            <p className="font-medium text-charcoal">{active.overallScore}/100</p>
+            <p className="text-stone">{formatDate(active.computedAt)}</p>
           </div>
         )}
       </div>
 
       {/* Table-view twin — every value stays reachable without hovering. */}
       <details className="mt-3">
-        <summary className="cursor-pointer text-xs text-ivory-600 hover:text-gold-400">
+        <summary className="cursor-pointer text-xs text-stone hover:text-clay">
           View data
         </summary>
         <table className="mt-2 w-full text-left text-xs">
           <thead>
-            <tr className="text-ivory-600">
+            <tr className="text-stone">
               <th scope="col" className="py-1 font-normal">
                 Date
               </th>
@@ -217,7 +217,7 @@ export function TrendTimeline({ history }: TrendTimelineProps) {
               </th>
             </tr>
           </thead>
-          <tbody className="text-ivory-400">
+          <tbody className="text-stone">
             {history.map((point) => (
               <tr key={point.computedAt}>
                 <td className="py-1">{formatDate(point.computedAt)}</td>

@@ -67,18 +67,18 @@ export function NotificationsPage() {
     <section className="mx-auto max-w-3xl px-4 py-8">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-display text-2xl text-ivory-50">Notifications</h1>
-          <p className="text-sm text-ivory-500">
+          <h1 className="font-display text-2xl text-charcoal">Notifications</h1>
+          <p className="text-sm text-stone">
             {unreadCount > 0 ? `${unreadCount} unread` : 'You are all caught up'}
           </p>
         </div>
         <div className="flex items-center gap-3">
           {unreadCount > 0 && (
-            <button type="button" onClick={() => void markAllRead()} className="text-sm text-gold-400 hover:text-gold-300">
+            <button type="button" onClick={() => void markAllRead()} className="text-sm text-clay hover:text-clay">
               Mark all read
             </button>
           )}
-          <Link to={ROUTES.NOTIFICATION_PREFERENCES} className="text-sm text-ivory-400 hover:text-gold-300">
+          <Link to={ROUTES.NOTIFICATION_PREFERENCES} className="text-sm text-stone hover:text-clay">
             ⚙ Preferences
           </Link>
         </div>
@@ -100,8 +100,8 @@ export function NotificationsPage() {
             className={cn(
               'rounded-full px-3 py-1 text-xs font-medium transition',
               category === option.value
-                ? 'bg-gold-500 text-obsidian-950'
-                : 'bg-obsidian-800 text-ivory-300 hover:bg-obsidian-700',
+                ? 'bg-charcoal text-ivory'
+                : 'bg-linen text-stone hover:bg-sand',
             )}
           >
             {option.label}
@@ -112,19 +112,19 @@ export function NotificationsPage() {
           onClick={() => setArchivedView((prev) => !prev)}
           className={cn(
             'ml-auto rounded-full px-3 py-1 text-xs font-medium transition',
-            archivedView ? 'bg-obsidian-600 text-ivory-100' : 'bg-obsidian-800 text-ivory-400 hover:bg-obsidian-700',
+            archivedView ? 'bg-beige text-charcoal' : 'bg-linen text-stone hover:bg-sand',
           )}
         >
           {archivedView ? 'Viewing archived' : 'View archived'}
         </button>
       </div>
 
-      {error && <p className="mb-3 text-sm text-red-400">{error}</p>}
+      {error && <p className="mb-3 text-sm text-terracotta">{error}</p>}
 
       {(isLoading || isSearching) && list.length === 0 ? (
         <Spinner label="Loading notifications…" />
       ) : list.length === 0 ? (
-        <p className="py-10 text-center text-sm text-ivory-500">
+        <p className="py-10 text-center text-sm text-stone">
           {searchResults ? 'No notifications match your search.' : 'Nothing here yet.'}
         </p>
       ) : (
@@ -145,7 +145,7 @@ export function NotificationsPage() {
         <button
           type="button"
           onClick={loadOlder}
-          className="mx-auto mt-4 block text-xs text-ivory-500 hover:text-gold-300"
+          className="mx-auto mt-4 block text-xs text-stone hover:text-clay"
         >
           Load older notifications
         </button>

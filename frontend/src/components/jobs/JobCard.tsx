@@ -15,10 +15,10 @@ export function JobCard({ job }: JobCardProps) {
     <Card className="flex flex-col gap-3">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <Link to={ROUTES.JOB_DETAIL(job.id)} className="font-display text-lg text-ivory-50 hover:text-gold-300">
+          <Link to={ROUTES.JOB_DETAIL(job.id)} className="font-display text-lg text-charcoal hover:text-clay">
             {job.title}
           </Link>
-          <p className="text-xs text-ivory-500">
+          <p className="text-xs text-stone">
             {job.companyName ?? 'Independent studio'} · {job.category}
             {job.location?.city ? ` · ${job.location.city}` : ''}
             {job.location?.remote ? ' · Remote' : ''}
@@ -37,8 +37,8 @@ export function JobCard({ job }: JobCardProps) {
         </div>
       )}
 
-      <div className="flex items-center justify-between border-t border-obsidian-600/60 pt-3">
-        <span className="text-xs text-ivory-500">{job.applicationsCount} applicant(s)</span>
+      <div className="flex items-center justify-between border-t border-beige/60 pt-3">
+        <span className="text-xs text-stone">{job.applicationsCount} applicant(s)</span>
         <EngagementButton
           active={job.bookmarkedByMe}
           count={job.bookmarksCount}

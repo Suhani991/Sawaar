@@ -44,8 +44,8 @@ export function LoginPage() {
   return (
     <section className="flex min-h-screen items-center justify-center px-4">
       <Card className="w-full max-w-md">
-        <h1 className="font-display text-2xl font-semibold text-gold-400">Welcome back</h1>
-        <p className="mt-1 text-sm text-ivory-400">Sign in to your SAWAAR account.</p>
+        <h1 className="font-display text-2xl font-semibold text-clay">Welcome back</h1>
+        <p className="mt-1 text-sm text-stone">Sign in to your SAWAAR account.</p>
 
         <form className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
           <Input
@@ -63,16 +63,16 @@ export function LoginPage() {
             {...register('password')}
           />
 
-          {formError && <p className="text-sm text-red-400">{formError}</p>}
+          {formError && <p className="text-sm text-terracotta">{formError}</p>}
 
           <Button type="submit" isLoading={isSubmitting} className="mt-2 w-full">
             Sign in
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-ivory-400">
+        <p className="mt-6 text-center text-sm text-stone">
           Don&apos;t have an account?{' '}
-          <Link to={ROUTES.REGISTER} className="text-gold-400 hover:text-gold-300">
+          <Link to={ROUTES.REGISTER} className="text-clay hover:text-clay">
             Create one
           </Link>
         </p>

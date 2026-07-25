@@ -22,7 +22,7 @@ export function CommunityAnalyticsSection({ data }: { data: CommunityAnalytics }
       </div>
 
       <Card>
-        <h2 className="font-display text-lg text-gold-400">Community Growth</h2>
+        <h2 className="font-display text-lg text-clay">Community Growth</h2>
         <div className="mt-4">
           <ActivityLineChart
             data={data.growthByWeek.map((point) => ({
@@ -35,14 +35,14 @@ export function CommunityAnalyticsSection({ data }: { data: CommunityAnalytics }
       </Card>
 
       <Card>
-        <h2 className="font-display text-lg text-gold-400">Trending Posts</h2>
+        <h2 className="font-display text-lg text-clay">Trending Posts</h2>
         {data.trendingPosts.length === 0 ? (
-          <p className="mt-2 text-sm text-ivory-500">Nothing trending yet.</p>
+          <p className="mt-2 text-sm text-stone">Nothing trending yet.</p>
         ) : (
           <ul className="mt-3 flex flex-col gap-2">
             {data.trendingPosts.map((post) => (
               <li key={post.postId} className="flex items-center justify-between gap-3 text-sm">
-                <span className="truncate text-ivory-200">{post.text ?? `A ${post.postType.replace(/_/g, ' ')} post`}</span>
+                <span className="truncate text-charcoal">{post.text ?? `A ${post.postType.replace(/_/g, ' ')} post`}</span>
                 <Badge tone="gold">{Math.round(post.trendingScore)}</Badge>
               </li>
             ))}
@@ -51,9 +51,9 @@ export function CommunityAnalyticsSection({ data }: { data: CommunityAnalytics }
       </Card>
 
       <Card>
-        <h2 className="font-display text-lg text-gold-400">Most Active Designers</h2>
+        <h2 className="font-display text-lg text-clay">Most Active Designers</h2>
         {data.mostActiveDesigners.length === 0 ? (
-          <p className="mt-2 text-sm text-ivory-500">No standout activity yet.</p>
+          <p className="mt-2 text-sm text-stone">No standout activity yet.</p>
         ) : (
           <ul className="mt-3 flex flex-wrap gap-2">
             {data.mostActiveDesigners.map(({ designer }) => (
@@ -73,37 +73,37 @@ export function CommunityAnalyticsSection({ data }: { data: CommunityAnalytics }
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Popular Categories</h2>
+          <h2 className="font-display text-lg text-clay">Popular Categories</h2>
           <div className="mt-4">
             <RankedBarChart data={data.popularCategories} />
           </div>
         </Card>
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Popular Skills</h2>
+          <h2 className="font-display text-lg text-clay">Popular Skills</h2>
           <div className="mt-4">
             <RankedBarChart data={data.popularSkills} />
           </div>
         </Card>
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Trending Colors</h2>
+          <h2 className="font-display text-lg text-clay">Trending Colors</h2>
           <div className="mt-4">
             <RankedBarChart data={data.trendingColors} />
           </div>
         </Card>
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Trending Fabrics</h2>
+          <h2 className="font-display text-lg text-clay">Trending Fabrics</h2>
           <div className="mt-4">
             <RankedBarChart data={data.trendingFabrics} />
           </div>
         </Card>
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Trending Styles</h2>
+          <h2 className="font-display text-lg text-clay">Trending Styles</h2>
           <div className="mt-4">
             <RankedBarChart data={data.trendingStyles} />
           </div>
         </Card>
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Most Used AI Tags</h2>
+          <h2 className="font-display text-lg text-clay">Most Used AI Tags</h2>
           <div className="mt-4">
             <RankedBarChart data={data.topAiTags} />
           </div>

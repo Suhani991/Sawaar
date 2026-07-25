@@ -17,8 +17,8 @@ interface GlobalSearchOverviewProps {
 function SectionHeader({ title, onSeeAll }: { title: string; onSeeAll: () => void }) {
   return (
     <div className="mb-3 flex items-center justify-between">
-      <h2 className="font-display text-lg text-ivory-50">{title}</h2>
-      <button type="button" onClick={onSeeAll} className="text-xs text-gold-400 hover:text-gold-300">
+      <h2 className="font-display text-lg text-charcoal">{title}</h2>
+      <button type="button" onClick={onSeeAll} className="text-xs text-clay hover:text-clay">
         See all →
       </button>
     </div>
@@ -45,13 +45,13 @@ export function GlobalSearchOverview({ q, onSeeAll }: GlobalSearchOverviewProps)
   }, [q]);
 
   if (!q.trim()) {
-    return <p className="text-sm text-ivory-500">Type something above to search across SAWAAR.</p>;
+    return <p className="text-sm text-stone">Type something above to search across SAWAAR.</p>;
   }
   if (isLoading) {
     return <Spinner label="Searching…" />;
   }
   if (error) {
-    return <p className="text-sm text-red-400">{error}</p>;
+    return <p className="text-sm text-terracotta">{error}</p>;
   }
   if (!result) {
     return null;
@@ -67,12 +67,12 @@ export function GlobalSearchOverview({ q, onSeeAll }: GlobalSearchOverviewProps)
   return (
     <div className="space-y-10">
       {result.matchedTerms.length > 0 && (
-        <p className="text-xs text-ivory-500">
+        <p className="text-xs text-stone">
           Matched: {result.matchedTerms.map((m) => `${m.term} (${m.field})`).join(', ')}
         </p>
       )}
 
-      {nothingFound && <p className="text-sm text-ivory-500">No results across any category.</p>}
+      {nothingFound && <p className="text-sm text-stone">No results across any category.</p>}
 
       {result.designers.length > 0 && (
         <section>

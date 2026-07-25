@@ -17,13 +17,13 @@ const PRIORITY_TONE: Record<InterviewPriority, 'success' | 'gold' | 'neutral'> =
 function ProgressBar({ value, label }: { value: number; label: string }) {
   return (
     <div>
-      <div className="flex items-center justify-between text-xs text-ivory-500">
+      <div className="flex items-center justify-between text-xs text-stone">
         <span>{label}</span>
         <span>{value}/100</span>
       </div>
-      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-obsidian-700">
+      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-sand">
         <div
-          className="h-full rounded-full bg-gold-500"
+          className="h-full rounded-full bg-charcoal"
           style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
         />
       </div>
@@ -39,7 +39,7 @@ export function CandidateCard({ recommendation }: CandidateCardProps) {
       {topProject?.thumbnailUrl && (
         <Link
           to={ROUTES.PORTFOLIO_DETAIL(topProject.id)}
-          className="block h-32 w-full shrink-0 overflow-hidden rounded-xl bg-obsidian-700 sm:h-auto sm:w-32"
+          className="block h-32 w-full shrink-0 overflow-hidden rounded-xl bg-sand sm:h-auto sm:w-32"
         >
           <img
             src={topProject.thumbnailUrl}
@@ -54,11 +54,11 @@ export function CandidateCard({ recommendation }: CandidateCardProps) {
           <div>
             <div className="flex items-center gap-2">
               {recommendation.rank !== null && (
-                <span className="text-xs text-ivory-600">#{recommendation.rank}</span>
+                <span className="text-xs text-stone">#{recommendation.rank}</span>
               )}
               <Link
                 to={ROUTES.PROFILE_BY_USERNAME(designer.username)}
-                className="font-display text-lg text-ivory-50 hover:text-gold-400"
+                className="font-display text-lg text-charcoal hover:text-clay"
               >
                 {designer.displayName}
               </Link>
@@ -66,19 +66,19 @@ export function CandidateCard({ recommendation }: CandidateCardProps) {
                 {recommendation.interviewPriority} priority
               </Badge>
             </div>
-            {designer.headline && <p className="text-xs text-ivory-500">{designer.headline}</p>}
+            {designer.headline && <p className="text-xs text-stone">{designer.headline}</p>}
           </div>
 
           <div className="text-right">
-            <p className="font-display text-2xl text-gold-400">{recommendation.score}%</p>
-            <p className="text-xs text-ivory-600">{recommendation.confidence}% confidence</p>
+            <p className="font-display text-2xl text-clay">{recommendation.score}%</p>
+            <p className="text-xs text-stone">{recommendation.confidence}% confidence</p>
           </div>
         </div>
 
-        <p className="mt-3 text-sm text-ivory-200">{recommendation.summary}</p>
+        <p className="mt-3 text-sm text-charcoal">{recommendation.summary}</p>
 
         {recommendation.reasons.length > 0 && (
-          <ul className="mt-2 list-disc space-y-0.5 pl-4 text-xs text-ivory-400">
+          <ul className="mt-2 list-disc space-y-0.5 pl-4 text-xs text-stone">
             {recommendation.reasons.map((reason) => (
               <li key={reason}>{reason}</li>
             ))}
@@ -102,7 +102,7 @@ export function CandidateCard({ recommendation }: CandidateCardProps) {
 
         {recommendation.missingSkills.length > 0 && (
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-ivory-600">Missing</span>
+            <span className="text-xs text-stone">Missing</span>
             {recommendation.missingSkills.map((skill) => (
               <Badge key={skill} tone="danger">
                 {skill}

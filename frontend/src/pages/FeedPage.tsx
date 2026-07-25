@@ -100,11 +100,11 @@ export function FeedPage() {
   return (
     <section className="mx-auto max-w-2xl px-4 py-10">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-display text-2xl font-semibold text-gold-400">Community Feed</h1>
+        <h1 className="font-display text-2xl font-semibold text-clay">Community Feed</h1>
         {canCreatePost && <Button onClick={() => setShowComposer(true)}>New Post</Button>}
       </div>
 
-      <div className="mb-6 flex flex-wrap gap-2 border-b border-obsidian-600/60 pb-3">
+      <div className="mb-6 flex flex-wrap gap-2 border-b border-beige/60 pb-3">
         {TABS.filter((t) => !t.requiresAuth || isAuthenticated).map((t) => (
           <button
             key={t.key}
@@ -112,8 +112,8 @@ export function FeedPage() {
             onClick={() => setTab(t.key)}
             className={
               tab === t.key
-                ? 'rounded-full bg-gold-500/15 px-3 py-1.5 text-sm font-medium text-gold-300 ring-1 ring-inset ring-gold-500/30'
-                : 'rounded-full px-3 py-1.5 text-sm text-ivory-300 hover:text-gold-300'
+                ? 'rounded-full bg-rose-400/15 px-3 py-1.5 text-sm font-medium text-clay ring-1 ring-inset ring-clay/30'
+                : 'rounded-full px-3 py-1.5 text-sm text-stone hover:text-clay'
             }
           >
             {t.label}
@@ -124,9 +124,9 @@ export function FeedPage() {
       {isLoading ? (
         <Spinner label="Loading the feed…" />
       ) : error ? (
-        <p className="text-sm text-red-400">{error}</p>
+        <p className="text-sm text-terracotta">{error}</p>
       ) : posts.length === 0 ? (
-        <p className="text-sm text-ivory-500">Nothing here yet.</p>
+        <p className="text-sm text-stone">Nothing here yet.</p>
       ) : (
         <div className="flex flex-col gap-6">
           {posts.map((post) => (

@@ -56,18 +56,18 @@ export function PostResults({ initialQuery }: PostResultsProps) {
         {isLoading ? (
           <Spinner label="Searching posts…" />
         ) : error ? (
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-sm text-terracotta">{error}</p>
         ) : !q.trim() ? (
-          <p className="text-sm text-ivory-500">Type something to search feed posts.</p>
+          <p className="text-sm text-stone">Type something to search feed posts.</p>
         ) : items.length === 0 ? (
-          <p className="text-sm text-ivory-500">No posts match your search.</p>
+          <p className="text-sm text-stone">No posts match your search.</p>
         ) : (
           items.map((post) => <PostCard key={post.id} post={post} />)
         )}
       </div>
 
       {hasMore && (
-        <button type="button" onClick={loadMore} className="mx-auto mt-6 block text-xs text-ivory-500 hover:text-gold-300">
+        <button type="button" onClick={loadMore} className="mx-auto mt-6 block text-xs text-stone hover:text-clay">
           Load more posts
         </button>
       )}

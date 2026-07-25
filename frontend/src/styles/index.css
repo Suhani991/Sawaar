@@ -1,76 +1,218 @@
 @import 'tailwindcss';
 
 /**
- * SAWAAR design system — "Dark Luxury": near-black obsidian surfaces, a
- * restrained antique-gold accent (never a full-saturation "bling" gold),
- * and glassmorphism (translucent, blurred panels) for elevated surfaces.
- * The whole app is dark by design, not a dark *mode* toggle — see
- * docs/ARCHITECTURE.md § 11.3 for component-tier conventions this theme
- * feeds into (components/ui primitives consume these tokens exclusively).
+ * SAWAAR design system — "Atelier": Quiet Luxury Editorial.
+ *
+ * Warm ivory paper, charcoal ink, one sparing dusty-rose accent, and lots of
+ * whitespace. The look descends from luxury fashion editorial (Vogue, COS,
+ * Aesop, Jacquemus) rather than SaaS dashboards — hierarchy comes from type,
+ * scale and air, not from boxes, borders, glass or gradients.
+ *
+ * Token contract (components/ui primitives consume these EXCLUSIVELY):
+ *   Surfaces  ivory / sand / linen        (light warm paper scale)
+ *   Ink       charcoal / stone            (primary / secondary text)
+ *   Line      beige                       (hairline borders + dividers)
+ *   Accent    rose-* (fills) / clay (text, AA on ivory) — dusty rose
+ *   Support   olive-*                     (secondary botanical accent)
+ *   Semantic  sage / honey / terracotta   (success / warning / error, muted)
+ *
+ * See docs/DESIGN-SYSTEM.md for the full token + component reference.
  */
 @theme {
-  --font-sans:
-    'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display:
-    'Playfair Display', ui-serif, Georgia, serif;
+  /* ---- Type ---- */
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Cormorant Garamond', ui-serif, Georgia, 'Times New Roman', serif;
 
-  /* Obsidian — the near-black surface scale */
-  --color-obsidian-950: #08080a;
-  --color-obsidian-900: #0d0d10;
-  --color-obsidian-800: #141417;
-  --color-obsidian-700: #1c1c20;
-  --color-obsidian-600: #26262b;
-  --color-obsidian-500: #333338;
+  /* Kept aliased so existing `font-sans` / `font-display` utilities resolve. */
+  --font-sans: var(--font-body);
 
-  /* Gold — restrained antique gold, not a bright/saturated "trophy" gold */
-  --color-gold-200: #f0e2b6;
-  --color-gold-300: #e3cd8f;
-  --color-gold-400: #d4b96e;
-  --color-gold-500: #c9a961;
-  --color-gold-600: #ab8a49;
-  --color-gold-700: #8a6f3a;
+  /* ---- Surfaces — warm paper scale (light) ---- */
+  --color-ivory: #f8f5f0; /* primary background — warm ivory */
+  --color-sand: #efe7dc; /* secondary background — soft sand */
+  --color-linen: #fcfaf6; /* raised card surface — near-white warm linen */
 
-  /* Warm off-white text, not pure white — softer against obsidian */
-  --color-ivory-50: #f7f4ee;
-  --color-ivory-200: #e8e3d8;
-  --color-ivory-400: #b8b2a4;
-  --color-ivory-600: #7e7869;
+  /* ---- Ink — text scale ---- */
+  --color-charcoal: #2d2d2d; /* primary text (soft black) */
+  --color-stone: #6f6f6f; /* secondary / muted text */
+
+  /* ---- Line — hairline borders + dividers ---- */
+  --color-beige: #ded7cc;
+
+  /* ---- Accent — dusty rose ---- */
+  --color-rose-200: #ebd8d8;
+  --color-rose-300: #dcc0c0;
+  --color-rose-400: #cfa5a5; /* primary accent (spec) */
+  --color-rose-500: #b98a8a;
+  --color-rose-600: #9e6e6e;
+  --color-clay: #9c5f57; /* deep rose for accent TEXT — meets WCAG AA on ivory */
+
+  /* ---- Support — muted olive (botanical secondary accent) ---- */
+  --color-olive-300: #b9be9f;
+  --color-olive-400: #a3aa8c;
+  --color-olive-500: #8c9473; /* secondary accent (spec) */
+  --color-olive-600: #6e7659;
+
+  /* ---- Semantic — muted, editorial ---- */
+  --color-sage: #5f7355; /* success */
+  --color-honey: #9a7a33; /* warning — muted gold */
+  --color-terracotta: #a24f38; /* error — muted terracotta */
+
+  /* ---- Motion — 200–300ms, ease-out only ---- */
+  --ease-editorial: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --animate-fade-in: fade-in 240ms var(--ease-editorial) both;
+  --animate-scale-in: scale-in 220ms var(--ease-editorial) both;
+  --animate-slide-up: slide-up 260ms var(--ease-editorial) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 html,
 body,
 #root {
   height: 100%;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  @apply bg-obsidian-950 text-ivory-50 antialiased;
+  @apply bg-ivory text-charcoal antialiased;
+  font-family: var(--font-body);
+  /* A whisper of warmth in the corners — paper, never a "gradient". */
   background-image:
-    radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--color-gold-700) 10%, transparent), transparent 40%),
-    radial-gradient(circle at 85% 100%, color-mix(in srgb, var(--color-gold-700) 6%, transparent), transparent 45%);
+    radial-gradient(circle at 12% -5%, color-mix(in srgb, var(--color-sand) 55%, transparent), transparent 42%),
+    radial-gradient(circle at 92% 108%, color-mix(in srgb, var(--color-rose-200) 22%, transparent), transparent 46%);
   background-attachment: fixed;
 }
 
+/* Serif headings by default — editorial voice out of the box. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
 /**
- * Glassmorphism primitive — a translucent, blurred panel over the obsidian
- * background. Composed with Tailwind utilities in components rather than
- * inlined everywhere, so the "glass" look stays consistent across the app.
+ * Surface primitive — the solid warm card that replaces the retired
+ * glassmorphism panel. Hairline beige border + whisper shadow, never glass.
+ * `.glass-panel` is kept as a deprecated alias so any straggler resolves to
+ * the new look during migration; prefer `.surface` in new code.
  */
+.surface,
 .glass-panel {
-  background: color-mix(in srgb, var(--color-obsidian-700) 55%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid color-mix(in srgb, var(--color-gold-400) 12%, transparent);
+  background-color: var(--color-linen);
+  border: 1px solid var(--color-beige);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-charcoal) 4%, transparent);
+}
+
+.surface-sunken {
+  background-color: var(--color-sand);
+  border: 1px solid var(--color-beige);
+}
+
+/**
+ * Soft hover elevation — a whisper lift for interactive cards (portfolio,
+ * feed, job). 200–300ms ease-out, never bounce. Compose on clickable surfaces.
+ */
+.hover-lift {
+  transition:
+    transform 240ms var(--ease-editorial),
+    box-shadow 240ms var(--ease-editorial),
+    border-color 240ms var(--ease-editorial);
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--color-charcoal) 18%, transparent);
+}
+
+/* Image-zoom container — pair with a child <img> to zoom gently on hover. */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 300ms var(--ease-editorial);
+}
+.img-zoom:hover img {
+  transform: scale(1.04);
+}
+
+/* Small tracked uppercase label — the editorial "eyebrow". */
+.text-eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-stone);
+}
+
+/* Thin decorative divider — a fashion-plate hairline. */
+.hairline {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--color-beige) 90%, transparent),
+    transparent
+  );
+}
+
+/* Global visible focus — accessibility, in the accent voice. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--color-gold-500) 35%, transparent);
-  color: var(--color-ivory-50);
+  background: color-mix(in srgb, var(--color-rose-400) 45%, transparent);
+  color: var(--color-charcoal);
 }
 
-/* Thin, gold-tinted scrollbar — keeps the luxury feel on scrollable panels */
+/* Thin, warm scrollbar — keeps the editorial calm on scrollable panels. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-gold-700) transparent;
+  scrollbar-color: var(--color-beige) transparent;
+}
+
+/* Respect users who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

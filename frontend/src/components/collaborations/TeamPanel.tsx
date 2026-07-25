@@ -44,13 +44,13 @@ export function TeamPanel({ collaborationId, canManage, currentUserId }: TeamPan
 
   return (
     <div>
-      {error && <p className="mb-3 text-sm text-red-400">{error}</p>}
+      {error && <p className="mb-3 text-sm text-terracotta">{error}</p>}
       <ul className="flex flex-col gap-2">
         {members.map((member) => (
-          <li key={member.id} className="flex items-center justify-between rounded-lg bg-obsidian-800/50 px-3 py-2">
+          <li key={member.id} className="flex items-center justify-between rounded-lg bg-linen/50 px-3 py-2">
             <div>
-              <span className="text-sm text-ivory-100">{member.designer.displayName}</span>
-              <span className="ml-2 text-xs text-ivory-500">@{member.designer.username}</span>
+              <span className="text-sm text-charcoal">{member.designer.displayName}</span>
+              <span className="ml-2 text-xs text-stone">@{member.designer.username}</span>
             </div>
             <div className="flex items-center gap-2">
               <Badge tone="gold">{member.customRoleLabel ?? COLLABORATION_ROLE_LABELS[member.role]}</Badge>
@@ -59,7 +59,7 @@ export function TeamPanel({ collaborationId, canManage, currentUserId }: TeamPan
                   type="button"
                   onClick={() => handleRemove(member.id)}
                   disabled={removingId === member.id}
-                  className="text-xs text-ivory-500 hover:text-red-400"
+                  className="text-xs text-stone hover:text-terracotta"
                 >
                   Remove
                 </button>

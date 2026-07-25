@@ -29,26 +29,26 @@ export function NotificationCard({ notification, onMarkRead, onArchive, onDelete
     <div
       className={cn(
         'group flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition',
-        notification.isRead ? 'hover:bg-obsidian-800/60' : 'bg-gold-500/5 hover:bg-gold-500/10',
+        notification.isRead ? 'hover:bg-linen/60' : 'bg-rose-400/5 hover:bg-rose-400/10',
       )}
     >
       <div className="relative shrink-0">
         <NotificationCategoryIcon category={notification.category} />
         {!notification.isRead && (
-          <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-gold-400 ring-2 ring-obsidian-900" />
+          <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-rose-400 ring-2 ring-ivory" />
         )}
       </div>
 
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <span className="truncate text-sm font-medium text-ivory-100">{notification.title}</span>
+          <span className="truncate text-sm font-medium text-charcoal">{notification.title}</span>
           <PriorityDot priority={notification.priority} />
         </div>
-        <p className="mt-0.5 line-clamp-2 text-xs text-ivory-400">{notification.body}</p>
+        <p className="mt-0.5 line-clamp-2 text-xs text-stone">{notification.body}</p>
         <div className="mt-1 flex items-center gap-2">
-          <span className="text-[11px] text-ivory-600">{formatRelativeTime(notification.lastEventAt)}</span>
+          <span className="text-[11px] text-stone">{formatRelativeTime(notification.lastEventAt)}</span>
           {notification.count > 1 && (
-            <span className="rounded-full bg-obsidian-700 px-1.5 py-0.5 text-[10px] font-medium text-ivory-400">
+            <span className="rounded-full bg-sand px-1.5 py-0.5 text-[10px] font-medium text-stone">
               ×{notification.count}
             </span>
           )}
@@ -65,7 +65,7 @@ export function NotificationCard({ notification, onMarkRead, onArchive, onDelete
                 e.stopPropagation();
                 onMarkRead(notification.id);
               }}
-              className="rounded-md px-1.5 py-1 text-xs text-ivory-500 hover:text-gold-300"
+              className="rounded-md px-1.5 py-1 text-xs text-stone hover:text-clay"
               title="Mark as read"
             >
               ✓
@@ -78,7 +78,7 @@ export function NotificationCard({ notification, onMarkRead, onArchive, onDelete
               e.stopPropagation();
               onArchive(notification.id);
             }}
-            className="rounded-md px-1.5 py-1 text-xs text-ivory-500 hover:text-gold-300"
+            className="rounded-md px-1.5 py-1 text-xs text-stone hover:text-clay"
             title="Archive"
           >
             🗄
@@ -90,7 +90,7 @@ export function NotificationCard({ notification, onMarkRead, onArchive, onDelete
               e.stopPropagation();
               onDelete(notification.id);
             }}
-            className="rounded-md px-1.5 py-1 text-xs text-ivory-500 hover:text-red-400"
+            className="rounded-md px-1.5 py-1 text-xs text-stone hover:text-terracotta"
             title="Delete"
           >
             ✕

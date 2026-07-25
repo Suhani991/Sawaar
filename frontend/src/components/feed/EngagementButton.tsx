@@ -57,7 +57,7 @@ export function EngagementButton({
       aria-label={label}
       className={cn(
         'inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors disabled:opacity-60',
-        isActive ? 'text-gold-400' : 'text-ivory-300 hover:text-gold-300',
+        isActive ? 'text-clay' : 'text-stone hover:text-clay',
       )}
     >
       <span aria-hidden="true">{isActive ? activeGlyph : inactiveGlyph}</span>

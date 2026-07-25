@@ -50,11 +50,11 @@ export function GlobalSearchBar() {
           if (e.key === 'Enter') goToFullResults();
         }}
         placeholder="Search designers, jobs, portfolios…"
-        className="w-full rounded-full border border-obsidian-600 bg-obsidian-800/80 px-4 py-1.5 text-sm text-ivory-50 placeholder:text-ivory-600 focus:border-gold-500 focus:outline-none"
+        className="w-full rounded-full border border-beige bg-linen/80 px-4 py-1.5 text-sm text-charcoal placeholder:text-stone focus:border-clay focus:outline-none"
       />
 
       {open && query.trim().length >= 2 && (
-        <div className="glass-panel absolute left-0 top-10 z-20 max-h-[28rem] w-96 overflow-y-auto rounded-2xl p-2 shadow-xl">
+        <div className="surface absolute left-0 top-10 z-20 max-h-[28rem] w-96 overflow-y-auto rounded-2xl p-2 shadow-xl">
           {isLoading && !results ? (
             <div className="py-6">
               <Spinner label="Searching…" />
@@ -68,7 +68,7 @@ export function GlobalSearchBar() {
                       key={s.text}
                       type="button"
                       onClick={() => goToFullResults(s.text)}
-                      className="rounded-full bg-obsidian-700 px-2.5 py-1 text-xs text-ivory-300 hover:bg-obsidian-600"
+                      className="rounded-full bg-sand px-2.5 py-1 text-xs text-stone hover:bg-beige"
                     >
                       {s.text}
                     </button>
@@ -77,18 +77,18 @@ export function GlobalSearchBar() {
               )}
 
               {results?.matchedTerms && results.matchedTerms.length > 0 && (
-                <p className="px-2 pb-1 text-[11px] text-ivory-600">
+                <p className="px-2 pb-1 text-[11px] text-stone">
                   Matched: {results.matchedTerms.map((m) => m.term).join(', ')}
                 </p>
               )}
 
               {!hasResults ? (
-                <p className="px-2 py-6 text-center text-xs text-ivory-500">No results yet.</p>
+                <p className="px-2 py-6 text-center text-xs text-stone">No results yet.</p>
               ) : (
                 <div className="space-y-2">
                   {results!.designers.length > 0 && (
                     <section>
-                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-ivory-600">Designers</p>
+                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-stone">Designers</p>
                       {results!.designers.map((d) => (
                         <SearchResultRow
                           key={d.userId}
@@ -103,7 +103,7 @@ export function GlobalSearchBar() {
                   )}
                   {results!.portfolios.length > 0 && (
                     <section>
-                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-ivory-600">Portfolios</p>
+                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-stone">Portfolios</p>
                       {results!.portfolios.map((p) => (
                         <SearchResultRow
                           key={p.id}
@@ -118,7 +118,7 @@ export function GlobalSearchBar() {
                   )}
                   {results!.jobs.length > 0 && (
                     <section>
-                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-ivory-600">Jobs</p>
+                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-stone">Jobs</p>
                       {results!.jobs.map((j) => (
                         <SearchResultRow
                           key={j.id}
@@ -133,7 +133,7 @@ export function GlobalSearchBar() {
                   )}
                   {results!.collaborations.length > 0 && (
                     <section>
-                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-ivory-600">Collaborations</p>
+                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-stone">Collaborations</p>
                       {results!.collaborations.map((c) => (
                         <SearchResultRow
                           key={c.id}
@@ -148,7 +148,7 @@ export function GlobalSearchBar() {
                   )}
                   {results!.posts.length > 0 && (
                     <section>
-                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-ivory-600">Feed posts</p>
+                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-stone">Feed posts</p>
                       {results!.posts.map((post) => (
                         <SearchResultRow
                           key={post.id}
@@ -167,7 +167,7 @@ export function GlobalSearchBar() {
               <button
                 type="button"
                 onClick={() => goToFullResults()}
-                className="mt-1 block w-full rounded-lg px-2 py-2 text-center text-xs text-gold-400 hover:bg-obsidian-800 hover:text-gold-300"
+                className="mt-1 block w-full rounded-lg px-2 py-2 text-center text-xs text-clay hover:bg-linen hover:text-clay"
               >
                 View all results for &quot;{query}&quot;
               </button>

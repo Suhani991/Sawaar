@@ -50,16 +50,16 @@ export function MyInvitationsPage() {
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-gold-400">My Invitations</h1>
-      <p className="mt-1 text-sm text-ivory-400">Pending invitations to join a collaboration.</p>
+      <h1 className="font-display text-2xl font-semibold text-clay">My Invitations</h1>
+      <p className="mt-1 text-sm text-stone">Pending invitations to join a collaboration.</p>
 
       <div className="mt-6">
         {isLoading ? (
           <Spinner label="Loading invitations…" />
         ) : error ? (
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-sm text-terracotta">{error}</p>
         ) : invitations.length === 0 ? (
-          <p className="text-sm text-ivory-500">No pending invitations.</p>
+          <p className="text-sm text-stone">No pending invitations.</p>
         ) : (
           <div className="flex flex-col gap-3">
             {invitations.map((invitation) => (
@@ -67,17 +67,17 @@ export function MyInvitationsPage() {
                 <div>
                   <Link
                     to={ROUTES.COLLABORATION_DETAIL(invitation.collaborationId)}
-                    className="font-display text-base text-ivory-50 hover:text-gold-300"
+                    className="font-display text-base text-charcoal hover:text-clay"
                   >
                     {invitation.collaborationTitle}
                   </Link>
-                  <p className="mt-1 text-xs text-ivory-500">
+                  <p className="mt-1 text-xs text-stone">
                     Invited as{' '}
                     <Badge tone="gold">
                       {invitation.customRoleLabel ?? COLLABORATION_ROLE_LABELS[invitation.role]}
                     </Badge>
                   </p>
-                  {invitation.message && <p className="mt-1 text-sm text-ivory-300">{invitation.message}</p>}
+                  {invitation.message && <p className="mt-1 text-sm text-stone">{invitation.message}</p>}
                 </div>
                 <div className="flex gap-2">
                   <Button

@@ -47,7 +47,7 @@ export function TrendScoreMeter({ score, confidence, band }: TrendScoreMeterProp
             cy={SIZE / 2}
             r={RADIUS}
             fill="none"
-            stroke="var(--color-gold-700)"
+            stroke="var(--color-clay)"
             strokeOpacity={0.25}
             strokeWidth={STROKE}
           />
@@ -56,7 +56,7 @@ export function TrendScoreMeter({ score, confidence, band }: TrendScoreMeterProp
             cy={SIZE / 2}
             r={RADIUS}
             fill="none"
-            stroke="var(--color-gold-500)"
+            stroke="var(--color-rose-400)"
             strokeWidth={STROKE}
             strokeLinecap="round"
             strokeDasharray={CIRCUMFERENCE}
@@ -67,15 +67,15 @@ export function TrendScoreMeter({ score, confidence, band }: TrendScoreMeterProp
 
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           {/* Hero figure: sans, ≥48px, proportional figures. */}
-          <span className="font-sans text-5xl font-semibold leading-none text-ivory-50">
+          <span className="font-sans text-5xl font-semibold leading-none text-charcoal">
             {clamped}
           </span>
-          <span className="mt-1 text-xs text-ivory-600">out of 100</span>
+          <span className="mt-1 text-xs text-stone">out of 100</span>
         </div>
       </div>
 
-      <p className="mt-4 text-sm font-medium text-ivory-200">{BAND_LABEL[band]}</p>
-      <p className="text-xs text-ivory-600">{confidence}% confidence</p>
+      <p className="mt-4 text-sm font-medium text-charcoal">{BAND_LABEL[band]}</p>
+      <p className="text-xs text-stone">{confidence}% confidence</p>
     </div>
   );
 }

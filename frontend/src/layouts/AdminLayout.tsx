@@ -22,9 +22,9 @@ export function AdminLayout() {
 
   return (
     <div className="flex min-h-screen">
-      <aside className="glass-panel flex w-56 shrink-0 flex-col gap-1 border-r border-gold-400/10 p-4">
-        <Link to={ROUTES.HOME} className="mb-4 font-display text-lg font-semibold text-gold-400">
-          SAWAAR Admin
+      <aside className="flex w-56 shrink-0 flex-col gap-1 border-r border-beige bg-sand p-4">
+        <Link to={ROUTES.HOME} className="mb-4 font-display text-xl font-semibold text-charcoal">
+          SAWAAR <span className="text-clay">Admin</span>
         </Link>
         {NAV_ITEMS.map((item) => (
           <NavLink
@@ -33,8 +33,8 @@ export function AdminLayout() {
             end={item.to === ROUTES.ADMIN_DASHBOARD}
             className={({ isActive }) =>
               cn(
-                'rounded-lg px-3 py-2 text-sm font-medium transition',
-                isActive ? 'bg-gold-500 text-obsidian-950' : 'text-ivory-200 hover:bg-obsidian-700',
+                'rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200',
+                isActive ? 'bg-charcoal text-ivory' : 'text-charcoal hover:bg-ivory',
               )
             }
           >
@@ -46,21 +46,21 @@ export function AdminLayout() {
             to={SUPER_ADMIN_NAV_ITEM.to}
             className={({ isActive }) =>
               cn(
-                'rounded-lg px-3 py-2 text-sm font-medium transition',
-                isActive ? 'bg-gold-500 text-obsidian-950' : 'text-ivory-200 hover:bg-obsidian-700',
+                'rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200',
+                isActive ? 'bg-charcoal text-ivory' : 'text-charcoal hover:bg-ivory',
               )
             }
           >
             {SUPER_ADMIN_NAV_ITEM.label}
           </NavLink>
         )}
-        <div className="mt-auto pt-4 text-xs text-ivory-600">
-          Signed in as <span className="text-ivory-300">{user?.name}</span>
+        <div className="mt-auto pt-4 text-xs text-stone">
+          Signed in as <span className="text-charcoal">{user?.name}</span>
           <br />
           <span className="capitalize">{user?.role?.replace('_', ' ')}</span>
         </div>
       </aside>
-      <main className="flex-1 overflow-x-hidden px-6 py-8 sm:px-8">
+      <main className="flex-1 animate-fade-in overflow-x-hidden px-6 py-8 sm:px-8">
         <Outlet />
       </main>
     </div>

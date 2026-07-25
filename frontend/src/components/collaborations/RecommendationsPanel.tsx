@@ -28,11 +28,11 @@ export function RecommendationsPanel({ collaborationId }: RecommendationsPanelPr
   }
 
   if (error) {
-    return <p className="text-sm text-red-400">{error}</p>;
+    return <p className="text-sm text-terracotta">{error}</p>;
   }
 
   if (recommendations.length === 0) {
-    return <p className="text-sm text-ivory-500">No recommended collaborators yet — add required skills to this project to get matches.</p>;
+    return <p className="text-sm text-stone">No recommended collaborators yet — add required skills to this project to get matches.</p>;
   }
 
   return (
@@ -40,10 +40,10 @@ export function RecommendationsPanel({ collaborationId }: RecommendationsPanelPr
       {recommendations.map((entry) => (
         <Card key={entry.designer.userId} className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="font-display text-base text-ivory-50">{entry.designer.displayName}</span>
+            <span className="font-display text-base text-charcoal">{entry.designer.displayName}</span>
             <Badge tone="gold">{entry.score}/100</Badge>
           </div>
-          {entry.designer.headline && <p className="text-xs text-ivory-500">{entry.designer.headline}</p>}
+          {entry.designer.headline && <p className="text-xs text-stone">{entry.designer.headline}</p>}
 
           <div className="flex flex-wrap gap-1.5">
             {entry.matchedSkills.map((skill) => (
@@ -58,7 +58,7 @@ export function RecommendationsPanel({ collaborationId }: RecommendationsPanelPr
             ))}
           </div>
 
-          <ul className="mt-1 text-xs text-ivory-400">
+          <ul className="mt-1 text-xs text-stone">
             {entry.reasons.map((reason) => (
               <li key={reason}>• {reason}</li>
             ))}

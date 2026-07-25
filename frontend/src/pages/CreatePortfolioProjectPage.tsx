@@ -60,8 +60,8 @@ export function CreatePortfolioProjectPage() {
 
   return (
     <section className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-gold-400">New Portfolio Project</h1>
-      <p className="mt-1 text-sm text-ivory-400">
+      <h1 className="font-display text-2xl font-semibold text-clay">New Portfolio Project</h1>
+      <p className="mt-1 text-sm text-stone">
         You can add images and videos right after creating the project.
       </p>
 
@@ -95,7 +95,7 @@ export function CreatePortfolioProjectPage() {
             <option value="draft">Draft — work in progress</option>
           </Select>
 
-          {formError && <p className="text-sm text-red-400">{formError}</p>}
+          {formError && <p className="text-sm text-terracotta">{formError}</p>}
 
           <Button type="submit" isLoading={isSubmitting} className="mt-2 self-start">
             Create project

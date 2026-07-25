@@ -61,11 +61,11 @@ export function GroupSettingsModal({ conversation, currentUserId, onClose, onUpd
   const memberIds = new Set(conversation.participants.map((p) => p.userId));
 
   return (
-    <div className="fixed inset-0 z-30 flex items-start justify-center overflow-y-auto bg-obsidian-950/80 px-4 py-10">
+    <div className="fixed inset-0 z-30 flex items-start justify-center overflow-y-auto bg-ivory/80 px-4 py-10">
       <Card className="w-full max-w-md">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-semibold text-gold-400">Group settings</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-ivory-400 hover:text-ivory-100">
+          <h2 className="font-display text-lg font-semibold text-clay">Group settings</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-stone hover:text-charcoal">
             ✕
           </button>
         </div>
@@ -85,22 +85,22 @@ export function GroupSettingsModal({ conversation, currentUserId, onClose, onUpd
           </div>
         )}
 
-        <h3 className="mt-5 text-xs font-medium uppercase tracking-wide text-ivory-500">
+        <h3 className="mt-5 text-xs font-medium uppercase tracking-wide text-stone">
           Members ({conversation.participants.length})
         </h3>
         <ul className="mt-2 space-y-1">
           {conversation.participants.map((participant) => (
-            <li key={participant.userId} className="flex items-center justify-between rounded-lg bg-obsidian-800/50 px-3 py-2">
-              <span className="text-sm text-ivory-100">
+            <li key={participant.userId} className="flex items-center justify-between rounded-lg bg-linen/50 px-3 py-2">
+              <span className="text-sm text-charcoal">
                 {participant.displayName}
-                {participant.userId === currentUserId && <span className="ml-1 text-xs text-ivory-500">(you)</span>}
+                {participant.userId === currentUserId && <span className="ml-1 text-xs text-stone">(you)</span>}
               </span>
               <div className="flex items-center gap-2 text-xs">
                 {isOwner && participant.userId !== currentUserId && (
                   <button
                     type="button"
                     onClick={() => run(() => conversationApi.transferOwnership(conversation.id, participant.userId))}
-                    className="text-ivory-500 hover:text-gold-300"
+                    className="text-stone hover:text-clay"
                   >
                     Make owner
                   </button>
@@ -109,7 +109,7 @@ export function GroupSettingsModal({ conversation, currentUserId, onClose, onUpd
                   <button
                     type="button"
                     onClick={() => run(() => conversationApi.removeMember(conversation.id, participant.userId))}
-                    className="text-ivory-500 hover:text-red-400"
+                    className="text-stone hover:text-terracotta"
                   >
                     Remove
                   </button>
@@ -136,18 +136,18 @@ export function GroupSettingsModal({ conversation, currentUserId, onClose, onUpd
                     type="button"
                     disabled={busy}
                     onClick={() => run(() => conversationApi.addMembers(conversation.id, [profile.userId]))}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-sm text-ivory-100 hover:bg-obsidian-800/60"
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-sm text-charcoal hover:bg-linen/60"
                   >
-                    + {profile.displayName} <span className="text-xs text-ivory-500">@{profile.username}</span>
+                    + {profile.displayName} <span className="text-xs text-stone">@{profile.username}</span>
                   </button>
                 ))}
             </div>
           </div>
         )}
 
-        {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+        {error && <p className="mt-3 text-sm text-terracotta">{error}</p>}
 
-        <div className="mt-5 flex justify-between border-t border-obsidian-600/60 pt-4">
+        <div className="mt-5 flex justify-between border-t border-beige/60 pt-4">
           <Button
             variant="secondary"
             isLoading={busy}

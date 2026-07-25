@@ -34,7 +34,7 @@ export function RecruiterAnalyticsSection({ data }: { data: RecruiterAnalytics }
 
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-lg text-gold-400">Hiring Timeline</h2>
+          <h2 className="font-display text-lg text-clay">Hiring Timeline</h2>
           <PeriodToggle value={period} onChange={setPeriod} />
         </div>
         <div className="mt-4">
@@ -52,14 +52,14 @@ export function RecruiterAnalyticsSection({ data }: { data: RecruiterAnalytics }
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Hiring Funnel</h2>
+          <h2 className="font-display text-lg text-clay">Hiring Funnel</h2>
           <div className="mt-4">
             <RankedBarChart data={funnelBars} />
           </div>
         </Card>
 
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Conversion Rates</h2>
+          <h2 className="font-display text-lg text-clay">Conversion Rates</h2>
           <div className="mt-4 flex flex-wrap justify-around gap-4">
             <ProgressRing value={data.kpis.interviewRate} label="Interview Rate" />
             <ProgressRing value={data.kpis.offerRate} label="Offer Rate" />
@@ -70,14 +70,14 @@ export function RecruiterAnalyticsSection({ data }: { data: RecruiterAnalytics }
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Most Requested Skills</h2>
+          <h2 className="font-display text-lg text-clay">Most Requested Skills</h2>
           <div className="mt-4">
             <RankedBarChart data={data.topSkills} />
           </div>
         </Card>
 
         <Card>
-          <h2 className="font-display text-lg text-gold-400">Most Requested Fashion Categories</h2>
+          <h2 className="font-display text-lg text-clay">Most Requested Fashion Categories</h2>
           <div className="mt-4">
             <RankedBarChart data={data.topCategories} />
           </div>
@@ -85,7 +85,7 @@ export function RecruiterAnalyticsSection({ data }: { data: RecruiterAnalytics }
       </div>
 
       <Card>
-        <h2 className="font-display text-lg text-gold-400">Most Searched Skills</h2>
+        <h2 className="font-display text-lg text-clay">Most Searched Skills</h2>
         <div className="mt-4">
           <RankedBarChart data={data.mostSearchedSkills} />
         </div>

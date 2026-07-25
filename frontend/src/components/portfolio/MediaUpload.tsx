@@ -72,9 +72,9 @@ export function MediaUpload({ onUpload, maxFiles = 10 }: MediaUploadProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-obsidian-500 bg-obsidian-800/50 px-6 py-10 text-center transition-colors hover:border-gold-500/50">
-        <span className="text-sm text-ivory-300">Click to select images or videos</span>
-        <span className="text-xs text-ivory-600">
+      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-beige bg-linen/50 px-6 py-10 text-center transition-colors hover:border-clay/50">
+        <span className="text-sm text-stone">Click to select images or videos</span>
+        <span className="text-xs text-stone">
           JPEG, PNG, WEBP, MP4, WEBM — up to {maxFiles} files
         </span>
         <input
@@ -108,7 +108,7 @@ export function MediaUpload({ onUpload, maxFiles = 10 }: MediaUploadProps) {
         </div>
       )}
 
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-terracotta">{error}</p>}
 
       {pending.length > 0 && (
         <Button onClick={handleUploadClick} isLoading={isUploading} className="self-start">

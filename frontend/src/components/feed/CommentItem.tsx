@@ -29,16 +29,16 @@ export function CommentItem({ comment, onDeleted, isReply = false }: CommentItem
   }
 
   return (
-    <div className={isReply ? 'ml-8 border-l border-obsidian-600/60 pl-3' : ''}>
+    <div className={isReply ? 'ml-8 border-l border-beige/60 pl-3' : ''}>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <span className="text-sm font-medium text-ivory-50">{profile?.displayName ?? 'A designer'}</span>
-          <span className="ml-2 text-xs text-ivory-500">{new Date(comment.createdAt).toLocaleDateString()}</span>
-          {comment.isEdited && <span className="ml-2 text-xs text-ivory-600">(edited)</span>}
-          <p className="mt-0.5 text-sm text-ivory-200">{comment.text}</p>
+          <span className="text-sm font-medium text-charcoal">{profile?.displayName ?? 'A designer'}</span>
+          <span className="ml-2 text-xs text-stone">{new Date(comment.createdAt).toLocaleDateString()}</span>
+          {comment.isEdited && <span className="ml-2 text-xs text-stone">(edited)</span>}
+          <p className="mt-0.5 text-sm text-charcoal">{comment.text}</p>
         </div>
         {isOwnComment && (
-          <button type="button" onClick={handleDelete} className="text-xs text-ivory-600 hover:text-red-400">
+          <button type="button" onClick={handleDelete} className="text-xs text-stone hover:text-terracotta">
             Delete
           </button>
         )}
@@ -53,7 +53,7 @@ export function CommentItem({ comment, onDeleted, isReply = false }: CommentItem
           onToggle={async () => (await interactionApi.toggleLike('comment', comment.id)).liked}
         />
       </div>
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-terracotta">{error}</p>}
     </div>
   );
 }

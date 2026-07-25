@@ -95,13 +95,13 @@ export function InvitationPanel({ collaborationId, canManage }: InvitationPanelP
   }
 
   if (!canManage) {
-    return <p className="text-sm text-ivory-500">Only the project owner or a co-owner can manage invitations.</p>;
+    return <p className="text-sm text-stone">Only the project owner or a co-owner can manage invitations.</p>;
   }
 
   return (
     <div className="flex flex-col gap-4">
       <Card>
-        <h3 className="font-display text-base text-ivory-50">Invite a Designer</h3>
+        <h3 className="font-display text-base text-charcoal">Invite a Designer</h3>
         <div className="mt-3 flex flex-col gap-3">
           <Input
             placeholder="Search by name or username…"
@@ -112,7 +112,7 @@ export function InvitationPanel({ collaborationId, canManage }: InvitationPanelP
             }}
           />
           {searchResults.length > 0 && !selectedInviteeId && (
-            <div className="flex flex-col gap-1 rounded-lg border border-obsidian-600/60 p-2">
+            <div className="flex flex-col gap-1 rounded-lg border border-beige/60 p-2">
               {searchResults.map((profile) => (
                 <button
                   key={profile.userId}
@@ -121,9 +121,9 @@ export function InvitationPanel({ collaborationId, canManage }: InvitationPanelP
                     setSelectedInviteeId(profile.userId);
                     setSearchQuery(profile.displayName);
                   }}
-                  className="rounded px-2 py-1 text-left text-sm text-ivory-200 hover:bg-obsidian-700"
+                  className="rounded px-2 py-1 text-left text-sm text-charcoal hover:bg-sand"
                 >
-                  {profile.displayName} <span className="text-ivory-500">@{profile.username}</span>
+                  {profile.displayName} <span className="text-stone">@{profile.username}</span>
                 </button>
               ))}
             </div>
@@ -136,7 +136,7 @@ export function InvitationPanel({ collaborationId, canManage }: InvitationPanelP
             ))}
           </Select>
           <Input placeholder="Optional message" value={message} onChange={(event) => setMessage(event.target.value)} />
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-sm text-terracotta">{error}</p>}
           <Button onClick={handleSend} isLoading={isSending} disabled={!selectedInviteeId}>
             Send Invitation
           </Button>
@@ -144,14 +144,14 @@ export function InvitationPanel({ collaborationId, canManage }: InvitationPanelP
       </Card>
 
       <div>
-        <h3 className="font-display text-base text-ivory-50">Invitations</h3>
+        <h3 className="font-display text-base text-charcoal">Invitations</h3>
         {invitations.length === 0 ? (
-          <p className="mt-2 text-sm text-ivory-500">No invitations sent yet.</p>
+          <p className="mt-2 text-sm text-stone">No invitations sent yet.</p>
         ) : (
           <ul className="mt-2 flex flex-col gap-2">
             {invitations.map((invitation) => (
-              <li key={invitation.id} className="flex items-center justify-between rounded-lg bg-obsidian-800/50 px-3 py-2 text-sm">
-                <span className="text-ivory-200">
+              <li key={invitation.id} className="flex items-center justify-between rounded-lg bg-linen/50 px-3 py-2 text-sm">
+                <span className="text-charcoal">
                   {invitation.invitee.displayName} — {COLLABORATION_ROLE_LABELS[invitation.role]}
                 </span>
                 <div className="flex items-center gap-2">
@@ -160,7 +160,7 @@ export function InvitationPanel({ collaborationId, canManage }: InvitationPanelP
                     <button
                       type="button"
                       onClick={() => handleWithdraw(invitation.id)}
-                      className="text-xs text-ivory-500 hover:text-red-400"
+                      className="text-xs text-stone hover:text-terracotta"
                     >
                       Withdraw
                     </button>

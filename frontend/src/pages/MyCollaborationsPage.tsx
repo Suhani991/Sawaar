@@ -31,7 +31,7 @@ export function MyCollaborationsPage() {
   return (
     <section className="mx-auto max-w-4xl px-4 py-10">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-display text-2xl font-semibold text-gold-400">My Collaborations</h1>
+        <h1 className="font-display text-2xl font-semibold text-clay">My Collaborations</h1>
         <div className="flex gap-2">
           <Link to={ROUTES.MY_INVITATIONS}>
             <Button variant="secondary">My Invitations</Button>
@@ -45,9 +45,9 @@ export function MyCollaborationsPage() {
       {isLoading ? (
         <Spinner label="Loading your collaborations…" />
       ) : error ? (
-        <p className="text-sm text-red-400">{error}</p>
+        <p className="text-sm text-terracotta">{error}</p>
       ) : collaborations.length === 0 ? (
-        <p className="text-sm text-ivory-500">You're not part of any collaborations yet.</p>
+        <p className="text-sm text-stone">You're not part of any collaborations yet.</p>
       ) : (
         <div className="flex flex-col gap-3">
           {collaborations.map((collaboration) => (
@@ -56,7 +56,7 @@ export function MyCollaborationsPage() {
                 <div className="flex items-center gap-2">
                   <Link
                     to={ROUTES.COLLABORATION_DETAIL(collaboration.id)}
-                    className="font-display text-lg text-ivory-50 hover:text-gold-300"
+                    className="font-display text-lg text-charcoal hover:text-clay"
                   >
                     {collaboration.title}
                   </Link>
@@ -65,7 +65,7 @@ export function MyCollaborationsPage() {
                   </Badge>
                   {collaboration.myRole && <Badge tone="gold">{COLLABORATION_ROLE_LABELS[collaboration.myRole]}</Badge>}
                 </div>
-                <p className="mt-1 text-xs text-ivory-500">
+                <p className="mt-1 text-xs text-stone">
                   {collaboration.category} · {collaboration.membersCount}/{collaboration.maxTeamSize} members
                 </p>
               </div>

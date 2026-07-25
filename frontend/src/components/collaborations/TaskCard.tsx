@@ -22,16 +22,16 @@ export function TaskCard({ task, members, onOpen }: TaskCardProps) {
   return (
     <Card className="cursor-pointer !p-3" onClick={onOpen}>
       <div className="flex items-start justify-between gap-2">
-        <h4 className="text-sm font-medium text-ivory-50">{task.title}</h4>
+        <h4 className="text-sm font-medium text-charcoal">{task.title}</h4>
         <Badge tone={PRIORITY_TONE[task.priority]} className="shrink-0 capitalize">
           {task.priority}
         </Badge>
       </div>
       {task.dueDate && (
-        <p className="mt-1 text-xs text-ivory-500">Due {new Date(task.dueDate).toLocaleDateString()}</p>
+        <p className="mt-1 text-xs text-stone">Due {new Date(task.dueDate).toLocaleDateString()}</p>
       )}
-      {assignee && <p className="mt-1 text-xs text-gold-400">@{assignee.designer.username}</p>}
-      <div className="mt-2 flex items-center gap-3 text-xs text-ivory-500">
+      {assignee && <p className="mt-1 text-xs text-clay">@{assignee.designer.username}</p>}
+      <div className="mt-2 flex items-center gap-3 text-xs text-stone">
         {task.commentsCount > 0 && <span>💬 {task.commentsCount}</span>}
         {task.attachmentsCount > 0 && <span>📎 {task.attachmentsCount}</span>}
       </div>

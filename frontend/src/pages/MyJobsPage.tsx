@@ -74,8 +74,8 @@ export function MyJobsPage() {
     <section className="mx-auto max-w-5xl px-4 py-10">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-gold-400">My Job Postings</h1>
-          <p className="mt-1 text-sm text-ivory-400">
+          <h1 className="font-display text-2xl font-semibold text-clay">My Job Postings</h1>
+          <p className="mt-1 text-sm text-stone">
             Post a role, then let TalentMatch AI rank the best-fit designers for it.
           </p>
         </div>
@@ -89,12 +89,12 @@ export function MyJobsPage() {
         </div>
       </div>
 
-      {error && <p className="mb-4 text-sm text-red-400">{error}</p>}
+      {error && <p className="mb-4 text-sm text-terracotta">{error}</p>}
 
       {isLoading ? (
         <Spinner label="Loading your jobs…" />
       ) : jobs.length === 0 ? (
-        <p className="text-sm text-ivory-500">You haven't posted any jobs yet.</p>
+        <p className="text-sm text-stone">You haven't posted any jobs yet.</p>
       ) : (
         <div className="flex flex-col gap-3">
           {jobs.map((job) => {
@@ -104,12 +104,12 @@ export function MyJobsPage() {
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="font-display text-lg text-ivory-50">{job.title}</h2>
+                      <h2 className="font-display text-lg text-charcoal">{job.title}</h2>
                       <Badge tone={STATUS_TONE[job.status] ?? 'neutral'} className="capitalize">
                         {job.status}
                       </Badge>
                     </div>
-                    <p className="text-xs text-ivory-500">
+                    <p className="text-xs text-stone">
                       {job.companyName ?? 'No company set'} · {job.category} · {job.applicationsCount} applicant(s) ·{' '}
                       {job.viewsCount} view(s)
                     </p>
@@ -142,7 +142,7 @@ export function MyJobsPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2 border-t border-obsidian-600/60 pt-3">
+                <div className="flex flex-wrap gap-2 border-t border-beige/60 pt-3">
                   {job.status === 'draft' && (
                     <Button
                       variant="ghost"

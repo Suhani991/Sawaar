@@ -64,11 +64,11 @@ export function ApplyJobModal({ jobId, onClose, onApplied }: ApplyJobModalProps)
   }
 
   return (
-    <div className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-obsidian-950/80 px-4 py-10">
+    <div className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-ivory/80 px-4 py-10">
       <Card className="w-full max-w-lg">
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-semibold text-gold-400">Apply for this role</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-ivory-400 hover:text-ivory-100">
+          <h2 className="font-display text-lg font-semibold text-clay">Apply for this role</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-stone hover:text-charcoal">
             ×
           </button>
         </div>
@@ -96,18 +96,18 @@ export function ApplyJobModal({ jobId, onClose, onApplied }: ApplyJobModalProps)
             </Select>
           )}
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ivory-200">
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-charcoal">
             Resume (PDF, optional)
             <input
               type="file"
               accept="application/pdf"
               onChange={(event) => handleResumeChange(event.target.files)}
-              className="rounded-lg border border-obsidian-500 bg-obsidian-800/80 px-3 py-2.5 text-sm text-ivory-300 file:mr-3 file:rounded-md file:border-0 file:bg-gold-500 file:px-3 file:py-1.5 file:text-obsidian-950"
+              className="rounded-lg border border-beige bg-linen/80 px-3 py-2.5 text-sm text-stone file:mr-3 file:rounded-md file:border-0 file:bg-charcoal file:px-3 file:py-1.5 file:text-ivory"
             />
-            {resumeFile && <span className="text-xs text-ivory-500">{resumeFile.name}</span>}
+            {resumeFile && <span className="text-xs text-stone">{resumeFile.name}</span>}
           </label>
 
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-sm text-terracotta">{error}</p>}
 
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={onClose}>

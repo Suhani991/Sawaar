@@ -67,7 +67,7 @@ export function AdminUsersPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-ivory-50">User Management</h1>
+      <h1 className="font-display text-2xl text-charcoal">User Management</h1>
 
       <Card>
         <div className="flex flex-wrap items-end gap-3">
@@ -106,7 +106,7 @@ export function AdminUsersPage() {
         </div>
       </Card>
 
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-terracotta">{error}</p>}
 
       {isLoading ? (
         <Spinner label="Loading users…" />
@@ -114,7 +114,7 @@ export function AdminUsersPage() {
         <Card className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="text-ivory-600">
+              <tr className="text-stone">
                 <th className="py-2 font-normal">User</th>
                 <th className="py-2 font-normal">Role</th>
                 <th className="py-2 font-normal">Status</th>
@@ -122,15 +122,15 @@ export function AdminUsersPage() {
                 <th className="py-2 font-normal">Actions</th>
               </tr>
             </thead>
-            <tbody className="text-ivory-200">
+            <tbody className="text-charcoal">
               {users.map((row) => {
                 const canManage = isSuperAdmin || !ELEVATED_ROLES.includes(row.role);
                 const isPending = pendingId === row.id;
                 return (
-                  <tr key={row.id} className="border-t border-obsidian-700">
+                  <tr key={row.id} className="border-t border-sand">
                     <td className="py-2">
-                      <p className="text-ivory-50">{row.name}</p>
-                      <p className="text-xs text-ivory-600">
+                      <p className="text-charcoal">{row.name}</p>
+                      <p className="text-xs text-stone">
                         @{row.username} · {row.email}
                       </p>
                     </td>
@@ -190,7 +190,7 @@ export function AdminUsersPage() {
               })}
               {users.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="py-6 text-center text-ivory-600">
+                  <td colSpan={5} className="py-6 text-center text-stone">
                     No users match these filters.
                   </td>
                 </tr>
@@ -206,7 +206,7 @@ export function AdminUsersPage() {
             >
               Previous
             </Button>
-            <span className="text-xs text-ivory-600">
+            <span className="text-xs text-stone">
               Page {filters.page ?? 1} of {totalPages}
             </span>
             <Button

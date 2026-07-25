@@ -70,8 +70,8 @@ export function CreateJobPage() {
 
   return (
     <section className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-gold-400">Post a Job</h1>
-      <p className="mt-1 text-sm text-ivory-400">
+      <h1 className="font-display text-2xl font-semibold text-clay">Post a Job</h1>
+      <p className="mt-1 text-sm text-stone">
         TalentMatch AI will surface and rank the best-fit designers once you generate recommendations.
       </p>
 
@@ -115,15 +115,15 @@ export function CreateJobPage() {
 
           <div className="grid grid-cols-2 items-end gap-4">
             <Input label="City" {...register('city')} />
-            <label className="mb-2.5 flex items-center gap-2 text-sm text-ivory-200">
-              <input type="checkbox" className="h-4 w-4 accent-gold-500" {...register('remote')} />
+            <label className="mb-2.5 flex items-center gap-2 text-sm text-charcoal">
+              <input type="checkbox" className="h-4 w-4 accent-clay" {...register('remote')} />
               Remote friendly
             </label>
           </div>
 
           <Input label="Application deadline" type="date" {...register('deadline')} />
 
-          {formError && <p className="text-sm text-red-400">{formError}</p>}
+          {formError && <p className="text-sm text-terracotta">{formError}</p>}
 
           <Button type="submit" isLoading={isSubmitting} className="mt-2 self-start">
             Post job
