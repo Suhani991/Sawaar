@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Bookmark, Heart, MessageCircle, Share2 } from 'lucide-react';
 import { Badge } from '@components/ui/Badge';
 import { PostTypeBadge } from '@components/feed/PostTypeBadge';
 import { PostMediaCarousel } from '@components/feed/PostMediaCarousel';
 import { EngagementButton } from '@components/feed/EngagementButton';
 import { CommentSection } from '@components/feed/CommentSection';
 import { ReportButton } from '@components/feed/ReportButton';
+import { Icon } from '@design-system/components';
 import { useAuthorProfile } from '@hooks/useAuthorProfile';
 import { useAuth } from '@hooks/useAuth';
 import { interactionApi } from '@/api/interaction.api';
@@ -43,7 +45,7 @@ export function PostCard({ post }: PostCardProps) {
     <article className="surface overflow-hidden rounded-2xl">
       <div className="flex items-center justify-between px-5 pt-5">
         <div className="flex items-center gap-3">
-          <div className="h-9 w-9 overflow-hidden rounded-full bg-sand">
+          <div className="h-10 w-10 overflow-hidden rounded-full bg-sand">
             {profile?.photoUrl && (
               <img src={profile.photoUrl} alt="" className="h-full w-full object-cover" />
             )}
@@ -51,7 +53,7 @@ export function PostCard({ post }: PostCardProps) {
           <div>
             <Link
               to={ROUTES.PORTFOLIO_BY_USERNAME(profile?.username ?? '')}
-              className="text-sm font-medium text-charcoal hover:text-clay"
+              className="font-display text-base text-charcoal transition-colors duration-150 hover:text-clay"
             >
               {profile?.displayName ?? 'A designer'}
             </Link>
@@ -64,7 +66,7 @@ export function PostCard({ post }: PostCardProps) {
         </div>
       </div>
 
-      {post.text && <p className="whitespace-pre-line px-5 pb-4 pt-3 text-sm text-charcoal">{post.text}</p>}
+      {post.text && <p className="whitespace-pre-line px-5 pb-4 pt-3 text-base leading-relaxed text-charcoal">{post.text}</p>}
 
       {post.media.length > 0 && (
         <div className="px-5">
@@ -85,9 +87,11 @@ export function PostCard({ post }: PostCardProps) {
       {post.linkedProject && (
         <Link
           to={ROUTES.PORTFOLIO_DETAIL(post.linkedProject.id)}
-          className="mx-5 mt-3 flex items-center justify-between rounded-lg border border-beige bg-linen/60 px-3 py-2 text-xs text-stone hover:border-clay/40"
+          className="surface-sunken mx-5 mt-3 flex items-center justify-between rounded-lg px-3 py-2 text-xs text-stone transition-colors duration-150 hover:text-clay"
         >
-          <span>Linked project: {post.linkedProject.title}</span>
+          <span>
+            <span className="text-eyebrow">From the lookbook </span> {post.linkedProject.title}
+          </span>
           {post.linkedProject.latestTrendScore && (
             <span className="text-clay">
               Trend {Math.round(post.linkedProject.latestTrendScore.score)}
@@ -116,25 +120,24 @@ export function PostCard({ post }: PostCardProps) {
           <EngagementButton
             active={post.likedByMe}
             count={post.likesCount}
-            activeGlyph="♥"
-            inactiveGlyph="♡"
+            icon={Heart}
             label="Like post"
             onToggle={async () => (await interactionApi.toggleLike('post', post.id)).liked}
           />
           <button
             type="button"
             onClick={() => setCommentsOpen((open) => !open)}
-            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-stone hover:text-clay"
+            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-stone transition-colors duration-150 hover:text-clay"
           >
-            <span aria-hidden="true">💬</span>
+            <Icon icon={MessageCircle} size="sm" />
             <span>{post.commentsCount}</span>
           </button>
           <button
             type="button"
             onClick={handleShare}
-            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-stone hover:text-clay"
+            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-stone transition-colors duration-150 hover:text-clay"
           >
-            <span aria-hidden="true">↗</span>
+            <Icon icon={Share2} size="sm" />
             <span>{shareCount}</span>
           </button>
         </div>
@@ -142,8 +145,7 @@ export function PostCard({ post }: PostCardProps) {
           <EngagementButton
             active={post.bookmarkedByMe}
             count={post.bookmarksCount}
-            activeGlyph="🔖"
-            inactiveGlyph="⌸"
+            icon={Bookmark}
             label="Bookmark post"
             onToggle={async () => (await interactionApi.toggleBookmark('post', post.id)).bookmarked}
           />

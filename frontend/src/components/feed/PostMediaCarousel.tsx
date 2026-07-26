@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Icon } from '@design-system/components';
 import { cn } from '@utils/cn';
 import type { PostMedia } from '@/types/feed.types';
 
@@ -33,7 +35,12 @@ export function PostMediaCarousel({ media }: PostMediaCarouselProps) {
       {current.type === 'video' ? (
         <video src={current.url} controls className="h-full w-full object-cover" />
       ) : (
-        <img src={current.url} alt="" className="h-full w-full object-cover" />
+        <img
+          key={current.publicId}
+          src={current.url}
+          alt=""
+          className="animate-fade-in h-full w-full object-cover"
+        />
       )}
 
       {hasMultiple && (
@@ -42,17 +49,17 @@ export function PostMediaCarousel({ media }: PostMediaCarouselProps) {
             type="button"
             onClick={() => goTo(index - 1)}
             aria-label="Previous media"
-            className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-ivory/70 text-charcoal opacity-0 transition-opacity group-hover:opacity-100"
+            className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-ivory/70 text-charcoal opacity-0 transition-opacity duration-150 group-hover:opacity-100"
           >
-            ‹
+            <Icon icon={ChevronLeft} size="sm" />
           </button>
           <button
             type="button"
             onClick={() => goTo(index + 1)}
             aria-label="Next media"
-            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-ivory/70 text-charcoal opacity-0 transition-opacity group-hover:opacity-100"
+            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-ivory/70 text-charcoal opacity-0 transition-opacity duration-150 group-hover:opacity-100"
           >
-            ›
+            <Icon icon={ChevronRight} size="sm" />
           </button>
           <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5">
             {media.map((item, i) => (

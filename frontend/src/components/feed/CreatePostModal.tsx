@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@components/ui/Button';
 import { TextArea } from '@components/ui/TextArea';
 import { Select } from '@components/ui/Select';
-import { Card } from '@components/ui/Card';
 import { ImagePreview } from '@components/portfolio/ImagePreview';
 import { VideoPreview } from '@components/portfolio/VideoPreview';
+import { Modal } from '@design-system/components';
 import { postApi } from '@/api/post.api';
 import { getApiErrorMessage } from '@utils/apiError';
 import { parseCommaList } from '@utils/parseCommaList';
@@ -81,89 +81,80 @@ export function CreatePostModal({ onClose, onCreated }: CreatePostModalProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-20 flex items-start justify-center overflow-y-auto bg-ivory/80 px-4 py-10">
-      <Card className="w-full max-w-xl">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-semibold text-clay">New Post</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-stone hover:text-charcoal">
-            ×
-          </button>
-        </div>
+    <Modal isOpen onClose={onClose} title="New Post" size="lg">
+      <div className="flex flex-col gap-4">
+        <Select
+          label="Post type"
+          value={postType}
+          onChange={(event) => setPostType(event.target.value as (typeof POST_TYPES)[number])}
+        >
+          {POST_TYPES.map((type) => (
+            <option key={type} value={type}>
+              {POST_TYPE_LABELS[type]}
+            </option>
+          ))}
+        </Select>
 
-        <div className="mt-4 flex flex-col gap-4">
-          <Select
-            label="Post type"
-            value={postType}
-            onChange={(event) => setPostType(event.target.value as (typeof POST_TYPES)[number])}
-          >
-            {POST_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {POST_TYPE_LABELS[type]}
-              </option>
-            ))}
-          </Select>
+        <TextArea
+          label="Caption"
+          placeholder="Tell the story behind this work…"
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+        />
 
-          <TextArea
-            label="Caption"
-            placeholder="Tell the story behind this work…"
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-          />
-
-          <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-beige bg-linen/50 px-6 py-8 text-center transition-colors hover:border-clay/50">
-            <span className="text-sm text-stone">Click to add images or videos</span>
-            <span className="text-xs text-stone">Up to {MAX_FILES} files</span>
-            <input
-              ref={inputRef}
-              type="file"
-              accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
-              multiple
-              className="sr-only"
-              onChange={(event) => handleFilesSelected(event.target.files)}
-            />
-          </label>
-
-          {pending.length > 0 && (
-            <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-              {pending.map((item, index) =>
-                item.file.type.startsWith('video/') ? (
-                  <VideoPreview key={item.previewUrl} src={item.previewUrl} onRemove={() => handleRemove(index)} />
-                ) : (
-                  <ImagePreview
-                    key={item.previewUrl}
-                    src={item.previewUrl}
-                    alt={item.file.name}
-                    onRemove={() => handleRemove(index)}
-                  />
-                ),
-              )}
-            </div>
-          )}
-
+        <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-beige bg-linen/50 px-6 py-8 text-center transition-colors hover:border-clay/50">
+          <span className="text-sm text-stone">Click to add images or videos</span>
+          <span className="text-xs text-stone">Up to {MAX_FILES} files</span>
           <input
-            className="rounded-lg border border-beige bg-linen/80 px-3 py-2.5 text-sm text-charcoal placeholder:text-stone focus:border-clay focus:outline-none focus:ring-1 focus:ring-clay"
-            placeholder="Hashtags (comma-separated): couture, sustainable"
-            value={hashtags}
-            onChange={(event) => setHashtags(event.target.value)}
+            ref={inputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
+            multiple
+            className="sr-only"
+            onChange={(event) => handleFilesSelected(event.target.files)}
           />
+        </label>
 
-          <Select label="Visibility" value={visibility} onChange={(event) => setVisibility(event.target.value as PostVisibility)}>
-            <option value="public">Public — visible to everyone</option>
-            <option value="followers">Followers only</option>
-          </Select>
-
-          {error && <p className="text-sm text-terracotta">{error}</p>}
-
-          <div className="flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => handleSubmit('draft')} isLoading={isSubmitting}>
-              Save draft
-            </Button>
-            <Button onClick={() => handleSubmit('published')} isLoading={isSubmitting}>
-              Publish
-            </Button>
+        {pending.length > 0 && (
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+            {pending.map((item, index) =>
+              item.file.type.startsWith('video/') ? (
+                <VideoPreview key={item.previewUrl} src={item.previewUrl} onRemove={() => handleRemove(index)} />
+              ) : (
+                <ImagePreview
+                  key={item.previewUrl}
+                  src={item.previewUrl}
+                  alt={item.file.name}
+                  onRemove={() => handleRemove(index)}
+                />
+              ),
+            )}
           </div>
+        )}
+
+        <input
+          className="rounded-lg border border-beige bg-linen/80 px-3 py-2.5 text-sm text-charcoal placeholder:text-stone focus:border-clay focus:outline-none focus:ring-1 focus:ring-clay"
+          placeholder="Hashtags (comma-separated): couture, sustainable"
+          value={hashtags}
+          onChange={(event) => setHashtags(event.target.value)}
+        />
+
+        <Select label="Visibility" value={visibility} onChange={(event) => setVisibility(event.target.value as PostVisibility)}>
+          <option value="public">Public — visible to everyone</option>
+          <option value="followers">Followers only</option>
+        </Select>
+
+        {error && <p className="text-sm text-terracotta">{error}</p>}
+
+        <div className="flex justify-end gap-2">
+          <Button variant="secondary" onClick={() => handleSubmit('draft')} isLoading={isSubmitting}>
+            Save draft
+          </Button>
+          <Button onClick={() => handleSubmit('published')} isLoading={isSubmitting}>
+            Publish
+          </Button>
         </div>
-      </Card>
-    </div>
+      </div>
+    </Modal>
   );
 }

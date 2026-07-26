@@ -7,6 +7,7 @@ import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Card } from '@components/ui/Card';
 import { Spinner } from '@components/ui/Spinner';
+import { Bookmark } from 'lucide-react';
 import { EngagementButton } from '@components/feed/EngagementButton';
 import { ApplyJobModal } from '@components/jobs/ApplyJobModal';
 import { getApiErrorMessage } from '@utils/apiError';
@@ -108,8 +109,7 @@ export function JobDetailPage() {
           <EngagementButton
             active={job.bookmarkedByMe}
             count={job.bookmarksCount}
-            activeGlyph="🔖"
-            inactiveGlyph="⌸"
+            icon={Bookmark}
             label="Save job"
             onToggle={async () => (await interactionApi.toggleBookmark('job', job.id)).bookmarked}
           />

@@ -14,6 +14,8 @@ interface IconProps {
   className?: string;
   /** Provide only when the icon conveys meaning on its own (no adjacent text label). */
   'aria-label'?: string;
+  /** For a filled "active" state (e.g. a liked heart) — omit for the default outline look. */
+  fill?: string;
 }
 
 /**
@@ -22,12 +24,13 @@ interface IconProps {
  * icons (the common case, sitting next to a text label) are hidden from
  * assistive tech automatically; pass `aria-label` for icon-only buttons.
  */
-export function Icon({ icon: LucideIconComponent, size = 'md', strokeWidth = 1.5, className, ...rest }: IconProps) {
+export function Icon({ icon: LucideIconComponent, size = 'md', strokeWidth = 1.5, className, fill, ...rest }: IconProps) {
   const ariaLabel = rest['aria-label'];
   return (
     <LucideIconComponent
       size={SIZE_PX[size]}
       strokeWidth={strokeWidth}
+      fill={fill}
       className={cn('shrink-0', className)}
       aria-hidden={ariaLabel ? undefined : true}
       aria-label={ariaLabel}

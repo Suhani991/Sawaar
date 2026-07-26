@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Bookmark } from 'lucide-react';
 import { Badge } from '@components/ui/Badge';
 import { Card } from '@components/ui/Card';
 import { EngagementButton } from '@components/feed/EngagementButton';
@@ -42,8 +43,7 @@ export function JobCard({ job }: JobCardProps) {
         <EngagementButton
           active={job.bookmarkedByMe}
           count={job.bookmarksCount}
-          activeGlyph="🔖"
-          inactiveGlyph="⌸"
+          icon={Bookmark}
           label="Save job"
           onToggle={async () => (await interactionApi.toggleBookmark('job', job.id)).bookmarked}
         />

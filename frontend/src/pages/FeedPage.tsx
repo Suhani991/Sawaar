@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Images, Plus } from 'lucide-react';
 import { postApi } from '@/api/post.api';
 import { useAuth } from '@hooks/useAuth';
 import { Button } from '@components/ui/Button';
 import { Spinner } from '@components/ui/Spinner';
 import { PostCard } from '@components/feed/PostCard';
 import { CreatePostModal } from '@components/feed/CreatePostModal';
+import { EmptyState, Icon, Skeleton } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { CursorPaginatedResult } from '@sawaar/shared';
 import type { FeedQuery, Post } from '@/types/feed.types';
@@ -98,13 +100,20 @@ export function FeedPage() {
   }
 
   return (
-    <section className="mx-auto max-w-2xl px-4 py-10">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-display text-2xl font-semibold text-clay">Community Feed</h1>
-        {canCreatePost && <Button onClick={() => setShowComposer(true)}>New Post</Button>}
+    <section className="mx-auto max-w-2xl px-4 py-8 sm:py-10">
+      <div className="mb-8 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-eyebrow">Community</p>
+          <h1 className="font-display text-3xl text-charcoal">The Feed</h1>
+        </div>
+        {canCreatePost && (
+          <Button onClick={() => setShowComposer(true)}>
+            <Icon icon={Plus} size="sm" /> New Post
+          </Button>
+        )}
       </div>
 
-      <div className="mb-6 flex flex-wrap gap-2 border-b border-beige/60 pb-3">
+      <div className="mb-8 flex flex-wrap gap-2 border-b border-beige pb-3">
         {TABS.filter((t) => !t.requiresAuth || isAuthenticated).map((t) => (
           <button
             key={t.key}
@@ -113,7 +122,7 @@ export function FeedPage() {
             className={
               tab === t.key
                 ? 'rounded-full bg-rose-400/15 px-3 py-1.5 text-sm font-medium text-clay ring-1 ring-inset ring-clay/30'
-                : 'rounded-full px-3 py-1.5 text-sm text-stone hover:text-clay'
+                : 'rounded-full px-3 py-1.5 text-sm text-stone transition-colors duration-150 hover:text-clay'
             }
           >
             {t.label}
@@ -122,11 +131,23 @@ export function FeedPage() {
       </div>
 
       {isLoading ? (
-        <Spinner label="Loading the feed…" />
+        <div className="flex flex-col gap-6">
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="h-[28rem] w-full rounded-2xl" />
+          ))}
+        </div>
       ) : error ? (
         <p className="text-sm text-terracotta">{error}</p>
       ) : posts.length === 0 ? (
-        <p className="text-sm text-stone">Nothing here yet.</p>
+        <EmptyState
+          icon={Images}
+          title="Nothing here yet"
+          description={
+            tab === 'following'
+              ? 'Follow more designers to see their work here.'
+              : 'Check back soon for fresh work from the community.'
+          }
+        />
       ) : (
         <div className="flex flex-col gap-6">
           {posts.map((post) => (

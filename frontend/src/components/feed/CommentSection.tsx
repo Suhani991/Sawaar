@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import { MessageCircle } from 'lucide-react';
 import { Button } from '@components/ui/Button';
 import { TextArea } from '@components/ui/TextArea';
-import { Spinner } from '@components/ui/Spinner';
 import { CommentItem } from '@components/feed/CommentItem';
+import { EmptyState, Skeleton } from '@design-system/components';
 import { interactionApi } from '@/api/interaction.api';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { Comment, CommentTargetType } from '@/types/feed.types';
@@ -133,9 +134,12 @@ export function CommentSection({ targetType, targetId }: CommentSectionProps) {
       {error && <p className="text-sm text-terracotta">{error}</p>}
 
       {isLoading ? (
-        <Spinner label="Loading comments…" />
+        <div className="flex flex-col gap-3">
+          <Skeleton className="h-14 w-full rounded-xl" />
+          <Skeleton className="h-14 w-3/4 rounded-xl" />
+        </div>
       ) : threads.length === 0 ? (
-        <p className="text-sm text-stone">Be the first to comment.</p>
+        <EmptyState icon={MessageCircle} title="No comments yet" description="Be the first to share your thoughts." />
       ) : (
         <ul className="flex flex-col gap-4">
           {threads.map((thread) => (

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Heart } from 'lucide-react';
 import { useAuthorProfile } from '@hooks/useAuthorProfile';
 import { useAuth } from '@hooks/useAuth';
 import { EngagementButton } from '@components/feed/EngagementButton';
@@ -47,8 +48,7 @@ export function CommentItem({ comment, onDeleted, isReply = false }: CommentItem
         <EngagementButton
           active={false}
           count={comment.likesCount}
-          activeGlyph="♥"
-          inactiveGlyph="♡"
+          icon={Heart}
           label="Like comment"
           onToggle={async () => (await interactionApi.toggleLike('comment', comment.id)).liked}
         />

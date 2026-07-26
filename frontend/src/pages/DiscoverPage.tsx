@@ -7,13 +7,10 @@ import { ProfileCard } from '@components/profile/ProfileCard';
 import { PortfolioCard } from '@components/portfolio/PortfolioCard';
 import { JobCard } from '@components/jobs/JobCard';
 import { CollaborationCard } from '@components/collaborations/CollaborationCard';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Skeleton, Tag } from '@design-system/components';
+import { GridLayout, SectionWrapper } from '@design-system/layouts';
 import { ROUTES } from '@constants/routes.constants';
-import type { SearchHistoryEntry } from '@/types/search.types';
-
-function SectionHeader({ title }: { title: string }) {
-  return <h2 className="mb-3 font-display text-lg text-charcoal">{title}</h2>;
-}
+import type { AutocompleteSuggestion, SearchHistoryEntry } from '@/types/search.types';
 
 function RecentActivity() {
   const [searches, setSearches] = useState<SearchHistoryEntry[]>([]);
@@ -29,26 +26,22 @@ function RecentActivity() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
       {searches.length > 0 && (
-        <section>
-          <SectionHeader title="Recently searched" />
+        <div>
+          <p className="text-eyebrow mb-3">Recently Searched</p>
           <div className="flex flex-wrap gap-2">
             {searches.map((entry) => (
-              <Link
-                key={entry.id}
-                to={`${ROUTES.SEARCH}?q=${encodeURIComponent(entry.query ?? '')}`}
-                className="rounded-full bg-linen px-3 py-1 text-xs text-stone hover:bg-sand"
-              >
-                {entry.query}
+              <Link key={entry.id} to={`${ROUTES.SEARCH}?q=${encodeURIComponent(entry.query ?? '')}`}>
+                <Tag>{entry.query}</Tag>
               </Link>
             ))}
           </div>
-        </section>
+        </div>
       )}
       {viewed.length > 0 && (
-        <section>
-          <SectionHeader title="Recently viewed" />
+        <div>
+          <p className="text-eyebrow mb-3">Recently Viewed</p>
           <ul className="space-y-1 text-xs text-stone">
             {viewed.map((entry) => (
               <li key={entry.id} className="capitalize">
@@ -56,73 +49,120 @@ function RecentActivity() {
               </li>
             ))}
           </ul>
-        </section>
+        </div>
       )}
     </div>
   );
 }
 
-export function DiscoverPage() {
-  const { isAuthenticated } = useAuth();
-  const { recommendedDesigners, recommendedJobs, recommendedCollaborations, trendingPortfolios, isLoading } = useDiscovery();
+/** A real, previously-unused endpoint — trending hashtags across the community, not fabricated. */
+function PopularTags() {
+  const [tags, setTags] = useState<AutocompleteSuggestion[] | null>(null);
+
+  useEffect(() => {
+    searchApi
+      .getTrendingKeywords(undefined, 12)
+      .then(setTags)
+      .catch(() => setTags([]));
+  }, []);
+
+  if (tags !== null && tags.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-1 font-display text-2xl text-charcoal">Discover</h1>
-      <p className="mb-8 text-sm text-stone">Recommended for you, and what's trending across SAWAAR.</p>
+    <SectionWrapper eyebrow="Discovery" title="Popular Tags">
+      {tags === null ? (
+        <div className="flex flex-wrap gap-2">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Skeleton key={i} className="h-7 w-20 rounded-full" />
+          ))}
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <Link key={tag.text} to={`${ROUTES.SEARCH}?q=${encodeURIComponent(tag.text)}`}>
+              <Tag>
+                #{tag.text} <span className="text-stone">({tag.count})</span>
+              </Tag>
+            </Link>
+          ))}
+        </div>
+      )}
+    </SectionWrapper>
+  );
+}
+
+export function DiscoverPage() {
+  const { isAuthenticated } = useAuth();
+  const { recommendedDesigners, recommendedJobs, recommendedCollaborations, trendingPortfolios, isLoading } =
+    useDiscovery();
+
+  const nothingToShow =
+    !isLoading &&
+    !isAuthenticated &&
+    trendingPortfolios.length === 0;
+
+  return (
+    <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+      <p className="text-eyebrow">Curated for You</p>
+      <h1 className="font-display text-3xl text-charcoal">Discover</h1>
+      <p className="mt-1 text-sm text-stone">Recommended for you, and what&rsquo;s trending across SAWAAR.</p>
 
       {isLoading ? (
-        <Spinner label="Loading discovery…" />
+        <div className="mt-10 flex flex-col gap-10">
+          <GridLayout columns={4}>
+            {Array.from({ length: 4 }).map((_, i) => (
+              <Skeleton key={i} className="aspect-[4/5] w-full rounded-2xl" />
+            ))}
+          </GridLayout>
+        </div>
+      ) : nothingToShow ? (
+        <div className="mt-10">
+          <EmptyState title="Nothing to discover yet" description="Check back soon as the community grows." />
+        </div>
       ) : (
-        <div className="space-y-10">
+        <div className="flex flex-col">
           {isAuthenticated && <RecentActivity />}
 
+          <PopularTags />
+
           {isAuthenticated && recommendedDesigners.length > 0 && (
-            <section>
-              <SectionHeader title="Recommended designers" />
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <SectionWrapper eyebrow="Discovery" title="Recommended Designers">
+              <GridLayout columns={3}>
                 {recommendedDesigners.map((d) => (
                   <ProfileCard key={d.userId} profile={d} />
                 ))}
-              </div>
-            </section>
+              </GridLayout>
+            </SectionWrapper>
           )}
 
           {trendingPortfolios.length > 0 && (
-            <section>
-              <SectionHeader title="Trending portfolios" />
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <SectionWrapper eyebrow="Discovery" title="Trending Portfolios">
+              <GridLayout columns={4}>
                 {trendingPortfolios.map((p) => (
                   <PortfolioCard key={p.id} project={p} />
                 ))}
-              </div>
-            </section>
+              </GridLayout>
+            </SectionWrapper>
           )}
 
           {isAuthenticated && recommendedJobs.length > 0 && (
-            <section>
-              <SectionHeader title="Recommended jobs" />
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <SectionWrapper eyebrow="Discovery" title="Recommended Jobs">
+              <GridLayout columns={2}>
                 {recommendedJobs.map((rec) => (
                   <JobCard key={rec.job.id} job={rec.job} />
                 ))}
-              </div>
-            </section>
+              </GridLayout>
+            </SectionWrapper>
           )}
 
           {isAuthenticated && recommendedCollaborations.length > 0 && (
-            <section>
-              <SectionHeader title="Recommended collaborations" />
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <SectionWrapper eyebrow="Discovery" title="Featured Collections">
+              <GridLayout columns={2}>
                 {recommendedCollaborations.map((c) => (
                   <CollaborationCard key={c.id} collaboration={c} />
                 ))}
-              </div>
-            </section>
-          )}
-
-          {!isAuthenticated && trendingPortfolios.length === 0 && (
-            <p className="text-sm text-stone">Nothing to discover yet.</p>
+              </GridLayout>
+            </SectionWrapper>
           )}
         </div>
       )}

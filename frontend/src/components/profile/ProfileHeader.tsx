@@ -1,24 +1,13 @@
 import type { ReactNode } from 'react';
 import { Globe } from 'lucide-react';
 import { Badge, Icon } from '@design-system/components';
-import type { ProfileAvailability, OwnerProfile, PublicProfile, SocialLinks } from '@/types/profile.types';
+import { AVAILABILITY_LABEL, AVAILABILITY_TONE } from '@components/profile/availability';
+import type { OwnerProfile, PublicProfile, SocialLinks } from '@/types/profile.types';
 
 interface ProfileHeaderProps {
   profile: OwnerProfile | PublicProfile;
   actions?: ReactNode;
 }
-
-const AVAILABILITY_LABEL: Record<ProfileAvailability, string> = {
-  available: 'Available for work',
-  busy: 'Currently busy',
-  not_available: 'Not available',
-};
-
-const AVAILABILITY_TONE: Record<ProfileAvailability, 'success' | 'neutral' | 'danger'> = {
-  available: 'success',
-  busy: 'neutral',
-  not_available: 'danger',
-};
 
 function StatBlock({ label, value }: { label: string; value: number }) {
   return (
