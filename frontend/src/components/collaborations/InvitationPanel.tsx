@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 import { collaborationInvitationApi } from '@/api/collaboration-invitation.api';
 import { profileApi } from '@/api/profile.api';
 import { Badge } from '@components/ui/Badge';
@@ -6,6 +7,7 @@ import { Button } from '@components/ui/Button';
 import { Card } from '@components/ui/Card';
 import { Input } from '@components/ui/Input';
 import { Select } from '@components/ui/Select';
+import { Avatar, EmptyState, Icon } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import { INVITABLE_ROLES, COLLABORATION_ROLE_LABELS, type CollaborationRole } from '@/types/collaboration.types';
 import type { Invitation } from '@/types/collaboration-invitation.types';
@@ -121,8 +123,9 @@ export function InvitationPanel({ collaborationId, canManage }: InvitationPanelP
                     setSelectedInviteeId(profile.userId);
                     setSearchQuery(profile.displayName);
                   }}
-                  className="rounded px-2 py-1 text-left text-sm text-charcoal hover:bg-sand"
+                  className="flex items-center gap-2 rounded px-2 py-1 text-left text-sm text-charcoal transition-colors duration-150 hover:bg-sand"
                 >
+                  <Avatar src={profile.photoUrl} name={profile.displayName} size="sm" />
                   {profile.displayName} <span className="text-stone">@{profile.username}</span>
                 </button>
               ))}
@@ -146,12 +149,13 @@ export function InvitationPanel({ collaborationId, canManage }: InvitationPanelP
       <div>
         <h3 className="font-display text-base text-charcoal">Invitations</h3>
         {invitations.length === 0 ? (
-          <p className="mt-2 text-sm text-stone">No invitations sent yet.</p>
+          <EmptyState title="No invitations sent yet" className="py-8" />
         ) : (
           <ul className="mt-2 flex flex-col gap-2">
             {invitations.map((invitation) => (
-              <li key={invitation.id} className="flex items-center justify-between rounded-lg bg-linen/50 px-3 py-2 text-sm">
-                <span className="text-charcoal">
+              <li key={invitation.id} className="flex items-center gap-3 rounded-lg bg-linen/50 px-3 py-2 text-sm">
+                <Avatar src={invitation.invitee.photoUrl} name={invitation.invitee.displayName} size="sm" />
+                <span className="flex-1 truncate text-charcoal">
                   {invitation.invitee.displayName} — {COLLABORATION_ROLE_LABELS[invitation.role]}
                 </span>
                 <div className="flex items-center gap-2">
@@ -160,9 +164,10 @@ export function InvitationPanel({ collaborationId, canManage }: InvitationPanelP
                     <button
                       type="button"
                       onClick={() => handleWithdraw(invitation.id)}
-                      className="text-xs text-stone hover:text-terracotta"
+                      aria-label="Withdraw invitation"
+                      className="text-stone transition-colors duration-150 hover:text-terracotta"
                     >
-                      Withdraw
+                      <Icon icon={X} size="xs" />
                     </button>
                   )}
                 </div>

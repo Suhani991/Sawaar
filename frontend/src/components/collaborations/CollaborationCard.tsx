@@ -10,12 +10,12 @@ interface CollaborationCardProps {
 
 export function CollaborationCard({ collaboration }: CollaborationCardProps) {
   return (
-    <Card className="flex flex-col gap-3">
+    <Card className="hover-lift flex flex-col gap-3">
       <div className="flex items-start justify-between gap-3">
         <div>
           <Link
             to={ROUTES.COLLABORATION_DETAIL(collaboration.id)}
-            className="font-display text-lg text-charcoal hover:text-clay"
+            className="font-display text-lg text-charcoal transition-colors duration-150 hover:text-clay"
           >
             {collaboration.title}
           </Link>

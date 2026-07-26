@@ -1,3 +1,5 @@
+import { FileText } from 'lucide-react';
+import { Icon } from '@design-system/components';
 import type { Attachment } from '@/types/messaging.types';
 
 interface AttachmentPreviewProps {
@@ -7,11 +9,11 @@ interface AttachmentPreviewProps {
 export function AttachmentPreview({ attachment }: AttachmentPreviewProps) {
   if (attachment.type === 'image') {
     return (
-      <a href={attachment.url} target="_blank" rel="noreferrer" className="block">
+      <a href={attachment.url} target="_blank" rel="noreferrer" className="img-zoom block overflow-hidden rounded-lg">
         <img
           src={attachment.url}
           alt={attachment.filename}
-          className="max-h-60 max-w-full rounded-lg object-cover"
+          className="max-h-60 max-w-full object-cover"
         />
       </a>
     );
@@ -26,7 +28,8 @@ export function AttachmentPreview({ attachment }: AttachmentPreviewProps) {
       rel="noreferrer"
       className="flex items-center gap-2 rounded-lg bg-sand px-3 py-2 text-sm text-clay hover:underline"
     >
-      📎 {attachment.filename}
+      <Icon icon={FileText} size="sm" />
+      {attachment.filename}
     </a>
   );
 }

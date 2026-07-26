@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { MessageCircle } from 'lucide-react';
 import { useAuth } from '@hooks/useAuth';
 import { useSocket } from '@hooks/useSocket';
 import { useConversations } from '@hooks/useConversations';
@@ -8,6 +9,7 @@ import { ChatWindow } from '@components/messaging/ChatWindow';
 import { NewConversationModal } from '@components/messaging/NewConversationModal';
 import { ForwardModal } from '@components/messaging/ForwardModal';
 import { GroupSettingsModal } from '@components/messaging/GroupSettingsModal';
+import { EmptyState } from '@design-system/components';
 import { cn } from '@utils/cn';
 import type { Conversation, Message } from '@/types/messaging.types';
 
@@ -57,43 +59,49 @@ export function MessagesPage() {
   }, [conversations, search]);
 
   return (
-    <section className="mx-auto flex h-[calc(100vh-4rem)] max-w-6xl gap-0 px-0 md:px-4 md:py-4">
-      <div
-        className={cn(
-          'w-full border-r border-beige/60 md:w-80 md:shrink-0',
-          activeConversation ? 'hidden md:block' : 'block',
-        )}
-      >
-        <ConversationList
-          conversations={filtered}
-          activeId={activeId}
-          isLoading={isLoading}
-          search={search}
-          onSearch={setSearch}
-          onSelect={selectConversation}
-          onNew={() => setShowNew(true)}
-          isOnline={isOnline}
-        />
-      </div>
-
-      <div className={cn('flex-1', activeConversation ? 'block' : 'hidden md:block')}>
-        {activeConversation ? (
-          <ChatWindow
-            key={activeConversation.id}
-            conversation={activeConversation}
+    <section className="mx-auto flex h-[calc(100vh-4rem)] max-w-6xl px-0 md:px-4 md:py-4">
+      <div className="surface flex w-full overflow-hidden md:rounded-2xl">
+        <div
+          className={cn(
+            'w-full border-r border-beige/60 md:w-80 md:shrink-0',
+            activeConversation ? 'hidden md:block' : 'block',
+          )}
+        >
+          <ConversationList
+            conversations={filtered}
+            activeId={activeId}
+            isLoading={isLoading}
+            search={search}
+            onSearch={setSearch}
+            onSelect={selectConversation}
+            onNew={() => setShowNew(true)}
             isOnline={isOnline}
-            onForward={setForwarding}
-            onOpenSettings={() => setShowSettings(true)}
-            onBack={() => {
-              setActiveId(null);
-              navigate('/messages');
-            }}
           />
-        ) : (
-          <div className="flex h-full items-center justify-center text-sm text-stone">
-            Select a conversation to start messaging.
-          </div>
-        )}
+        </div>
+
+        <div className={cn('flex-1', activeConversation ? 'block' : 'hidden md:block')}>
+          {activeConversation ? (
+            <ChatWindow
+              key={activeConversation.id}
+              conversation={activeConversation}
+              isOnline={isOnline}
+              onForward={setForwarding}
+              onOpenSettings={() => setShowSettings(true)}
+              onBack={() => {
+                setActiveId(null);
+                navigate('/messages');
+              }}
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center">
+              <EmptyState
+                icon={MessageCircle}
+                title="Your conversations"
+                description="Select a conversation from the list, or start a new one, to begin messaging."
+              />
+            </div>
+          )}
+        </div>
       </div>
 
       {showNew && (

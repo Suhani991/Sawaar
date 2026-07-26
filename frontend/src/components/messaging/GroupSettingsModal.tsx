@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import { Plus } from 'lucide-react';
 import { profileApi } from '@/api/profile.api';
 import { conversationApi } from '@/api/conversation.api';
-import { Card } from '@components/ui/Card';
 import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
+import { Avatar, Icon, Modal } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { PublicProfile } from '@/types/profile.types';
 import type { Conversation } from '@/types/messaging.types';
@@ -61,115 +62,106 @@ export function GroupSettingsModal({ conversation, currentUserId, onClose, onUpd
   const memberIds = new Set(conversation.participants.map((p) => p.userId));
 
   return (
-    <div className="fixed inset-0 z-30 flex items-start justify-center overflow-y-auto bg-ivory/80 px-4 py-10">
-      <Card className="w-full max-w-md">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-semibold text-clay">Group settings</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-stone hover:text-charcoal">
-            ✕
-          </button>
-        </div>
-
-        {canManage && (
-          <div className="mt-4 flex items-end gap-2">
-            <div className="flex-1">
-              <Input label="Group name" value={title} onChange={(event) => setTitle(event.target.value)} />
-            </div>
-            <Button
-              variant="secondary"
-              isLoading={busy}
-              onClick={() => run(() => conversationApi.updateGroup(conversation.id, title.trim()))}
-            >
-              Save
-            </Button>
+    <Modal isOpen onClose={onClose} title="Group settings" size="md">
+      {canManage && (
+        <div className="flex items-end gap-2">
+          <div className="flex-1">
+            <Input label="Group name" value={title} onChange={(event) => setTitle(event.target.value)} />
           </div>
-        )}
-
-        <h3 className="mt-5 text-xs font-medium uppercase tracking-wide text-stone">
-          Members ({conversation.participants.length})
-        </h3>
-        <ul className="mt-2 space-y-1">
-          {conversation.participants.map((participant) => (
-            <li key={participant.userId} className="flex items-center justify-between rounded-lg bg-linen/50 px-3 py-2">
-              <span className="text-sm text-charcoal">
-                {participant.displayName}
-                {participant.userId === currentUserId && <span className="ml-1 text-xs text-stone">(you)</span>}
-              </span>
-              <div className="flex items-center gap-2 text-xs">
-                {isOwner && participant.userId !== currentUserId && (
-                  <button
-                    type="button"
-                    onClick={() => run(() => conversationApi.transferOwnership(conversation.id, participant.userId))}
-                    className="text-stone hover:text-clay"
-                  >
-                    Make owner
-                  </button>
-                )}
-                {canManage && participant.userId !== currentUserId && (
-                  <button
-                    type="button"
-                    onClick={() => run(() => conversationApi.removeMember(conversation.id, participant.userId))}
-                    className="text-stone hover:text-terracotta"
-                  >
-                    Remove
-                  </button>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        {canManage && (
-          <div className="mt-4">
-            <Input
-              label="Add members"
-              placeholder="Search by name…"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-            <div className="mt-2 space-y-1">
-              {results
-                .filter((profile) => !memberIds.has(profile.userId))
-                .map((profile) => (
-                  <button
-                    key={profile.userId}
-                    type="button"
-                    disabled={busy}
-                    onClick={() => run(() => conversationApi.addMembers(conversation.id, [profile.userId]))}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-sm text-charcoal hover:bg-linen/60"
-                  >
-                    + {profile.displayName} <span className="text-xs text-stone">@{profile.username}</span>
-                  </button>
-                ))}
-            </div>
-          </div>
-        )}
-
-        {error && <p className="mt-3 text-sm text-terracotta">{error}</p>}
-
-        <div className="mt-5 flex justify-between border-t border-beige/60 pt-4">
           <Button
             variant="secondary"
             isLoading={busy}
-            onClick={() => run(() => conversationApi.leaveConversation(conversation.id), true)}
+            onClick={() => run(() => conversationApi.updateGroup(conversation.id, title.trim()))}
           >
-            Leave group
+            Save
           </Button>
-          {isOwner && (
-            <Button
-              variant="danger"
-              isLoading={busy}
-              onClick={() => {
-                if (window.confirm('Delete this group for everyone? This cannot be undone.')) {
-                  void run(() => conversationApi.deleteConversation(conversation.id), true);
-                }
-              }}
-            >
-              Delete group
-            </Button>
-          )}
         </div>
-      </Card>
-    </div>
+      )}
+
+      <h3 className="text-eyebrow mt-5 text-stone">Members ({conversation.participants.length})</h3>
+      <ul className="mt-2 space-y-1">
+        {conversation.participants.map((participant) => (
+          <li key={participant.userId} className="flex items-center gap-3 rounded-lg bg-linen/50 px-3 py-2">
+            <Avatar src={participant.photoUrl} name={participant.displayName} size="sm" />
+            <span className="flex-1 truncate text-sm text-charcoal">
+              {participant.displayName}
+              {participant.userId === currentUserId && <span className="ml-1 text-xs text-stone">(you)</span>}
+            </span>
+            <div className="flex items-center gap-2 text-xs">
+              {isOwner && participant.userId !== currentUserId && (
+                <button
+                  type="button"
+                  onClick={() => run(() => conversationApi.transferOwnership(conversation.id, participant.userId))}
+                  className="text-stone transition-colors duration-150 hover:text-clay"
+                >
+                  Make owner
+                </button>
+              )}
+              {canManage && participant.userId !== currentUserId && (
+                <button
+                  type="button"
+                  onClick={() => run(() => conversationApi.removeMember(conversation.id, participant.userId))}
+                  className="text-stone transition-colors duration-150 hover:text-terracotta"
+                >
+                  Remove
+                </button>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {canManage && (
+        <div className="mt-4">
+          <Input
+            label="Add members"
+            placeholder="Search by name…"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <div className="mt-2 space-y-1">
+            {results
+              .filter((profile) => !memberIds.has(profile.userId))
+              .map((profile) => (
+                <button
+                  key={profile.userId}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => run(() => conversationApi.addMembers(conversation.id, [profile.userId]))}
+                  className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-sm text-charcoal transition-colors duration-150 hover:bg-linen/60"
+                >
+                  <Icon icon={Plus} size="xs" className="text-stone" />
+                  {profile.displayName} <span className="text-xs text-stone">@{profile.username}</span>
+                </button>
+              ))}
+          </div>
+        </div>
+      )}
+
+      {error && <p className="mt-3 text-sm text-terracotta">{error}</p>}
+
+      <div className="mt-5 flex justify-between border-t border-beige/60 pt-4">
+        <Button
+          variant="secondary"
+          isLoading={busy}
+          onClick={() => run(() => conversationApi.leaveConversation(conversation.id), true)}
+        >
+          Leave group
+        </Button>
+        {isOwner && (
+          <Button
+            variant="danger"
+            isLoading={busy}
+            onClick={() => {
+              if (window.confirm('Delete this group for everyone? This cannot be undone.')) {
+                void run(() => conversationApi.deleteConversation(conversation.id), true);
+              }
+            }}
+          >
+            Delete group
+          </Button>
+        )}
+      </div>
+    </Modal>
   );
 }

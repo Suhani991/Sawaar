@@ -66,6 +66,6 @@ describe('MessageBubble', () => {
 
   it('shows a double-check once my message has been seen', () => {
     renderBubble(baseMessage, { isMine: true, seen: true });
-    expect(screen.getByText('✓✓')).toBeInTheDocument();
+    expect(screen.getByLabelText('Seen')).toBeInTheDocument();
   });
 });

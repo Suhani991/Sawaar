@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Mail } from 'lucide-react';
 import { collaborationInvitationApi } from '@/api/collaboration-invitation.api';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Card } from '@components/ui/Card';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Skeleton } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import { COLLABORATION_ROLE_LABELS } from '@/types/collaboration.types';
@@ -49,25 +50,30 @@ export function MyInvitationsPage() {
   }
 
   return (
-    <section className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-clay">My Invitations</h1>
+    <section className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+      <p className="text-eyebrow">Collaborations</p>
+      <h1 className="font-display text-3xl text-charcoal">My Invitations</h1>
       <p className="mt-1 text-sm text-stone">Pending invitations to join a collaboration.</p>
 
-      <div className="mt-6">
+      <div className="mt-8">
         {isLoading ? (
-          <Spinner label="Loading invitations…" />
+          <div className="flex flex-col gap-3">
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} className="h-24 w-full rounded-2xl" />
+            ))}
+          </div>
         ) : error ? (
           <p className="text-sm text-terracotta">{error}</p>
         ) : invitations.length === 0 ? (
-          <p className="text-sm text-stone">No pending invitations.</p>
+          <EmptyState icon={Mail} title="No pending invitations" description="Invitations to join a collaboration will appear here." />
         ) : (
           <div className="flex flex-col gap-3">
             {invitations.map((invitation) => (
-              <Card key={invitation.id} className="flex items-center justify-between gap-4">
+              <Card key={invitation.id} className="hover-lift flex items-center justify-between gap-4">
                 <div>
                   <Link
                     to={ROUTES.COLLABORATION_DETAIL(invitation.collaborationId)}
-                    className="font-display text-base text-charcoal hover:text-clay"
+                    className="font-display text-base text-charcoal transition-colors duration-150 hover:text-clay"
                   >
                     {invitation.collaborationTitle}
                   </Link>

@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { Check, CheckCheck, Forward, Pencil, Reply as ReplyIcon, Smile, Trash2 } from 'lucide-react';
 import { cn } from '@utils/cn';
 import { AttachmentPreview } from '@components/messaging/AttachmentPreview';
 import { SharePreviewCard } from '@components/messaging/SharePreviewCard';
 import { ReactionBar } from '@components/messaging/ReactionBar';
 import { EmojiPicker } from '@components/messaging/EmojiPicker';
+import { Icon } from '@design-system/components';
 import type { Message } from '@/types/messaging.types';
 
 interface MessageBubbleProps {
@@ -104,37 +106,39 @@ export function MessageBubble({
           <div className={cn('mt-0.5 flex items-center gap-1 text-[10px] text-stone', isMine && 'justify-end')}>
             <span>{formatTime(message.createdAt)}</span>
             {message.isEdited && !message.isDeleted && <span>· edited</span>}
-            {isMine && !message.isDeleted && <span>{seen ? '✓✓' : '✓'}</span>}
+            {isMine && !message.isDeleted && (
+              <Icon icon={seen ? CheckCheck : Check} size="xs" className={cn(seen && 'text-clay')} aria-label={seen ? 'Seen' : 'Sent'} />
+            )}
           </div>
 
           <ReactionBar reactions={message.reactions} onToggle={(emoji) => onReact(message.id, emoji)} />
         </div>
 
         {!message.isDeleted && (
-          <div className="relative flex items-center gap-1 opacity-0 transition group-hover:opacity-100">
+          <div className="relative flex items-center gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100">
             <button
               type="button"
               onClick={() => setShowEmoji((value) => !value)}
-              className="text-xs text-stone hover:text-clay"
+              className="text-stone transition-colors duration-150 hover:text-clay"
               aria-label="React"
             >
-              😊
+              <Icon icon={Smile} size="xs" />
             </button>
             <button
               type="button"
               onClick={() => onReply(message)}
-              className="text-xs text-stone hover:text-clay"
+              className="text-stone transition-colors duration-150 hover:text-clay"
               aria-label="Reply"
             >
-              ↩
+              <Icon icon={ReplyIcon} size="xs" />
             </button>
             <button
               type="button"
               onClick={() => onForward(message)}
-              className="text-xs text-stone hover:text-clay"
+              className="text-stone transition-colors duration-150 hover:text-clay"
               aria-label="Forward"
             >
-              ➦
+              <Icon icon={Forward} size="xs" />
             </button>
             {isMine && message.type === 'text' && (
               <button
@@ -143,20 +147,20 @@ export function MessageBubble({
                   setEditText(message.text ?? '');
                   setIsEditing(true);
                 }}
-                className="text-xs text-stone hover:text-clay"
+                className="text-stone transition-colors duration-150 hover:text-clay"
                 aria-label="Edit"
               >
-                ✎
+                <Icon icon={Pencil} size="xs" />
               </button>
             )}
             {isMine && (
               <button
                 type="button"
                 onClick={() => onDelete(message.id)}
-                className="text-xs text-stone hover:text-terracotta"
+                className="text-stone transition-colors duration-150 hover:text-terracotta"
                 aria-label="Delete"
               >
-                🗑
+                <Icon icon={Trash2} size="xs" />
               </button>
             )}
             {showEmoji && (
