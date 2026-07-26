@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { profileApi } from '@/api/profile.api';
 import { ProfileHeader } from '@components/profile/ProfileHeader';
 import { ProfileDetailsSection } from '@components/profile/ProfileDetailsSection';
+import { FeaturedWorkSection } from '@components/profile/FeaturedWorkSection';
 import { Button } from '@components/ui/Button';
 import { Spinner } from '@components/ui/Spinner';
 import { ROUTES } from '@constants/routes.constants';
@@ -49,7 +50,7 @@ export function MyProfilePage() {
   }
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-10">
+    <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
       <ProfileHeader
         profile={profile}
         actions={
@@ -63,8 +64,9 @@ export function MyProfilePage() {
           </div>
         }
       />
-      <div className="mt-8">
+      <div className="mt-8 flex flex-col gap-8">
         <ProfileDetailsSection profile={profile} />
+        <FeaturedWorkSection />
       </div>
     </section>
   );

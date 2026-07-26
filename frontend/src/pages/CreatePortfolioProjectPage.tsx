@@ -9,6 +9,7 @@ import { Input } from '@components/ui/Input';
 import { TextArea } from '@components/ui/TextArea';
 import { Card } from '@components/ui/Card';
 import { Select } from '@components/ui/Select';
+import { Tag } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import { parseCommaList } from '@utils/parseCommaList';
@@ -33,11 +34,14 @@ export function CreatePortfolioProjectPage() {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<CreateProjectFormValues>({
     resolver: zodResolver(createProjectSchema),
     defaultValues: { visibility: 'public' },
   });
+
+  const tagPreview = parseCommaList(watch('tags') ?? '');
 
   async function onSubmit(values: CreateProjectFormValues): Promise<void> {
     setFormError(null);
@@ -59,8 +63,9 @@ export function CreatePortfolioProjectPage() {
   }
 
   return (
-    <section className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-clay">New Portfolio Project</h1>
+    <section className="mx-auto max-w-2xl px-4 py-8 sm:py-10">
+      <p className="text-eyebrow">New Entry</p>
+      <h1 className="font-display text-3xl text-charcoal">Start a New Project</h1>
       <p className="mt-1 text-sm text-stone">
         You can add images and videos right after creating the project.
       </p>
@@ -77,11 +82,20 @@ export function CreatePortfolioProjectPage() {
             error={errors.description?.message}
             {...register('description')}
           />
-          <Input
-            label="Tags (comma-separated)"
-            placeholder="sustainable, monsoon, streetwear"
-            {...register('tags')}
-          />
+          <div>
+            <Input
+              label="Tags (comma-separated)"
+              placeholder="sustainable, monsoon, streetwear"
+              {...register('tags')}
+            />
+            {tagPreview.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {tagPreview.map((tag) => (
+                  <Tag key={tag}>{tag}</Tag>
+                ))}
+              </div>
+            )}
+          </div>
           <TextArea label="Design process" {...register('designProcess')} />
           <Input
             label="Materials used (comma-separated)"

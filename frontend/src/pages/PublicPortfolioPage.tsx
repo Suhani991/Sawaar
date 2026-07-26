@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { portfolioApi } from '@/api/portfolio.api';
 import { PortfolioGrid } from '@components/portfolio/PortfolioGrid';
-import { Spinner } from '@components/ui/Spinner';
+import { Skeleton } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { PortfolioProject } from '@/types/portfolio.types';
 
@@ -23,13 +23,18 @@ export function PublicPortfolioPage() {
   }, [username]);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="mb-6 font-display text-2xl font-semibold text-clay">
-        @{username}&apos;s Portfolio
-      </h1>
+    <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+      <div className="mb-8">
+        <p className="text-eyebrow">Lookbook</p>
+        <h1 className="font-display text-3xl text-charcoal">@{username}</h1>
+      </div>
 
       {isLoading ? (
-        <Spinner label="Loading portfolio…" />
+        <div className="columns-2 gap-4 sm:columns-3 lg:columns-4 [&>*]:mb-4">
+          {['h-64', 'h-80', 'h-72', 'h-56'].map((heightClass, i) => (
+            <Skeleton key={i} className={`w-full rounded-2xl ${heightClass}`} />
+          ))}
+        </div>
       ) : error ? (
         <p className="text-sm text-terracotta">{error}</p>
       ) : (

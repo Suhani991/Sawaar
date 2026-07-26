@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Eye } from 'lucide-react';
 import { portfolioApi } from '@/api/portfolio.api';
 import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
@@ -12,6 +13,7 @@ import { Badge } from '@components/ui/Badge';
 import { MediaUpload } from '@components/portfolio/MediaUpload';
 import { ImagePreview } from '@components/portfolio/ImagePreview';
 import { VideoPreview } from '@components/portfolio/VideoPreview';
+import { Icon, Tag } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import { parseCommaList } from '@utils/parseCommaList';
@@ -54,8 +56,11 @@ export function EditPortfolioProjectPage() {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<ProjectFormValues>();
+
+  const tagPreview = parseCommaList(watch('tags') ?? '');
 
   useEffect(() => {
     if (!id) return;
@@ -127,6 +132,26 @@ export function EditPortfolioProjectPage() {
     navigate(ROUTES.PORTFOLIO_MY);
   }
 
+  async function handleReorder(index: number, direction: -1 | 1): Promise<void> {
+    if (!id) return;
+    const targetIndex = index + direction;
+    if (targetIndex < 0 || targetIndex >= media.length) return;
+
+    const reordered = [...media];
+    [reordered[index], reordered[targetIndex]] = [reordered[targetIndex], reordered[index]];
+    setMedia(reordered);
+
+    try {
+      await portfolioApi.reorderMedia(
+        id,
+        reordered.map((item) => item.id),
+      );
+    } catch (error) {
+      setMedia(media);
+      setActionError(getApiErrorMessage(error, 'Could not reorder media.'));
+    }
+  }
+
   if (isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
@@ -144,8 +169,18 @@ export function EditPortfolioProjectPage() {
   }
 
   return (
-    <section className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-clay">Edit Project</h1>
+    <section className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-eyebrow">Editing</p>
+          <h1 className="font-display text-3xl text-charcoal">{project.title}</h1>
+        </div>
+        <Link to={ROUTES.PORTFOLIO_DETAIL(project.id)} target="_blank" rel="noreferrer">
+          <Button variant="secondary">
+            <Icon icon={Eye} size="sm" /> Preview
+          </Button>
+        </Link>
+      </div>
 
       <Card className="mt-6">
         <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -159,7 +194,16 @@ export function EditPortfolioProjectPage() {
             <Input label="Subcategory" {...register('subcategory')} />
           </div>
           <TextArea label="Description" {...register('description')} />
-          <Input label="Tags (comma-separated)" {...register('tags')} />
+          <div>
+            <Input label="Tags (comma-separated)" {...register('tags')} />
+            {tagPreview.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {tagPreview.map((tag) => (
+                  <Tag key={tag}>{tag}</Tag>
+                ))}
+              </div>
+            )}
+          </div>
           <TextArea label="Design process" {...register('designProcess')} />
           <Input label="Materials used (comma-separated)" {...register('materialsUsed')} />
 
@@ -183,11 +227,12 @@ export function EditPortfolioProjectPage() {
       </Card>
 
       <Card className="mt-6">
-        <h2 className="font-display text-lg text-clay">Media</h2>
+        <h2 className="font-display text-lg text-charcoal">Media</h2>
+        {media.length > 1 && <p className="mt-1 text-xs text-stone">Use the arrows to reorder the gallery.</p>}
 
         {media.length > 0 && (
           <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
-            {media.map((item) => (
+            {media.map((item, index) => (
               <div key={item.id} className="flex flex-col gap-1.5">
                 {item.type === 'video' ? (
                   <VideoPreview
@@ -202,6 +247,28 @@ export function EditPortfolioProjectPage() {
                     onRemove={() => handleDeleteMedia(item.id)}
                   />
                 )}
+
+                <div className="flex items-center justify-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => void handleReorder(index, -1)}
+                    disabled={index === 0}
+                    aria-label="Move earlier in the gallery"
+                    className="flex h-6 w-6 items-center justify-center rounded-full text-stone transition-colors duration-150 hover:bg-sand hover:text-charcoal disabled:cursor-not-allowed disabled:opacity-30"
+                  >
+                    <Icon icon={ArrowLeft} size="xs" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleReorder(index, 1)}
+                    disabled={index === media.length - 1}
+                    aria-label="Move later in the gallery"
+                    className="flex h-6 w-6 items-center justify-center rounded-full text-stone transition-colors duration-150 hover:bg-sand hover:text-charcoal disabled:cursor-not-allowed disabled:opacity-30"
+                  >
+                    <Icon icon={ArrowRight} size="xs" />
+                  </button>
+                </div>
+
                 {project.thumbnailMediaId === item.id ? (
                   <Badge tone="gold" className="justify-center">
                     Thumbnail

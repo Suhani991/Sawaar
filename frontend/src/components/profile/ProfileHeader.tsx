@@ -1,10 +1,24 @@
 import type { ReactNode } from 'react';
-import type { OwnerProfile, PublicProfile } from '@/types/profile.types';
+import { Globe } from 'lucide-react';
+import { Badge, Icon } from '@design-system/components';
+import type { ProfileAvailability, OwnerProfile, PublicProfile, SocialLinks } from '@/types/profile.types';
 
 interface ProfileHeaderProps {
   profile: OwnerProfile | PublicProfile;
   actions?: ReactNode;
 }
+
+const AVAILABILITY_LABEL: Record<ProfileAvailability, string> = {
+  available: 'Available for work',
+  busy: 'Currently busy',
+  not_available: 'Not available',
+};
+
+const AVAILABILITY_TONE: Record<ProfileAvailability, 'success' | 'neutral' | 'danger'> = {
+  available: 'success',
+  busy: 'neutral',
+  not_available: 'danger',
+};
 
 function StatBlock({ label, value }: { label: string; value: number }) {
   return (
@@ -35,15 +49,40 @@ export function ProfileHeader({ profile, actions }: ProfileHeaderProps) {
             )}
           </div>
           <div>
-            <h1 className="font-display text-2xl font-semibold text-charcoal">
-              {profile.displayName}
-            </h1>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="font-display text-2xl font-semibold text-charcoal">
+                {profile.displayName}
+              </h1>
+              {profile.availability && (
+                <Badge tone={AVAILABILITY_TONE[profile.availability]}>
+                  {AVAILABILITY_LABEL[profile.availability]}
+                </Badge>
+              )}
+            </div>
             <p className="text-sm text-stone">@{profile.username}</p>
             {profile.headline && <p className="mt-1 text-sm text-clay">{profile.headline}</p>}
             {profile.location && (profile.location.city || profile.location.country) && (
               <p className="mt-1 text-xs text-stone">
                 {[profile.location.city, profile.location.country].filter(Boolean).join(', ')}
               </p>
+            )}
+            {Object.entries(profile.socialLinks).some(([, url]) => url) && (
+              <div className="mt-2 flex items-center gap-3">
+                {(Object.entries(profile.socialLinks) as Array<[keyof SocialLinks, string | undefined]>)
+                  .filter(([, url]) => url)
+                  .map(([platform, url]) => (
+                    <a
+                      key={platform}
+                      href={url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={platform}
+                      className="text-stone transition-colors duration-150 hover:text-clay"
+                    >
+                      <Icon icon={Globe} size="sm" />
+                    </a>
+                  ))}
+              </div>
             )}
           </div>
         </div>

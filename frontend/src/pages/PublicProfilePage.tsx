@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { MessageCircle } from 'lucide-react';
 import { profileApi } from '@/api/profile.api';
 import { searchApi } from '@/api/search.api';
+import { conversationApi } from '@/api/conversation.api';
 import { useAuth } from '@hooks/useAuth';
 import { ProfileHeader } from '@components/profile/ProfileHeader';
 import { ProfileDetailsSection } from '@components/profile/ProfileDetailsSection';
+import { FeaturedWorkSection } from '@components/profile/FeaturedWorkSection';
 import { Button } from '@components/ui/Button';
 import { Spinner } from '@components/ui/Spinner';
+import { Icon } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { PublicProfile } from '@/types/profile.types';
@@ -14,9 +18,11 @@ import type { PublicProfile } from '@/types/profile.types';
 export function PublicProfilePage() {
   const { username } = useParams<{ username: string }>();
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [profile, setProfile] = useState<PublicProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isContacting, setIsContacting] = useState(false);
 
   useEffect(() => {
     if (!username) return;
@@ -49,6 +55,19 @@ export function PublicProfilePage() {
     });
   }, [profile, user]);
 
+  async function handleContact(): Promise<void> {
+    if (!profile) return;
+    setIsContacting(true);
+    try {
+      const conversation = await conversationApi.createDirect(profile.userId);
+      navigate(ROUTES.MESSAGE_THREAD(conversation.id));
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err, 'Could not start a conversation.'));
+    } finally {
+      setIsContacting(false);
+    }
+  }
+
   if (isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
@@ -65,18 +84,28 @@ export function PublicProfilePage() {
     );
   }
 
+  const isOwnProfile = user?.id === profile.userId;
+
   return (
-    <section className="mx-auto max-w-5xl px-4 py-10">
+    <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
       <ProfileHeader
         profile={profile}
         actions={
-          <Link to={ROUTES.PORTFOLIO_BY_USERNAME(profile.username)}>
-            <Button variant="secondary">View Portfolio</Button>
-          </Link>
+          <div className="flex gap-2">
+            <Link to={ROUTES.PORTFOLIO_BY_USERNAME(profile.username)}>
+              <Button variant="secondary">View Portfolio</Button>
+            </Link>
+            {!isOwnProfile && (
+              <Button onClick={() => void handleContact()} isLoading={isContacting}>
+                <Icon icon={MessageCircle} size="sm" /> Contact
+              </Button>
+            )}
+          </div>
         }
       />
-      <div className="mt-8">
+      <div className="mt-8 flex flex-col gap-8">
         <ProfileDetailsSection profile={profile} />
+        <FeaturedWorkSection username={profile.username} />
       </div>
     </section>
   );
