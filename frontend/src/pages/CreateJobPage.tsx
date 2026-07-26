@@ -69,8 +69,9 @@ export function CreateJobPage() {
   }
 
   return (
-    <section className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-clay">Post a Job</h1>
+    <section className="mx-auto max-w-2xl px-4 py-8 sm:py-10">
+      <p className="text-eyebrow">Recruiter Workspace</p>
+      <h1 className="font-display text-3xl text-charcoal">Post a Job</h1>
       <p className="mt-1 text-sm text-stone">
         TalentMatch AI will surface and rank the best-fit designers once you generate recommendations.
       </p>

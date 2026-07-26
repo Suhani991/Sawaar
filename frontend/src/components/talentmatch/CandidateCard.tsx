@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Badge } from '@components/ui/Badge';
 import { Card } from '@components/ui/Card';
+import { Avatar } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import type { InterviewPriority, JobRecommendation } from '@/types/talentmatch.types';
 
@@ -35,11 +36,11 @@ export function CandidateCard({ recommendation }: CandidateCardProps) {
   const { designer, topProject } = recommendation;
 
   return (
-    <Card className="flex flex-col gap-4 sm:flex-row">
-      {topProject?.thumbnailUrl && (
+    <Card className="hover-lift flex flex-col gap-4 sm:flex-row">
+      {topProject?.thumbnailUrl ? (
         <Link
           to={ROUTES.PORTFOLIO_DETAIL(topProject.id)}
-          className="block h-32 w-full shrink-0 overflow-hidden rounded-xl bg-sand sm:h-auto sm:w-32"
+          className="img-zoom block h-32 w-full shrink-0 overflow-hidden rounded-xl bg-sand sm:h-auto sm:w-32"
         >
           <img
             src={topProject.thumbnailUrl}
@@ -47,6 +48,10 @@ export function CandidateCard({ recommendation }: CandidateCardProps) {
             className="h-full w-full object-cover"
           />
         </Link>
+      ) : (
+        <div className="flex h-32 w-full shrink-0 items-center justify-center sm:h-auto sm:w-32">
+          <Avatar name={designer.displayName} size="xl" />
+        </div>
       )}
 
       <div className="flex-1">

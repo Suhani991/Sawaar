@@ -5,7 +5,7 @@ import { jobApi } from '@/api/job.api';
 import { Card } from '@components/ui/Card';
 import { Select } from '@components/ui/Select';
 import { TextArea } from '@components/ui/TextArea';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Skeleton } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import {
   APPLICATION_PIPELINE_STAGES,
@@ -136,10 +136,9 @@ export function JobApplicantsPage() {
   }
 
   return (
-    <section className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-clay">
-        Applicants{job ? ` — ${job.title}` : ''}
-      </h1>
+    <section className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
+      <p className="text-eyebrow">Candidate Pipeline</p>
+      <h1 className="font-display text-3xl text-charcoal">Applicants{job ? ` — ${job.title}` : ''}</h1>
 
       <div className="mt-4">
         <Select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as ApplicationStatus | '')}>
@@ -154,11 +153,15 @@ export function JobApplicantsPage() {
 
       <div className="mt-6">
         {isLoading ? (
-          <Spinner label="Loading applicants…" />
+          <div className="flex flex-col gap-4">
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} className="h-32 w-full rounded-2xl" />
+            ))}
+          </div>
         ) : error ? (
           <p className="text-sm text-terracotta">{error}</p>
         ) : applications.length === 0 ? (
-          <p className="text-sm text-stone">No applicants match this filter.</p>
+          <EmptyState title="No applicants" description="No applicants match this filter yet." />
         ) : (
           <div className="flex flex-col gap-4">
             {applications.map((application) => (

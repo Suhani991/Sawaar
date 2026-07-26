@@ -4,6 +4,7 @@ import { profileApi } from '@/api/profile.api';
 import { ProfileHeader } from '@components/profile/ProfileHeader';
 import { ProfileDetailsSection } from '@components/profile/ProfileDetailsSection';
 import { FeaturedWorkSection } from '@components/profile/FeaturedWorkSection';
+import { RecruiterOpenPositionsSection } from '@components/profile/RecruiterOpenPositionsSection';
 import { Button } from '@components/ui/Button';
 import { Spinner } from '@components/ui/Spinner';
 import { ROUTES } from '@constants/routes.constants';
@@ -66,7 +67,7 @@ export function MyProfilePage() {
       />
       <div className="mt-8 flex flex-col gap-8">
         <ProfileDetailsSection profile={profile} />
-        <FeaturedWorkSection />
+        {profile.role === 'recruiter' ? <RecruiterOpenPositionsSection /> : <FeaturedWorkSection />}
       </div>
     </section>
   );

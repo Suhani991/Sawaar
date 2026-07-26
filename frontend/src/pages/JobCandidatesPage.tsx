@@ -6,8 +6,8 @@ import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
 import { Select } from '@components/ui/Select';
-import { Spinner } from '@components/ui/Spinner';
 import { CandidateCard } from '@components/talentmatch/CandidateCard';
+import { EmptyState, Skeleton } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { Job } from '@/types/job.types';
 import type { InterviewPriority, JobRecommendation } from '@/types/talentmatch.types';
@@ -92,19 +92,18 @@ export function JobCandidatesPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Spinner label="Loading job…" />
-      </div>
+      <section className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
+        <Skeleton className="h-64 w-full rounded-2xl" />
+      </section>
     );
   }
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-10">
+    <section className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-charcoal">
-            {job?.title ?? 'Job'}
-          </h1>
+          <p className="text-eyebrow">Candidate Pipeline</p>
+          <h1 className="font-display text-3xl text-charcoal">{job?.title ?? 'Job'}</h1>
           <p className="mt-1 text-sm text-clay">
             {job?.companyName ?? 'No company'} · {job?.category}
           </p>
@@ -166,10 +165,10 @@ export function JobCandidatesPage() {
 
       <div className="mt-6 flex flex-col gap-4">
         {visibleCandidates.length === 0 ? (
-          <p className="text-sm text-stone">
-            No candidates yet. Click "Generate Recommendations" to have TalentMatch AI rank designers
-            for this role.
-          </p>
+          <EmptyState
+            title="No candidates yet"
+            description={'Click "Generate Recommendations" to have TalentMatch AI rank designers for this role.'}
+          />
         ) : (
           visibleCandidates.map((candidate) => (
             <CandidateCard key={candidate.id} recommendation={candidate} />

@@ -4,7 +4,8 @@ import { recruiterApi } from '@/api/recruiter.api';
 import { jobApi } from '@/api/job.api';
 import { Card } from '@components/ui/Card';
 import { Badge } from '@components/ui/Badge';
-import { Spinner } from '@components/ui/Spinner';
+import { Skeleton } from '@design-system/components';
+import { GridLayout } from '@design-system/layouts';
 import { getApiErrorMessage } from '@utils/apiError';
 import { APPLICATION_STATUS_LABELS } from '@/types/job-application.types';
 import type { JobAnalytics } from '@/types/recruiter.types';
@@ -30,43 +31,51 @@ export function JobAnalyticsPage() {
 
   if (isLoading) {
     return (
-      <section className="mx-auto max-w-4xl px-4 py-10">
-        <Spinner label="Loading analytics…" />
+      <section className="mx-auto max-w-4xl px-4 py-8 sm:py-10">
+        <div className="flex flex-col gap-6">
+          <GridLayout columns={4}>
+            {Array.from({ length: 4 }).map((_, i) => (
+              <Skeleton key={i} className="h-24 w-full rounded-2xl" />
+            ))}
+          </GridLayout>
+          <Skeleton className="h-32 w-full rounded-2xl" />
+        </div>
       </section>
     );
   }
 
   if (error || !analytics) {
     return (
-      <section className="mx-auto max-w-4xl px-4 py-10">
+      <section className="mx-auto max-w-4xl px-4 py-8 sm:py-10">
         <p className="text-sm text-terracotta">{error ?? 'Could not load analytics.'}</p>
       </section>
     );
   }
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-clay">
-        Analytics{job ? ` — ${job.title}` : ''}
-      </h1>
+    <section className="mx-auto max-w-4xl px-4 py-8 sm:py-10">
+      <p className="text-eyebrow">Recruiter Workspace</p>
+      <h1 className="font-display text-3xl text-charcoal">Analytics{job ? ` — ${job.title}` : ''}</h1>
 
-      <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <Card className="text-center">
-          <p className="font-display text-3xl text-clay">{analytics.jobViews}</p>
-          <p className="mt-1 text-xs text-stone">Job Views</p>
-        </Card>
-        <Card className="text-center">
-          <p className="font-display text-3xl text-clay">{analytics.applicationCount}</p>
-          <p className="mt-1 text-xs text-stone">Applications</p>
-        </Card>
-        <Card className="text-center">
-          <p className="font-display text-3xl text-clay">{analytics.averageMatchScore ?? '—'}</p>
-          <p className="mt-1 text-xs text-stone">Avg. Match Score</p>
-        </Card>
-        <Card className="text-center">
-          <p className="font-display text-3xl text-clay">{analytics.mostActiveDesigners.length}</p>
-          <p className="mt-1 text-xs text-stone">Active Designers</p>
-        </Card>
+      <div className="mt-8">
+        <GridLayout columns={4}>
+          <Card className="hover-lift text-center">
+            <p className="font-display text-3xl text-clay">{analytics.jobViews}</p>
+            <p className="mt-1 text-xs text-stone">Job Views</p>
+          </Card>
+          <Card className="hover-lift text-center">
+            <p className="font-display text-3xl text-clay">{analytics.applicationCount}</p>
+            <p className="mt-1 text-xs text-stone">Applications</p>
+          </Card>
+          <Card className="hover-lift text-center">
+            <p className="font-display text-3xl text-clay">{analytics.averageMatchScore ?? '—'}</p>
+            <p className="mt-1 text-xs text-stone">Avg. Match Score</p>
+          </Card>
+          <Card className="hover-lift text-center">
+            <p className="font-display text-3xl text-clay">{analytics.mostActiveDesigners.length}</p>
+            <p className="mt-1 text-xs text-stone">Active Designers</p>
+          </Card>
+        </GridLayout>
       </div>
 
       <Card className="mt-6">

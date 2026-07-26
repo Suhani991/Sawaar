@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Plus } from 'lucide-react';
 import { jobApi } from '@/api/job.api';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Card } from '@components/ui/Card';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Icon, Skeleton } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { Job } from '@/types/job.types';
@@ -71,10 +72,11 @@ export function MyJobsPage() {
   }
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-10">
-      <div className="mb-6 flex items-center justify-between">
+    <section className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-clay">My Job Postings</h1>
+          <p className="text-eyebrow">Recruiter Workspace</p>
+          <h1 className="font-display text-3xl text-charcoal">My Job Postings</h1>
           <p className="mt-1 text-sm text-stone">
             Post a role, then let TalentMatch AI rank the best-fit designers for it.
           </p>
@@ -84,7 +86,9 @@ export function MyJobsPage() {
             <Button variant="secondary">Dashboard</Button>
           </Link>
           <Link to={ROUTES.JOBS_NEW}>
-            <Button>Post a Job</Button>
+            <Button>
+              <Icon icon={Plus} size="sm" /> Post a Job
+            </Button>
           </Link>
         </div>
       </div>
@@ -92,9 +96,21 @@ export function MyJobsPage() {
       {error && <p className="mb-4 text-sm text-terracotta">{error}</p>}
 
       {isLoading ? (
-        <Spinner label="Loading your jobs…" />
+        <div className="flex flex-col gap-3">
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="h-40 w-full rounded-2xl" />
+          ))}
+        </div>
       ) : jobs.length === 0 ? (
-        <p className="text-sm text-stone">You haven't posted any jobs yet.</p>
+        <EmptyState
+          title="No job postings yet"
+          description="Post your first role and let TalentMatch AI find the best-fit designers."
+          action={
+            <Link to={ROUTES.JOBS_NEW}>
+              <Button>Post a Job</Button>
+            </Link>
+          }
+        />
       ) : (
         <div className="flex flex-col gap-3">
           {jobs.map((job) => {

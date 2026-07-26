@@ -5,7 +5,7 @@ import { jobApi } from '@/api/job.api';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Card } from '@components/ui/Card';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Skeleton } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import { APPLICATION_STATUS_LABELS, type Application } from '@/types/job-application.types';
@@ -60,29 +60,36 @@ export function MyApplicationsPage() {
   }
 
   return (
-    <section className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-clay">My Applications</h1>
-      <p className="mt-1 text-sm text-stone">Track the status of every role you've applied to.</p>
+    <section className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
+      <p className="text-eyebrow">Your Journey</p>
+      <h1 className="font-display text-3xl text-charcoal">My Applications</h1>
+      <p className="mt-1 text-sm text-stone">Track the status of every role you&rsquo;ve applied to.</p>
 
-      <div className="mt-6">
+      <div className="mt-8">
         {isLoading ? (
-          <Spinner label="Loading your applications…" />
+          <div className="flex flex-col gap-3">
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} className="h-20 w-full rounded-2xl" />
+            ))}
+          </div>
         ) : error ? (
           <p className="text-sm text-terracotta">{error}</p>
         ) : applications.length === 0 ? (
-          <p className="text-sm text-stone">
-            You haven't applied to any jobs yet.{' '}
-            <Link to={ROUTES.JOB_BOARD} className="text-clay hover:underline">
-              Browse the job board
-            </Link>
-            .
-          </p>
+          <EmptyState
+            title="No applications yet"
+            description="Browse the job board to find your next role in fashion."
+            action={
+              <Link to={ROUTES.JOB_BOARD}>
+                <Button variant="secondary">Browse the Job Board</Button>
+              </Link>
+            }
+          />
         ) : (
           <div className="flex flex-col gap-3">
             {applications.map((application) => (
               <Card key={application.id} className="flex items-center justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-base text-charcoal">
+                  <h2 className="font-display text-lg text-charcoal">
                     {jobTitles[application.jobId] ?? 'Loading job…'}
                   </h2>
                   <div className="mt-1 flex items-center gap-2">
