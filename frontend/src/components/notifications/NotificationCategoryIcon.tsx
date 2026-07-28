@@ -1,30 +1,19 @@
+import { Icon } from '@design-system/components';
+import { CATEGORY_ICON } from '@components/notifications/notificationCategoryIcons';
 import type { NotificationCategory } from '@/types/notification.types';
-
-const ICON_BY_CATEGORY: Record<NotificationCategory, string> = {
-  auth: '🔐',
-  feed: '❤️',
-  portfolio: '🖼️',
-  jobs: '💼',
-  talentmatch: '🎯',
-  recruiter: '📋',
-  peers: '🤝',
-  messaging: '💬',
-  trendpulse: '📈',
-  mentor: '🧭',
-  admin: '📣',
-};
 
 interface NotificationCategoryIconProps {
   category: NotificationCategory;
+  className?: string;
 }
 
-export function NotificationCategoryIcon({ category }: NotificationCategoryIconProps) {
+export function NotificationCategoryIcon({ category, className }: NotificationCategoryIconProps) {
   return (
     <span
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-base"
+      className={className ?? 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-clay'}
       aria-hidden="true"
     >
-      {ICON_BY_CATEGORY[category]}
+      <Icon icon={CATEGORY_ICON[category]} size="sm" />
     </span>
   );
 }

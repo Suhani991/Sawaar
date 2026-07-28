@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { notificationApi } from '@/api/notification.api';
-import { Spinner } from '@components/ui/Spinner';
 import { Button } from '@components/ui/Button';
+import { CATEGORY_ICON } from '@components/notifications/notificationCategoryIcons';
+import { Icon, Skeleton, Toggle } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { NotificationCategory } from '@/types/notification.types';
@@ -57,70 +59,70 @@ export function NotificationPreferencesPage() {
     }
   }
 
-  if (isLoading) {
-    return (
-      <section className="mx-auto max-w-2xl px-4 py-10">
-        <Spinner label="Loading preferences…" />
-      </section>
-    );
-  }
-
   return (
-    <section className="mx-auto max-w-2xl px-4 py-8">
-      <Link to={ROUTES.NOTIFICATIONS} className="text-sm text-stone hover:text-clay">
-        ← Back to notifications
+    <section className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-10">
+      <Link
+        to={ROUTES.NOTIFICATIONS}
+        className="flex items-center gap-1.5 text-sm text-stone transition-colors duration-150 hover:text-clay"
+      >
+        <Icon icon={ArrowLeft} size="xs" /> Back to notifications
       </Link>
-      <h1 className="mb-1 mt-3 font-display text-2xl text-charcoal">Notification preferences</h1>
-      <p className="mb-6 text-sm text-stone">Choose which categories you want to hear from, and whether we push them to you live.</p>
+      <p className="text-eyebrow mt-4">Activity</p>
+      <h1 className="font-display text-3xl text-charcoal">Notification preferences</h1>
+      <p className="mt-1 text-sm text-stone">
+        Choose which categories you want to hear from, and whether we push them to you live.
+      </p>
 
-      {error && <p className="mb-4 text-sm text-terracotta">{error}</p>}
+      {error && <p className="mt-4 text-sm text-terracotta">{error}</p>}
 
-      <div className="surface mb-6 flex items-center justify-between rounded-xl p-4">
-        <div>
-          <p className="text-sm font-medium text-charcoal">Realtime delivery</p>
-          <p className="text-xs text-stone">Push new notifications to you instantly while you're online.</p>
+      {isLoading ? (
+        <div className="mt-6 flex flex-col gap-3">
+          <Skeleton className="h-16 w-full rounded-xl" />
+          <Skeleton className="h-96 w-full rounded-xl" />
         </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={realtimeEnabled}
-          onClick={() => setRealtimeEnabled((prev) => !prev)}
-          className={`h-6 w-11 rounded-full transition ${realtimeEnabled ? 'bg-charcoal' : 'bg-beige'}`}
-        >
-          <span
-            className={`block h-5 w-5 translate-x-0.5 rounded-full bg-ivory transition ${
-              realtimeEnabled ? 'translate-x-[1.375rem]' : ''
-            }`}
-          />
-        </button>
-      </div>
-
-      <div className="surface divide-y divide-sand rounded-xl">
-        {CATEGORY_OPTIONS.map((option) => {
-          const muted = mutedCategories.includes(option.value);
-          return (
-            <div key={option.value} className="flex items-center justify-between gap-4 p-4">
-              <div>
-                <p className="text-sm font-medium text-charcoal">{option.label}</p>
-                <p className="text-xs text-stone">{option.description}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => toggleCategory(option.value)}
-                className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition ${
-                  muted ? 'bg-sand text-stone' : 'bg-rose-400/15 text-clay'
-                }`}
-              >
-                {muted ? 'Muted' : 'On'}
-              </button>
+      ) : (
+        <>
+          <div className="surface mt-6 flex items-center justify-between gap-4 rounded-xl p-4">
+            <div>
+              <p className="text-sm font-medium text-charcoal">Realtime delivery</p>
+              <p className="text-xs text-stone">Push new notifications to you instantly while you're online.</p>
             </div>
-          );
-        })}
-      </div>
+            <Toggle checked={realtimeEnabled} onChange={setRealtimeEnabled} />
+          </div>
 
-      <Button onClick={() => void handleSave()} isLoading={isSaving} className="mt-6">
-        Save preferences
-      </Button>
+          <div className="surface mt-4 divide-y divide-sand rounded-xl">
+            {CATEGORY_OPTIONS.map((option) => {
+              const muted = mutedCategories.includes(option.value);
+              return (
+                <div key={option.value} className="flex items-center justify-between gap-4 p-4">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-clay">
+                      <Icon icon={CATEGORY_ICON[option.value]} size="sm" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-medium text-charcoal">{option.label}</p>
+                      <p className="text-xs text-stone">{option.description}</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => toggleCategory(option.value)}
+                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 ${
+                      muted ? 'bg-sand text-stone' : 'bg-rose-400/15 text-clay'
+                    }`}
+                  >
+                    {muted ? 'Muted' : 'On'}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          <Button onClick={() => void handleSave()} isLoading={isSaving} className="mt-6">
+            Save preferences
+          </Button>
+        </>
+      )}
     </section>
   );
 }

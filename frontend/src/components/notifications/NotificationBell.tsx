@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Bell } from 'lucide-react';
 import { useNotifications } from '@hooks/useNotifications';
 import { NotificationCard } from '@components/notifications/NotificationCard';
-import { Icon, Spinner } from '@design-system/components';
+import { Icon, Skeleton } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 
 /** Navbar bell — unread badge + a dropdown preview of recent notifications. */
@@ -39,14 +39,14 @@ export function NotificationBell() {
       </button>
 
       {open && (
-        <div className="surface absolute right-0 top-11 z-20 w-80 max-h-[28rem] overflow-y-auto rounded-2xl p-2 shadow-xl">
+        <div className="surface animate-scale-in absolute right-0 top-11 z-20 max-h-[28rem] w-80 overflow-y-auto rounded-2xl p-2 shadow-xl">
           <div className="flex items-center justify-between px-2 py-1.5">
             <span className="font-display text-sm text-charcoal">Notifications</span>
             {unreadCount > 0 && (
               <button
                 type="button"
                 onClick={() => void markAllRead()}
-                className="text-xs text-clay hover:text-clay"
+                className="text-xs text-clay transition-colors duration-150 hover:text-charcoal"
               >
                 Mark all read
               </button>
@@ -54,8 +54,16 @@ export function NotificationBell() {
           </div>
 
           {isLoading && notifications.length === 0 ? (
-            <div className="py-6">
-              <Spinner label="Loading…" />
+            <div className="flex flex-col gap-2 px-1 py-1">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="flex items-center gap-3 px-2 py-2">
+                  <Skeleton className="h-9 w-9 shrink-0 rounded-full" />
+                  <div className="flex flex-1 flex-col gap-1.5">
+                    <Skeleton className="h-2.5 w-1/2" />
+                    <Skeleton className="h-2.5 w-3/4" />
+                  </div>
+                </div>
+              ))}
             </div>
           ) : notifications.length === 0 ? (
             <p className="px-2 py-6 text-center text-xs text-stone">You're all caught up.</p>
