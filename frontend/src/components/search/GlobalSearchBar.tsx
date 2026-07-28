@@ -1,32 +1,63 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { Briefcase, Clock, Handshake, Image, Newspaper, Search, TrendingUp, Users } from 'lucide-react';
 import { useGlobalSearch } from '@hooks/useGlobalSearch';
+import { useAuth } from '@hooks/useAuth';
+import { searchApi } from '@/api/search.api';
 import { SearchResultRow } from '@components/search/SearchResultRow';
-import { Icon, Spinner } from '@design-system/components';
+import { Icon, Modal, SearchBar, Skeleton, Tag } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
+import type { AutocompleteSuggestion, SearchHistoryEntry } from '@/types/search.types';
 
-/** The unified global search bar — lives in the navbar, open to both designers and recruiters. */
+/** The Universal Search Overlay — a Spotlight-style modal opened from the navbar trigger, open to both designers and recruiters. */
 export function GlobalSearchBar() {
   const [open, setOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement | null>(null);
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
   const { query, setQuery, suggestions, results, isLoading } = useGlobalSearch();
+  const [recent, setRecent] = useState<SearchHistoryEntry[]>([]);
+  const [trending, setTrending] = useState<AutocompleteSuggestion[] | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent): void {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        setOpen(false);
-      }
+    if (!open) return;
+    if (isAuthenticated) {
+      searchApi
+        .getRecentSearches({ limit: 6 })
+        .then((r) => setRecent(r.items))
+        .catch(() => undefined);
     }
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+    searchApi
+      .getTrendingKeywords(undefined, 8)
+      .then(setTrending)
+      .catch(() => setTrending([]));
+
+    // Focus without the browser's native scroll-into-view, which would otherwise
+    // scroll the overlay's own header out of view the instant it opens.
+    const input = containerRef.current?.querySelector<HTMLInputElement>('input[type="search"]');
+    input?.focus({ preventScroll: true });
+  }, [open, isAuthenticated]);
+
+  function close(): void {
+    setOpen(false);
+    setQuery('');
+  }
 
   function goToFullResults(term: string = query): void {
     if (!term.trim()) return;
     navigate(`${ROUTES.SEARCH}?q=${encodeURIComponent(term.trim())}`);
-    setOpen(false);
+    close();
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>): void {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    const rows = Array.from(containerRef.current?.querySelectorAll<HTMLElement>('[data-search-row]') ?? []);
+    if (rows.length === 0) return;
+    event.preventDefault();
+    const currentIndex = rows.indexOf(document.activeElement as HTMLElement);
+    const nextIndex =
+      event.key === 'ArrowDown' ? Math.min(currentIndex + 1, rows.length - 1) : Math.max(currentIndex - 1, 0);
+    rows[nextIndex]?.focus();
   }
 
   const hasResults =
@@ -38,146 +69,218 @@ export function GlobalSearchBar() {
       results.collaborations.length > 0);
 
   return (
-    <div ref={containerRef} className="relative w-full max-w-xs">
-      <Icon icon={Search} size="sm" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone" />
-      <input
-        type="text"
-        value={query}
-        onChange={(e) => {
-          setQuery(e.target.value);
-          setOpen(true);
-        }}
-        onFocus={() => setOpen(true)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') goToFullResults();
-        }}
-        placeholder="Search designers, jobs, portfolios…"
-        aria-label="Search designers, jobs, portfolios"
-        className="w-full rounded-full border border-beige bg-linen/80 py-1.5 pl-9 pr-4 text-sm text-charcoal placeholder:text-stone transition-colors duration-150 focus:border-clay focus:outline-none"
-      />
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="Search SAWAAR"
+        className="flex w-full max-w-xs items-center gap-2 rounded-full border border-beige bg-linen/80 px-4 py-1.5 text-left text-sm text-stone transition-colors duration-150 hover:border-clay/40"
+      >
+        <Icon icon={Search} size="sm" />
+        Search designers, jobs, portfolios…
+      </button>
 
-      {open && query.trim().length >= 2 && (
-        <div className="surface absolute left-0 top-10 z-20 max-h-[28rem] w-96 overflow-y-auto rounded-2xl p-2 shadow-xl">
-          {isLoading && !results ? (
-            <div className="py-6">
-              <Spinner label="Searching…" />
-            </div>
-          ) : (
-            <>
-              {suggestions.length > 0 && (
-                <div className="mb-1 flex flex-wrap gap-1.5 px-2 py-1">
-                  {suggestions.slice(0, 5).map((s) => (
-                    <button
-                      key={s.text}
-                      type="button"
-                      onClick={() => goToFullResults(s.text)}
-                      className="rounded-full bg-sand px-2.5 py-1 text-xs text-stone hover:bg-beige"
-                    >
-                      {s.text}
-                    </button>
-                  ))}
-                </div>
-              )}
+      <Modal isOpen={open} onClose={close} title="Search" size="lg">
+        <div
+          ref={containerRef}
+          onKeyDown={handleKeyDown}
+          className="-mx-6 -mb-6 flex max-h-[65vh] flex-col px-6 pb-6"
+        >
+          <SearchBar
+            value={query}
+            onChange={setQuery}
+            onSubmit={() => goToFullResults()}
+            placeholder='Try "minimalist beige bridal gowns"…'
+            aria-label="Search SAWAAR"
+          />
 
-              {results?.matchedTerms && results.matchedTerms.length > 0 && (
-                <p className="px-2 pb-1 text-[11px] text-stone">
-                  Matched: {results.matchedTerms.map((m) => m.term).join(', ')}
-                </p>
-              )}
+          <div className="mt-4 flex-1 overflow-y-auto">
+            {query.trim().length < 2 ? (
+              <div className="flex flex-col gap-6">
+                {recent.length > 0 && (
+                  <div>
+                    <p className="text-eyebrow mb-2 flex items-center gap-1.5 text-stone">
+                      <Icon icon={Clock} size="xs" /> Recent Searches
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {recent.map((entry) => (
+                        <button
+                          key={entry.id}
+                          type="button"
+                          onClick={() => goToFullResults(entry.query ?? '')}
+                          data-search-row
+                          className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+                        >
+                          <Tag>{entry.query}</Tag>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
-              {!hasResults ? (
-                <p className="px-2 py-6 text-center text-xs text-stone">No results yet.</p>
-              ) : (
-                <div className="space-y-2">
-                  {results!.designers.length > 0 && (
-                    <section>
-                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-stone">Designers</p>
-                      {results!.designers.map((d) => (
-                        <SearchResultRow
-                          key={d.userId}
-                          to={`/profile/${d.username}`}
-                          title={d.displayName}
-                          subtitle={d.headline ?? `@${d.username}`}
-                          imageUrl={d.photoUrl}
-                          onClick={() => setOpen(false)}
-                        />
+                <div>
+                  <p className="text-eyebrow mb-2 flex items-center gap-1.5 text-stone">
+                    <Icon icon={TrendingUp} size="xs" /> Trending Searches
+                  </p>
+                  {trending === null ? (
+                    <div className="flex flex-wrap gap-2">
+                      {[0, 1, 2, 3, 4].map((i) => (
+                        <Skeleton key={i} className="h-7 w-20 rounded-full" />
                       ))}
-                    </section>
-                  )}
-                  {results!.portfolios.length > 0 && (
-                    <section>
-                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-stone">Portfolios</p>
-                      {results!.portfolios.map((p) => (
-                        <SearchResultRow
-                          key={p.id}
-                          to={`/portfolio/${p.id}`}
-                          title={p.title}
-                          subtitle={p.category}
-                          imageUrl={p.thumbnailUrl}
-                          onClick={() => setOpen(false)}
-                        />
+                    </div>
+                  ) : trending.length === 0 ? (
+                    <p className="text-sm text-stone">Nothing trending yet.</p>
+                  ) : (
+                    <div className="flex flex-wrap gap-2">
+                      {trending.map((t) => (
+                        <button
+                          key={t.text}
+                          type="button"
+                          onClick={() => goToFullResults(t.text)}
+                          data-search-row
+                          className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+                        >
+                          <Tag>#{t.text}</Tag>
+                        </button>
                       ))}
-                    </section>
-                  )}
-                  {results!.jobs.length > 0 && (
-                    <section>
-                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-stone">Jobs</p>
-                      {results!.jobs.map((j) => (
-                        <SearchResultRow
-                          key={j.id}
-                          to={`/jobs/browse/${j.id}`}
-                          title={j.title}
-                          subtitle={j.companyName ?? 'Independent studio'}
-                          icon="💼"
-                          onClick={() => setOpen(false)}
-                        />
-                      ))}
-                    </section>
-                  )}
-                  {results!.collaborations.length > 0 && (
-                    <section>
-                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-stone">Collaborations</p>
-                      {results!.collaborations.map((c) => (
-                        <SearchResultRow
-                          key={c.id}
-                          to={`/collaborations/${c.id}`}
-                          title={c.title}
-                          subtitle={c.category}
-                          icon="🤝"
-                          onClick={() => setOpen(false)}
-                        />
-                      ))}
-                    </section>
-                  )}
-                  {results!.posts.length > 0 && (
-                    <section>
-                      <p className="px-2 py-1 text-[11px] uppercase tracking-wide text-stone">Feed posts</p>
-                      {results!.posts.map((post) => (
-                        <SearchResultRow
-                          key={post.id}
-                          to={ROUTES.FEED}
-                          title={post.text ?? 'Shared media'}
-                          subtitle={post.postType.replace('_', ' ')}
-                          icon="📷"
-                          onClick={() => setOpen(false)}
-                        />
-                      ))}
-                    </section>
+                    </div>
                   )}
                 </div>
-              )}
+              </div>
+            ) : isLoading && !results ? (
+              <div className="flex flex-col gap-3 pt-1">
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
+                    <div className="flex flex-1 flex-col gap-1.5">
+                      <Skeleton className="h-3 w-1/3" />
+                      <Skeleton className="h-2.5 w-1/2" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <>
+                {suggestions.length > 0 && (
+                  <div className="mb-2 flex flex-wrap gap-1.5">
+                    {suggestions.slice(0, 6).map((s) => (
+                      <button
+                        key={s.text}
+                        type="button"
+                        onClick={() => goToFullResults(s.text)}
+                        data-search-row
+                        className="rounded-full bg-sand px-2.5 py-1 text-xs text-stone transition-colors duration-150 hover:bg-beige focus-visible:bg-beige focus-visible:outline-none"
+                      >
+                        {s.text}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
-              <button
-                type="button"
-                onClick={() => goToFullResults()}
-                className="mt-1 block w-full rounded-lg px-2 py-2 text-center text-xs text-clay hover:bg-linen hover:text-clay"
-              >
-                View all results for &quot;{query}&quot;
-              </button>
-            </>
-          )}
+                {results?.matchedTerms && results.matchedTerms.length > 0 && (
+                  <p className="mb-2 text-[11px] text-stone">
+                    Matched: {results.matchedTerms.map((m) => m.term).join(', ')}
+                  </p>
+                )}
+
+                {!hasResults ? (
+                  <p className="py-10 text-center text-sm text-stone">No results yet — try a different term.</p>
+                ) : (
+                  <div className="flex flex-col gap-3">
+                    {results!.designers.length > 0 && (
+                      <section>
+                        <p className="text-eyebrow px-1 py-1 text-stone">Designers</p>
+                        {results!.designers.map((d) => (
+                          <SearchResultRow
+                            key={d.userId}
+                            to={`/profile/${d.username}`}
+                            title={d.displayName}
+                            subtitle={d.headline ?? `@${d.username}`}
+                            imageUrl={d.photoUrl}
+                            icon={Users}
+                            onClick={close}
+                          />
+                        ))}
+                      </section>
+                    )}
+                    {results!.portfolios.length > 0 && (
+                      <section>
+                        <p className="text-eyebrow px-1 py-1 text-stone">Portfolios</p>
+                        {results!.portfolios.map((p) => (
+                          <SearchResultRow
+                            key={p.id}
+                            to={`/portfolio/${p.id}`}
+                            title={p.title}
+                            subtitle={p.category}
+                            imageUrl={p.thumbnailUrl}
+                            icon={Image}
+                            onClick={close}
+                          />
+                        ))}
+                      </section>
+                    )}
+                    {results!.jobs.length > 0 && (
+                      <section>
+                        <p className="text-eyebrow px-1 py-1 text-stone">Jobs</p>
+                        {results!.jobs.map((j) => (
+                          <SearchResultRow
+                            key={j.id}
+                            to={`/jobs/browse/${j.id}`}
+                            title={j.title}
+                            subtitle={j.companyName ?? 'Independent studio'}
+                            icon={Briefcase}
+                            onClick={close}
+                          />
+                        ))}
+                      </section>
+                    )}
+                    {results!.collaborations.length > 0 && (
+                      <section>
+                        <p className="text-eyebrow px-1 py-1 text-stone">Collaborations</p>
+                        {results!.collaborations.map((c) => (
+                          <SearchResultRow
+                            key={c.id}
+                            to={`/collaborations/${c.id}`}
+                            title={c.title}
+                            subtitle={c.category}
+                            icon={Handshake}
+                            onClick={close}
+                          />
+                        ))}
+                      </section>
+                    )}
+                    {results!.posts.length > 0 && (
+                      <section>
+                        <p className="text-eyebrow px-1 py-1 text-stone">Feed posts</p>
+                        {results!.posts.map((post) => (
+                          <SearchResultRow
+                            key={post.id}
+                            to={ROUTES.FEED}
+                            title={post.text ?? 'Shared media'}
+                            subtitle={post.postType.replace('_', ' ')}
+                            icon={Newspaper}
+                            onClick={close}
+                          />
+                        ))}
+                      </section>
+                    )}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => goToFullResults()}
+            disabled={!query.trim()}
+            data-search-row
+            className="-mx-6 border-t border-beige px-6 pt-3 text-center text-sm text-clay transition-colors duration-150 hover:text-charcoal focus-visible:text-charcoal focus-visible:outline-none disabled:opacity-40"
+          >
+            View all results{query.trim() && ` for "${query}"`}
+          </button>
         </div>
-      )}
-    </div>
+      </Modal>
+    </>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { searchApi } from '@/api/search.api';
 import { PostCard } from '@components/feed/PostCard';
 import { Input } from '@components/ui/Input';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Skeleton } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { Post } from '@/types/feed.types';
 
@@ -54,20 +54,24 @@ export function PostResults({ initialQuery }: PostResultsProps) {
 
       <div className="mt-6 space-y-4">
         {isLoading ? (
-          <Spinner label="Searching posts…" />
+          <div className="flex flex-col gap-4">
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} className="h-40 w-full rounded-2xl" />
+            ))}
+          </div>
         ) : error ? (
           <p className="text-sm text-terracotta">{error}</p>
         ) : !q.trim() ? (
-          <p className="text-sm text-stone">Type something to search feed posts.</p>
+          <EmptyState title="Search feed posts" description="Type something above to search across the community feed." className="py-16" />
         ) : items.length === 0 ? (
-          <p className="text-sm text-stone">No posts match your search.</p>
+          <EmptyState title="No posts found" description="Try a different search term." className="py-16" />
         ) : (
           items.map((post) => <PostCard key={post.id} post={post} />)
         )}
       </div>
 
       {hasMore && (
-        <button type="button" onClick={loadMore} className="mx-auto mt-6 block text-xs text-stone hover:text-clay">
+        <button type="button" onClick={loadMore} className="mx-auto mt-6 block text-xs text-stone transition-colors duration-150 hover:text-clay">
           Load more posts
         </button>
       )}

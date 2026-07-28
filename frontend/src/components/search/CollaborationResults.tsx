@@ -3,7 +3,7 @@ import { searchApi } from '@/api/search.api';
 import { CollaborationCard } from '@components/collaborations/CollaborationCard';
 import { Input } from '@components/ui/Input';
 import { Button } from '@components/ui/Button';
-import { Spinner } from '@components/ui/Spinner';
+import { Checkbox, EmptyState, Skeleton } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { Collaboration } from '@/types/collaboration.types';
 
@@ -45,26 +45,27 @@ export function CollaborationResults({ initialQuery }: CollaborationResultsProps
           }}
           className="sm:col-span-2"
         />
-        <label className="flex items-center gap-2 text-sm text-stone">
-          <input
-            type="checkbox"
-            checked={hasOpenPositions}
-            onChange={(e) => {
-              setPage(1);
-              setHasOpenPositions(e.target.checked);
-            }}
-          />
-          Open positions only
-        </label>
+        <Checkbox
+          label="Open positions only"
+          checked={hasOpenPositions}
+          onChange={(e) => {
+            setPage(1);
+            setHasOpenPositions(e.target.checked);
+          }}
+        />
       </div>
 
       <div className="mt-6">
         {isLoading ? (
-          <Spinner label="Loading collaborations…" />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {[0, 1, 2, 3].map((i) => (
+              <Skeleton key={i} className="h-40 w-full rounded-2xl" />
+            ))}
+          </div>
         ) : error ? (
           <p className="text-sm text-terracotta">{error}</p>
         ) : items.length === 0 ? (
-          <p className="text-sm text-stone">No collaborations match your filters.</p>
+          <EmptyState title="No collaborations found" description="Try a different search term or clear your filters." className="py-16" />
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {items.map((collaboration) => (

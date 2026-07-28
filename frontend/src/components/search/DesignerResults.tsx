@@ -3,7 +3,7 @@ import { searchApi } from '@/api/search.api';
 import { ProfileCard } from '@components/profile/ProfileCard';
 import { Input } from '@components/ui/Input';
 import { Select } from '@components/ui/Select';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Skeleton } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { PublicProfile } from '@/types/profile.types';
 
@@ -62,11 +62,15 @@ export function DesignerResults({ initialQuery }: DesignerResultsProps) {
 
       <div className="mt-6">
         {isLoading ? (
-          <Spinner label="Loading designers…" />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} className="h-44 w-full rounded-2xl" />
+            ))}
+          </div>
         ) : error ? (
           <p className="text-sm text-terracotta">{error}</p>
         ) : items.length === 0 ? (
-          <p className="text-sm text-stone">No designers match your filters.</p>
+          <EmptyState title="No designers found" description="Try a different search term or clear your filters." className="py-16" />
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {items.map((profile) => (
@@ -77,7 +81,7 @@ export function DesignerResults({ initialQuery }: DesignerResultsProps) {
       </div>
 
       {hasMore && (
-        <button type="button" onClick={loadMore} className="mx-auto mt-6 block text-xs text-stone hover:text-clay">
+        <button type="button" onClick={loadMore} className="mx-auto mt-6 block text-xs text-stone transition-colors duration-150 hover:text-clay">
           Load more designers
         </button>
       )}

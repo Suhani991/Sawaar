@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Input } from '@components/ui/Input';
 import { GlobalSearchOverview } from '@components/search/GlobalSearchOverview';
 import { DesignerResults } from '@components/search/DesignerResults';
 import { PortfolioResults } from '@components/search/PortfolioResults';
 import { JobResults } from '@components/search/JobResults';
 import { CollaborationResults } from '@components/search/CollaborationResults';
 import { PostResults } from '@components/search/PostResults';
-import { cn } from '@utils/cn';
+import { SearchBar, Tabs } from '@design-system/components';
 import type { SearchCategory } from '@/types/search.types';
 
 const TABS: Array<{ value: SearchCategory; label: string }> = [
@@ -31,41 +30,30 @@ export function SearchPage() {
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-1 font-display text-2xl text-charcoal">Search SAWAAR</h1>
-      <p className="mb-6 text-sm text-stone">
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <p className="text-eyebrow">Discovery</p>
+      <h1 className="font-display text-3xl text-charcoal">Search SAWAAR</h1>
+      <p className="mt-1 text-sm text-stone">
         Designers, portfolios, jobs, collaborations, and feed posts — powered by StyleSense AI tagging.
       </p>
 
-      <Input
-        placeholder='Try "minimalist beige bridal gowns" or "fashion illustrators in Delhi"…'
+      <SearchBar
         value={q}
-        onChange={(e) => handleSearch(e.target.value)}
-        className="mb-4"
+        onChange={handleSearch}
+        placeholder='Try "minimalist beige bridal gowns" or "fashion illustrators in Delhi"…'
+        className="mt-6 max-w-xl"
       />
 
-      <div className="mb-6 flex flex-wrap gap-2">
-        {TABS.map((tab) => (
-          <button
-            key={tab.value}
-            type="button"
-            onClick={() => setCategory(tab.value)}
-            className={cn(
-              'rounded-full px-3 py-1 text-xs font-medium transition',
-              category === tab.value ? 'bg-charcoal text-ivory' : 'bg-linen text-stone hover:bg-sand',
-            )}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <Tabs tabs={TABS} value={category} onChange={(value) => setCategory(value as SearchCategory)} className="mt-6" />
 
-      {category === 'all' && <GlobalSearchOverview q={q} onSeeAll={setCategory} />}
-      {category === 'designers' && <DesignerResults key={q} initialQuery={q} />}
-      {category === 'portfolios' && <PortfolioResults key={q} initialQuery={q} />}
-      {category === 'jobs' && <JobResults key={q} initialQuery={q} />}
-      {category === 'collaborations' && <CollaborationResults key={q} initialQuery={q} />}
-      {category === 'posts' && <PostResults key={q} initialQuery={q} />}
+      <div className="mt-8">
+        {category === 'all' && <GlobalSearchOverview q={q} onSeeAll={setCategory} />}
+        {category === 'designers' && <DesignerResults key={q} initialQuery={q} />}
+        {category === 'portfolios' && <PortfolioResults key={q} initialQuery={q} />}
+        {category === 'jobs' && <JobResults key={q} initialQuery={q} />}
+        {category === 'collaborations' && <CollaborationResults key={q} initialQuery={q} />}
+        {category === 'posts' && <PostResults key={q} initialQuery={q} />}
+      </div>
     </section>
   );
 }

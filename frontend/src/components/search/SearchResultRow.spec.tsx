@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { Briefcase } from 'lucide-react';
 import { SearchResultRow } from '@components/search/SearchResultRow';
 
 describe('SearchResultRow', () => {
@@ -14,13 +15,13 @@ describe('SearchResultRow', () => {
     expect(screen.getByText('Streetwear')).toBeInTheDocument();
   });
 
-  it('renders a fallback glyph when no image is provided', () => {
-    render(
+  it('renders a fallback icon when no image is provided', () => {
+    const { container } = render(
       <MemoryRouter>
-        <SearchResultRow to="/jobs/browse/1" title="Lead Designer" icon="💼" />
+        <SearchResultRow to="/jobs/browse/1" title="Lead Designer" icon={Briefcase} />
       </MemoryRouter>,
     );
-    expect(screen.getByText('💼')).toBeInTheDocument();
+    expect(container.querySelector('svg')).toBeInTheDocument();
   });
 
   it('calls onClick when the row is activated', () => {

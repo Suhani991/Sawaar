@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 import { searchApi } from '@/api/search.api';
 import { PortfolioCard } from '@components/portfolio/PortfolioCard';
 import { Input } from '@components/ui/Input';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Icon, Skeleton } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { PortfolioProject } from '@/types/portfolio.types';
 
@@ -52,34 +53,41 @@ export function PortfolioResults({ initialQuery }: PortfolioResultsProps) {
     <div>
       <Input placeholder='Try "minimalist beige bridal gowns"…' value={q} onChange={(e) => setQ(e.target.value)} />
 
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         {QUICK_FILTERS.map((term) => (
           <button
             key={term}
             type="button"
             onClick={() => setStyle((prev) => (prev === term ? '' : term))}
-            className={`rounded-full px-3 py-1 text-xs transition ${
+            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 ${
               style === term ? 'bg-charcoal text-ivory' : 'bg-linen text-stone hover:bg-sand'
             }`}
           >
             {term}
           </button>
         ))}
+        {garmentType && (
+          <button
+            type="button"
+            onClick={() => setGarmentType('')}
+            className="flex items-center gap-1 rounded-full bg-sand px-3 py-1 text-xs text-stone transition-colors duration-150 hover:text-terracotta"
+          >
+            {garmentType} <Icon icon={X} size="xs" />
+          </button>
+        )}
       </div>
-
-      {garmentType && (
-        <button type="button" onClick={() => setGarmentType('')} className="mt-2 text-xs text-stone hover:text-clay">
-          Clear garment type: {garmentType} ✕
-        </button>
-      )}
 
       <div className="mt-6">
         {isLoading ? (
-          <Spinner label="Loading portfolios…" />
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+            {[0, 1, 2, 3].map((i) => (
+              <Skeleton key={i} className="aspect-[4/5] w-full rounded-2xl" />
+            ))}
+          </div>
         ) : error ? (
           <p className="text-sm text-terracotta">{error}</p>
         ) : items.length === 0 ? (
-          <p className="text-sm text-stone">No portfolio projects match your filters.</p>
+          <EmptyState title="No portfolio projects found" description="Try a different search term or clear your filters." className="py-16" />
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
             {items.map((project) => (
@@ -90,7 +98,7 @@ export function PortfolioResults({ initialQuery }: PortfolioResultsProps) {
       </div>
 
       {hasMore && (
-        <button type="button" onClick={loadMore} className="mx-auto mt-6 block text-xs text-stone hover:text-clay">
+        <button type="button" onClick={loadMore} className="mx-auto mt-6 block text-xs text-stone transition-colors duration-150 hover:text-clay">
           Load more portfolios
         </button>
       )}

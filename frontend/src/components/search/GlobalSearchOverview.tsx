@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { searchApi } from '@/api/search.api';
 import { ProfileCard } from '@components/profile/ProfileCard';
 import { PortfolioCard } from '@components/portfolio/PortfolioCard';
 import { JobCard } from '@components/jobs/JobCard';
 import { CollaborationCard } from '@components/collaborations/CollaborationCard';
 import { PostCard } from '@components/feed/PostCard';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Icon, Skeleton } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { GlobalSearchResult, SearchCategory } from '@/types/search.types';
 
@@ -16,10 +17,14 @@ interface GlobalSearchOverviewProps {
 
 function SectionHeader({ title, onSeeAll }: { title: string; onSeeAll: () => void }) {
   return (
-    <div className="mb-3 flex items-center justify-between">
-      <h2 className="font-display text-lg text-charcoal">{title}</h2>
-      <button type="button" onClick={onSeeAll} className="text-xs text-clay hover:text-clay">
-        See all →
+    <div className="mb-4 flex items-center justify-between">
+      <h2 className="font-display text-xl text-charcoal">{title}</h2>
+      <button
+        type="button"
+        onClick={onSeeAll}
+        className="flex items-center gap-1 text-xs text-clay transition-colors duration-150 hover:text-charcoal"
+      >
+        See all <Icon icon={ArrowRight} size="xs" />
       </button>
     </div>
   );
@@ -45,10 +50,18 @@ export function GlobalSearchOverview({ q, onSeeAll }: GlobalSearchOverviewProps)
   }, [q]);
 
   if (!q.trim()) {
-    return <p className="text-sm text-stone">Type something above to search across SAWAAR.</p>;
+    return (
+      <EmptyState title="Search across SAWAAR" description="Type something above to search designers, portfolios, jobs, collaborations, and feed posts." className="py-16" />
+    );
   }
   if (isLoading) {
-    return <Spinner label="Searching…" />;
+    return (
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <Skeleton key={i} className="h-48 w-full rounded-2xl" />
+        ))}
+      </div>
+    );
   }
   if (error) {
     return <p className="text-sm text-terracotta">{error}</p>;
@@ -65,14 +78,16 @@ export function GlobalSearchOverview({ q, onSeeAll }: GlobalSearchOverviewProps)
     result.collaborations.length === 0;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       {result.matchedTerms.length > 0 && (
         <p className="text-xs text-stone">
           Matched: {result.matchedTerms.map((m) => `${m.term} (${m.field})`).join(', ')}
         </p>
       )}
 
-      {nothingFound && <p className="text-sm text-stone">No results across any category.</p>}
+      {nothingFound && (
+        <EmptyState title="No results" description="Nothing matched your search across any category." className="py-16" />
+      )}
 
       {result.designers.length > 0 && (
         <section>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Clock, Eye, Sparkles } from 'lucide-react';
 import { useDiscovery } from '@hooks/useDiscovery';
 import { useAuth } from '@hooks/useAuth';
 import { searchApi } from '@/api/search.api';
@@ -7,10 +8,12 @@ import { ProfileCard } from '@components/profile/ProfileCard';
 import { PortfolioCard } from '@components/portfolio/PortfolioCard';
 import { JobCard } from '@components/jobs/JobCard';
 import { CollaborationCard } from '@components/collaborations/CollaborationCard';
-import { EmptyState, Skeleton, Tag } from '@design-system/components';
+import { PostCard } from '@components/feed/PostCard';
+import { EmptyState, Icon, Skeleton, Tag } from '@design-system/components';
 import { GridLayout, SectionWrapper } from '@design-system/layouts';
 import { ROUTES } from '@constants/routes.constants';
 import type { AutocompleteSuggestion, SearchHistoryEntry } from '@/types/search.types';
+import type { Post } from '@/types/feed.types';
 
 function RecentActivity() {
   const [searches, setSearches] = useState<SearchHistoryEntry[]>([]);
@@ -29,7 +32,9 @@ function RecentActivity() {
     <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
       {searches.length > 0 && (
         <div>
-          <p className="text-eyebrow mb-3">Recently Searched</p>
+          <p className="text-eyebrow mb-3 flex items-center gap-1.5">
+            <Icon icon={Clock} size="xs" /> Recently Searched
+          </p>
           <div className="flex flex-wrap gap-2">
             {searches.map((entry) => (
               <Link key={entry.id} to={`${ROUTES.SEARCH}?q=${encodeURIComponent(entry.query ?? '')}`}>
@@ -41,7 +46,9 @@ function RecentActivity() {
       )}
       {viewed.length > 0 && (
         <div>
-          <p className="text-eyebrow mb-3">Recently Viewed</p>
+          <p className="text-eyebrow mb-3 flex items-center gap-1.5">
+            <Icon icon={Eye} size="xs" /> Recently Viewed
+          </p>
           <ul className="space-y-1 text-xs text-stone">
             {viewed.map((entry) => (
               <li key={entry.id} className="capitalize">
@@ -91,6 +98,38 @@ function PopularTags() {
   );
 }
 
+/** A second real, previously-unused endpoint — hand-curated editorial posts, distinct from the engagement-ranked trending rails. */
+function EditorialPicks() {
+  const [posts, setPosts] = useState<Post[] | null>(null);
+
+  useEffect(() => {
+    searchApi
+      .getEditorsPicks({ limit: 6 })
+      .then((result) => setPosts(result.items))
+      .catch(() => setPosts([]));
+  }, []);
+
+  if (posts !== null && posts.length === 0) return null;
+
+  return (
+    <SectionWrapper eyebrow="Discovery" title="Editorial Picks">
+      {posts === null ? (
+        <div className="flex flex-col gap-4">
+          {[0, 1].map((i) => (
+            <Skeleton key={i} className="h-48 w-full rounded-2xl" />
+          ))}
+        </div>
+      ) : (
+        <div className="flex flex-col gap-4">
+          {posts.map((post) => (
+            <PostCard key={post.id} post={post} />
+          ))}
+        </div>
+      )}
+    </SectionWrapper>
+  );
+}
+
 export function DiscoverPage() {
   const { isAuthenticated } = useAuth();
   const { recommendedDesigners, recommendedJobs, recommendedCollaborations, trendingPortfolios, isLoading } =
@@ -103,7 +142,9 @@ export function DiscoverPage() {
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
-      <p className="text-eyebrow">Curated for You</p>
+      <p className="text-eyebrow flex items-center gap-1.5">
+        <Icon icon={Sparkles} size="xs" /> Curated for You
+      </p>
       <h1 className="font-display text-3xl text-charcoal">Discover</h1>
       <p className="mt-1 text-sm text-stone">Recommended for you, and what&rsquo;s trending across SAWAAR.</p>
 
@@ -117,7 +158,7 @@ export function DiscoverPage() {
         </div>
       ) : nothingToShow ? (
         <div className="mt-10">
-          <EmptyState title="Nothing to discover yet" description="Check back soon as the community grows." />
+          <EmptyState title="Nothing to discover yet" description="Check back soon as the community grows." className="py-16" />
         </div>
       ) : (
         <div className="flex flex-col">
@@ -125,8 +166,10 @@ export function DiscoverPage() {
 
           <PopularTags />
 
+          <EditorialPicks />
+
           {isAuthenticated && recommendedDesigners.length > 0 && (
-            <SectionWrapper eyebrow="Discovery" title="Recommended Designers">
+            <SectionWrapper eyebrow="Discovery" title="Recommended Creators">
               <GridLayout columns={3}>
                 {recommendedDesigners.map((d) => (
                   <ProfileCard key={d.userId} profile={d} />

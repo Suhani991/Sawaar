@@ -4,7 +4,7 @@ import { JobCard } from '@components/jobs/JobCard';
 import { Input } from '@components/ui/Input';
 import { Select } from '@components/ui/Select';
 import { Button } from '@components/ui/Button';
-import { Spinner } from '@components/ui/Spinner';
+import { Checkbox, EmptyState, Skeleton } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { Job, JobEmploymentType } from '@/types/job.types';
 
@@ -83,25 +83,27 @@ export function JobResults({ initialQuery }: JobResultsProps) {
           <option value="senior">Senior</option>
         </Select>
       </div>
-      <label className="mt-3 flex items-center gap-2 text-sm text-stone">
-        <input
-          type="checkbox"
-          checked={remote}
-          onChange={(e) => {
-            setPage(1);
-            setRemote(e.target.checked);
-          }}
-        />
-        Remote only
-      </label>
+      <Checkbox
+        className="mt-3"
+        label="Remote only"
+        checked={remote}
+        onChange={(e) => {
+          setPage(1);
+          setRemote(e.target.checked);
+        }}
+      />
 
       <div className="mt-6">
         {isLoading ? (
-          <Spinner label="Loading jobs…" />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {[0, 1, 2, 3].map((i) => (
+              <Skeleton key={i} className="h-52 w-full rounded-2xl" />
+            ))}
+          </div>
         ) : error ? (
           <p className="text-sm text-terracotta">{error}</p>
         ) : jobs.length === 0 ? (
-          <p className="text-sm text-stone">No jobs match your filters.</p>
+          <EmptyState title="No jobs found" description="Try a different search term or clear your filters." className="py-16" />
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {jobs.map((job) => (
