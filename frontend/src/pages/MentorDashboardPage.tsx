@@ -101,9 +101,10 @@ export function MentorDashboardPage() {
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10">
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <div>
-        <h1 className="font-display text-2xl font-semibold text-clay">Style Mentor AI</h1>
+        <p className="text-eyebrow">AI Insights</p>
+        <h1 className="font-display text-3xl text-charcoal">Style Mentor AI</h1>
         <p className="mt-1 max-w-2xl text-sm text-stone">
           A mentor that already knows your work. Every answer is grounded in your real portfolio,
           your StyleSense tags and your TrendPulse score — not generic advice.

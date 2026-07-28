@@ -1,18 +1,31 @@
 # SAWAAR
 
-AI-powered professional networking platform for fashion designers — a B.Tech Final Year Project.
+**"Stitch Your Story"** — an AI-powered professional networking platform for fashion designers and the recruiters/brands who hire them. A B.Tech Final Year Project, built incrementally to a production-quality standard.
 
 Full architecture, roadmap, and design rationale: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+Frontend design system reference: [frontend/docs/DESIGN-SYSTEM.md](frontend/docs/DESIGN-SYSTEM.md) and [frontend/docs/COMPONENT-LIBRARY.md](frontend/docs/COMPONENT-LIBRARY.md)
+
+## What's built
+
+SAWAAR is feature-complete across three coupled systems:
+
+- **Professional social network** — auth, designer/recruiter profiles, portfolios with AI tagging, a community feed (posts/likes/comments/bookmarks/follows), real-time messaging (Socket.io — typing indicators, read receipts, file/image sharing, group conversations), notifications, and global search/discovery.
+- **Recruitment marketplace** — job board, applications, an applicant/candidate pipeline, recruiter dashboards, and per-job analytics.
+- **AI inference layer** — **StyleSense** (portfolio image tagging), **TrendPulse** (trend-alignment scoring against the current fashion cycle), **TalentMatch** (job↔designer recommendation), and **Style Mentor** (a portfolio-grounded AI chat/advice surface) — each a first-class backend service whose outputs (tags, scores, recommendations) are versioned and reused across search, ranking, and matching.
+- **Designer collaboration** — a peer-to-peer project board (Kanban tasks, team management, invitations, AI-recommended collaborators).
+- **Admin panel** — platform dashboard, user/job/content moderation, report queue, AI-pipeline monitoring, audit log, and platform settings, gated behind `admin`/`super_admin` roles.
+
+The frontend ships one unified editorial design system ("Atelier" — see the design-system docs above) across every screen, is fully code-split per route, and includes a top-level error boundary and accessible focus/skip-navigation handling.
 
 ## Monorepo layout
 
 ```
 sawaar/
-├── frontend/     React 19 + Vite + TypeScript (client app)
-├── backend/      Node.js + Express + TypeScript (API + Socket.io)
+├── frontend/     React 19 + Vite + TypeScript client (Tailwind v4, the "Atelier" design system)
+├── backend/      Node.js + Express + TypeScript API + Socket.io (MongoDB via Mongoose)
 ├── shared/       TypeScript types/enums shared between frontend and backend
 ├── docs/         Architecture and planning documents
-├── scripts/      Repo-wide automation scripts
+├── scripts/      Repo-wide automation scripts (env setup, etc.)
 ├── docker/       Dockerfiles for each app
 ├── .github/      Issue templates, PR template, CI workflow
 └── docker-compose.yml
@@ -25,7 +38,8 @@ This is an **npm workspaces** monorepo — one `npm install` at the repo root in
 - Node.js >= 20
 - npm >= 10
 - A MongoDB connection string (local via Docker, or a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster)
-- (Optional, for later sprints) Cloudinary account credentials
+- A [Cloudinary](https://cloudinary.com/) account (free tier is enough) for portfolio/profile/chat media uploads
+- A free [Gemini API key](https://aistudio.google.com/apikey) (`GEMINI_API_KEY`) — powers StyleSense/TrendPulse/TalentMatch/Style Mentor; left blank, AI analysis fails closed per item without blocking the rest of the app
 
 ## Getting started
 
@@ -35,9 +49,12 @@ npm install
 
 # 2. Copy environment templates (creates .env, backend/.env, frontend/.env)
 npm run setup:env
-# then fill in real values (MONGO_URI, JWT secrets, Cloudinary keys, ...)
+# then fill in real values (MONGO_URI, JWT secrets, Cloudinary keys, AI provider key, ...)
 
-# 3. Run both apps in dev mode concurrently
+# 3. Start MongoDB locally (if not using Atlas)
+docker compose up mongo -d
+
+# 4. Run both apps in dev mode concurrently
 npm run dev
 
 # ...or run one at a time
@@ -45,18 +62,21 @@ npm run dev:backend
 npm run dev:frontend
 ```
 
-- Backend dev server: http://localhost:5000 (health check at `/api/v1/health`)
-- Frontend dev server: http://localhost:5173
+- Backend dev server: **http://localhost:5050** (health check at `/api/v1/health`) — the port comes from `backend/.env`'s `PORT`; the Dockerized backend (below) instead listens on `5000`.
+- Frontend dev server: **http://localhost:5173**
 
 ## Common scripts (run from repo root)
 
-| Script              | Description                               |
-| ------------------- | ----------------------------------------- |
-| `npm run dev`       | Run backend + frontend concurrently       |
-| `npm run build`     | Build shared, then backend, then frontend |
-| `npm run lint`      | Lint backend + frontend                   |
-| `npm run typecheck` | Type-check backend + frontend             |
-| `npm run format`    | Format the whole repo with Prettier       |
+| Script              | Description                                |
+| ------------------- | ------------------------------------------ |
+| `npm run dev`       | Run backend + frontend concurrently        |
+| `npm run build`     | Build shared, then backend, then frontend  |
+| `npm run lint`      | Lint backend + frontend                    |
+| `npm run typecheck` | Type-check backend + frontend              |
+| `npm run test`      | Run backend + frontend test suites         |
+| `npm run format`    | Format the whole repo with Prettier        |
+
+Each workspace also exposes its own scripts (`npm run lint --workspace=frontend`, etc.) — see [frontend/README.md](frontend/README.md) and the `backend/package.json` scripts block.
 
 ## Docker
 
@@ -64,8 +84,14 @@ npm run dev:frontend
 docker compose up --build
 ```
 
-Spins up MongoDB, the backend API, and the frontend (served via a static preview build) as three containers. See [docker-compose.yml](docker-compose.yml).
+Spins up MongoDB, the backend API, and the frontend (built and served via Nginx) as three containers:
+
+- Frontend: **http://localhost:8080**
+- Backend: **http://localhost:5000** (`API_PREFIX=/api/v1`)
+- MongoDB: `localhost:27017`
+
+Cloudinary and JWT secrets are read from the shell environment (or a `.env` file at the repo root) with safe local-dev defaults for JWT secrets — override `CLOUDINARY_*` for uploads to work, and never reuse the default JWT secrets outside local development.
 
 ## Project status
 
-Sprint 1 (project foundation) — scaffolding only. No business features (auth, portfolios, AI, jobs, chat) are implemented yet. See [docs/ARCHITECTURE.md § Epic → Sprint → Task Roadmap](docs/ARCHITECTURE.md#15-epic--sprint--task-roadmap) for what comes next.
+All planned feature sprints are complete — see [docs/ARCHITECTURE.md § Epic → Sprint → Task Roadmap](docs/ARCHITECTURE.md#15-epic--sprint--task-roadmap) for the full history, and the design-system docs for how the UI was progressively migrated onto one shared component library. The application is in its final production-readiness/audit pass (code-splitting, accessibility, documentation, and cross-page consistency).

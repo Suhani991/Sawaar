@@ -59,28 +59,32 @@ export function CreateCollaborationPage() {
   }
 
   return (
-    <section className="mx-auto max-w-2xl px-4 py-10">
-      <Card>
-        <h1 className="font-display text-2xl font-semibold text-clay">Start a Collaboration</h1>
+    <section className="mx-auto max-w-2xl px-4 py-8 sm:py-10">
+      <p className="text-eyebrow">Collaborations</p>
+      <Card className="mt-2">
+        <h1 className="font-display text-3xl text-charcoal">Start a Collaboration</h1>
         <p className="mt-1 text-sm text-stone">
           Describe your project so the right collaborators can find it — or you can invite them directly.
         </p>
 
         <div className="mt-6 flex flex-col gap-4">
-          <Input label="Project title" value={title} onChange={(event) => setTitle(event.target.value)} />
+          <Input name="title" label="Project title" value={title} onChange={(event) => setTitle(event.target.value)} />
           <TextArea
+            name="description"
             label="Description"
             value={description}
             onChange={(event) => setDescription(event.target.value)}
           />
-          <Input label="Fashion category" value={category} onChange={(event) => setCategory(event.target.value)} />
+          <Input name="category" label="Fashion category" value={category} onChange={(event) => setCategory(event.target.value)} />
           <Input
+            name="requiredSkills"
             label="Required skills (comma-separated)"
             placeholder="Pattern Making, Draping, Illustration"
             value={requiredSkills}
             onChange={(event) => setRequiredSkills(event.target.value)}
           />
           <Input
+            name="expectedDeliverables"
             label="Expected deliverables (comma-separated)"
             placeholder="Final lookbook, 5 garments"
             value={expectedDeliverables}
@@ -89,6 +93,7 @@ export function CreateCollaborationPage() {
 
           <div className="grid grid-cols-2 gap-4">
             <Select
+              name="projectType"
               label="Project type"
               value={projectType}
               onChange={(event) => setProjectType(event.target.value as ProjectType)}
@@ -100,6 +105,7 @@ export function CreateCollaborationPage() {
               ))}
             </Select>
             <Select
+              name="visibility"
               label="Visibility"
               value={visibility}
               onChange={(event) => setVisibility(event.target.value as 'public' | 'private')}
@@ -110,6 +116,7 @@ export function CreateCollaborationPage() {
           </div>
 
           <Input
+            name="maxTeamSize"
             label="Maximum team size"
             type="number"
             min={1}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatDate } from '@utils/formatDate';
 import type { TrendHistoryPoint } from '@/types/trend.types';
 
 interface TrendTimelineProps {
@@ -15,10 +16,6 @@ const PAD_BOTTOM = 28;
 const PLOT_W = WIDTH - PAD_LEFT - PAD_RIGHT;
 const PLOT_H = HEIGHT - PAD_TOP - PAD_BOTTOM;
 const Y_TICKS = [0, 25, 50, 75, 100];
-
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-}
 
 /**
  * Trend score over time — a single series, so no legend (the heading names it).

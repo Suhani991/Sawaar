@@ -1,9 +1,11 @@
-# SAWAAR Component Library (Sprint 17A)
+# SAWAAR Component Library (built Sprint 17A, migrated in Sprints 17B–17L)
 
-Foundational sprint — reusable design-system pieces only. **No existing page
-was redesigned or rewired in this sprint.** Everything below is available at
-`@design-system` but not yet imported by any route/page; see [§ Migration
-strategy](#migration-strategy) for how that changes in a later sprint.
+Originally shipped as a foundational, zero-call-site library — every
+subsequent Sprint 17 migrated one feature area onto it screen by screen (see
+[§ Migration status](#migration-status)). As of the Sprint 17M
+production-readiness pass, every page in the app is built on these
+components; there is no remaining screen using an ad-hoc `<table>`,
+`window.confirm`/`window.prompt`, or a hand-rolled modal overlay.
 
 Grounded in the reference image supplied for this sprint: a hybrid
 icon-sidebar + top-nav shell, warm ivory canvas, rounded-2xl/3xl imagery,
@@ -67,12 +69,13 @@ src/design-system/
 | `EmptyState` | Icon + title + description + optional action. |
 | `Skeleton` / `SkeletonText` | Loading placeholders — `animate-pulse` + `bg-sand`. |
 
-### Chrome (generic — not wired into the app)
+### Chrome
 | Component | Notes |
 | --- | --- |
-| `Navbar` / `NavbarBrand` | Presentational top nav shell. Distinct from `@components/layout/Navbar`, which reads live auth state. |
-| `Sidebar` | Icon+label vertical nav, rose-tinted active state, optional badge counts and a `footer` slot (for an upsell card / botanical accent). |
-| `Footer` | Wordmark + tagline + optional link columns. |
+| `Navbar` / `NavbarBrand` | Presentational top nav shell. Distinct from `@components/layout/Navbar`, which reads live auth state — generic version not wired into the app. |
+| `Sidebar` | Icon+label vertical nav, rose-tinted active state, optional badge counts and a `footer` slot. Distinct from `@components/layout/Sidebar` (`AppSidebar`), the real role-aware nav — generic version not wired into the app. |
+| `Footer` | Wordmark + tagline + optional link columns. Not currently wired into any layout — the app has no site footer today. |
+| `SkipLink` (added Sprint 17M) | "Skip to main content" — visually hidden until focused. Wired into all three layouts (`MainLayout`, `AuthLayout`, `AdminLayout`), pairing with each layout's `id="main-content"` landmark. |
 
 ### Content cards (`components/cards/`)
 | Component | Notes |
@@ -114,32 +117,30 @@ page-level component, out of scope for this foundational sprint); the new
 `design-system/components/cards/PortfolioCard` doesn't repeat the mistake,
 relying on `.hover-lift`'s own shadow/translate effect instead.
 
-## Migration strategy
+## Migration status
 
-This sprint intentionally ships a library with zero call sites. A future
-sprint migrates existing pages onto it, screen by screen:
+Complete. Every feature area was migrated in its own Sprint 17 pass — Home
+(17D), Portfolio (17E), Feed/Discovery (17F), Jobs/Recruiter (17G),
+Messaging/Collaboration (17H), Notifications (17I), Search/Discover (17J),
+Analytics (17K), Admin (17L), with a final cross-app consistency/accessibility
+pass in 17M. Notably: `Table`/`Pagination` replaced every hand-rolled admin
+`<table>`; `Dialog` replaced every `window.confirm`/`window.prompt` call in
+the app (admin actions, task/comment/collaboration deletes, application
+withdrawal, group deletion); `Modal` underlies every inline overlay
+(`ApplyJobModal`, `CreatePostModal`, `GroupSettingsModal`, `NewConversationModal`,
+`ForwardModal`, …); the domain cards (`ProfileCard`, `PortfolioCard` under
+`@components/portfolio`, `JobCard` under `@components/jobs`,
+`CollaborationCard`, `PostCard`) each map their own real domain type and
+intentionally stay separate from the generic `@design-system/cards/*`
+variants of the same name (documented in each pair's own file).
 
-1. **Start with net-new or low-risk screens** — anything not yet built, or a
-   screen already due for other changes — so the first migrations don't
-   collide with unrelated work.
-2. **Swap primitives 1:1 first**: `Table`, `Pagination`, `EmptyState`,
-   `Skeleton` replace hand-rolled equivalents (the admin pages from Sprint 16
-   are the clearest targets — they built ad-hoc tables and
-   `window.confirm`/`window.prompt` flows that `Table`/`Dialog` now cover).
-3. **Replace inline modals** (`ApplyJobModal`, `CreatePostModal`,
-   `GroupSettingsModal`, …) with `Modal`/`Dialog` one at a time — same
-   `bg-ivory/80` overlay convention, so nothing visually jars mid-migration.
-4. **Chrome last**: `@components/layout/Navbar` and `MainLayout` carry live
-   auth/routing logic the generic `Navbar`/`Sidebar` don't have — migrate
-   these only once the surrounding pages already use the design system, by
-   composing the generic shell with the app's real data via `brand`/`items`/
-   `right`/`footer` slots.
-5. **Cards last of all**: `FeedCard`/`JobCard`/`PortfolioCard`/`InsightCard`
-   require mapping real domain types (`Post`, `Job`, `PortfolioProject`,
-   `AIImageAnalysis`/`TrendScore`/etc.) onto the generic props — do this
-   screen by screen, verifying visually against the reference image each time
-   rather than in one large sweep.
-
-At every step: keep the CSS-cascade rule above in mind, and prefer deleting
-the old ad-hoc implementation once a screen fully migrates rather than
-leaving two parallel versions.
+**Known, intentionally-deferred debt:** a handful of design-system pieces
+built in Sprint 17A have no real call site yet — `Breadcrumb`, `Radio`,
+`Accordion`, `FabricTexture`, `PaperTexture`, the generic `Footer`, and the
+generic `cards/FeedCard` (the app's feed uses the domain-wired `PostCard`
+instead). None are duplicates of something in active use; they're left
+in place rather than deleted or force-wired into a page, since either would
+be scope creep for a "polish, don't redesign" pass. A future sprint that adds
+breadcrumbs to detail pages, a site footer, or a radio-based form control is
+the natural place to pick them up — or to remove them if they're confirmed
+unneeded.

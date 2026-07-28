@@ -9,8 +9,7 @@ import { ProfileHeader } from '@components/profile/ProfileHeader';
 import { ProfileDetailsSection } from '@components/profile/ProfileDetailsSection';
 import { FeaturedWorkSection } from '@components/profile/FeaturedWorkSection';
 import { Button } from '@components/ui/Button';
-import { Spinner } from '@components/ui/Spinner';
-import { Icon } from '@design-system/components';
+import { Icon, Skeleton } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { PublicProfile } from '@/types/profile.types';
@@ -70,9 +69,10 @@ export function PublicProfilePage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Spinner label="Loading profile…" />
-      </div>
+      <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+        <Skeleton className="h-40 w-full rounded-2xl" />
+        <Skeleton className="mt-6 h-64 w-full rounded-2xl" />
+      </section>
     );
   }
 

@@ -8,12 +8,11 @@ import { Input } from '@components/ui/Input';
 import { TextArea } from '@components/ui/TextArea';
 import { Card } from '@components/ui/Card';
 import { Select } from '@components/ui/Select';
-import { Spinner } from '@components/ui/Spinner';
 import { Badge } from '@components/ui/Badge';
 import { MediaUpload } from '@components/portfolio/MediaUpload';
 import { ImagePreview } from '@components/portfolio/ImagePreview';
 import { VideoPreview } from '@components/portfolio/VideoPreview';
-import { Icon, Tag } from '@design-system/components';
+import { Dialog, Icon, Skeleton, Tag } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import { parseCommaList } from '@utils/parseCommaList';
@@ -51,6 +50,9 @@ export function EditPortfolioProjectPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [confirmDeleteMediaId, setConfirmDeleteMediaId] = useState<string | null>(null);
+  const [confirmDeleteProject, setConfirmDeleteProject] = useState(false);
+  const [isDeletingProject, setIsDeletingProject] = useState(false);
 
   const {
     register,
@@ -105,12 +107,13 @@ export function EditPortfolioProjectPage() {
   }
 
   async function handleDeleteMedia(mediaId: string): Promise<void> {
-    if (!window.confirm('Remove this media item?')) return;
     try {
       await portfolioApi.deleteMedia(mediaId);
       setMedia((current) => current.filter((item) => item.id !== mediaId));
     } catch (error) {
       setActionError(getApiErrorMessage(error, 'Could not remove media.'));
+    } finally {
+      setConfirmDeleteMediaId(null);
     }
   }
 
@@ -125,11 +128,16 @@ export function EditPortfolioProjectPage() {
   }
 
   async function handleDeleteProject(): Promise<void> {
-    if (!id || !window.confirm('Delete this project and all its media? This cannot be undone.')) {
-      return;
+    if (!id) return;
+    setIsDeletingProject(true);
+    try {
+      await portfolioApi.deleteProject(id);
+      navigate(ROUTES.PORTFOLIO_MY);
+    } catch (error) {
+      setActionError(getApiErrorMessage(error, 'Could not delete the project.'));
+      setIsDeletingProject(false);
+      setConfirmDeleteProject(false);
     }
-    await portfolioApi.deleteProject(id);
-    navigate(ROUTES.PORTFOLIO_MY);
   }
 
   async function handleReorder(index: number, direction: -1 | 1): Promise<void> {
@@ -154,9 +162,12 @@ export function EditPortfolioProjectPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Spinner label="Loading project…" />
-      </div>
+      <section className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
+        <div className="flex flex-col gap-6">
+          <Skeleton className="h-10 w-1/2" />
+          <Skeleton className="h-64 w-full rounded-2xl" />
+        </div>
+      </section>
     );
   }
 
@@ -198,8 +209,8 @@ export function EditPortfolioProjectPage() {
             <Input label="Tags (comma-separated)" {...register('tags')} />
             {tagPreview.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">
-                {tagPreview.map((tag) => (
-                  <Tag key={tag}>{tag}</Tag>
+                {tagPreview.map((tag, i) => (
+                  <Tag key={`${tag}-${i}`}>{tag}</Tag>
                 ))}
               </div>
             )}
@@ -219,7 +230,7 @@ export function EditPortfolioProjectPage() {
             <Button type="submit" isLoading={isSubmitting}>
               Save changes
             </Button>
-            <Button type="button" variant="danger" onClick={handleDeleteProject}>
+            <Button type="button" variant="danger" onClick={() => setConfirmDeleteProject(true)}>
               Delete project
             </Button>
           </div>
@@ -238,13 +249,13 @@ export function EditPortfolioProjectPage() {
                   <VideoPreview
                     src={item.url}
                     posterUrl={item.thumbnailUrl}
-                    onRemove={() => handleDeleteMedia(item.id)}
+                    onRemove={() => setConfirmDeleteMediaId(item.id)}
                   />
                 ) : (
                   <ImagePreview
                     src={item.url}
                     alt={project.title}
-                    onRemove={() => handleDeleteMedia(item.id)}
+                    onRemove={() => setConfirmDeleteMediaId(item.id)}
                   />
                 )}
 
@@ -291,6 +302,25 @@ export function EditPortfolioProjectPage() {
           <MediaUpload onUpload={handleMediaUpload} />
         </div>
       </Card>
+
+      <Dialog
+        isOpen={confirmDeleteMediaId !== null}
+        onClose={() => setConfirmDeleteMediaId(null)}
+        onConfirm={() => confirmDeleteMediaId && handleDeleteMedia(confirmDeleteMediaId)}
+        title="Remove this media item?"
+        confirmLabel="Remove"
+        tone="danger"
+      />
+      <Dialog
+        isOpen={confirmDeleteProject}
+        onClose={() => setConfirmDeleteProject(false)}
+        onConfirm={handleDeleteProject}
+        title="Delete this project and all its media?"
+        description="This cannot be undone."
+        confirmLabel="Delete"
+        tone="danger"
+        isConfirming={isDeletingProject}
+      />
     </section>
   );
 }

@@ -78,7 +78,7 @@ export function MessageBubble({
               <textarea
                 value={editText}
                 onChange={(event) => setEditText(event.target.value)}
-                className="min-h-[3rem] w-64 rounded-md bg-linen p-2 text-sm text-charcoal focus:outline-none"
+                className="min-h-[3rem] w-64 rounded-md bg-linen p-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-clay"
               />
               <div className="flex gap-2 text-xs">
                 <button type="button" onClick={saveEdit} className="text-clay hover:underline">

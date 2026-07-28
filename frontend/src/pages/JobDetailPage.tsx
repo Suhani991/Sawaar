@@ -107,8 +107,8 @@ export function JobDetailPage() {
           <div className="mt-5">
             <p className="text-eyebrow">Required Skills</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              {job.requiredSkills.map((skill) => (
-                <Badge key={skill} tone="gold">
+              {job.requiredSkills.map((skill, i) => (
+                <Badge key={`${skill}-${i}`} tone="gold">
                   {skill}
                 </Badge>
               ))}
@@ -120,8 +120,8 @@ export function JobDetailPage() {
           <div className="mt-4">
             <p className="text-eyebrow">Preferred Skills</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              {job.preferredSkills.map((skill) => (
-                <Badge key={skill}>{skill}</Badge>
+              {job.preferredSkills.map((skill, i) => (
+                <Badge key={`${skill}-${i}`}>{skill}</Badge>
               ))}
             </div>
           </div>

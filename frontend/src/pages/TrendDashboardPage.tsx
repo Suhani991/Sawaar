@@ -3,7 +3,7 @@ import { trendApi } from '@/api/trend.api';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Card } from '@components/ui/Card';
-import { Spinner } from '@components/ui/Spinner';
+import { Skeleton } from '@design-system/components';
 import { TrendScoreMeter } from '@components/trend/TrendScoreMeter';
 import { TrendBars } from '@components/trend/TrendBars';
 import { TrendTimeline } from '@components/trend/TrendTimeline';
@@ -57,9 +57,12 @@ export function TrendDashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Spinner label="Loading your trend report…" />
-      </div>
+      <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="flex flex-col gap-6">
+          <Skeleton className="h-40 w-full rounded-2xl" />
+          <Skeleton className="h-64 w-full rounded-2xl" />
+        </div>
+      </section>
     );
   }
 
@@ -74,10 +77,11 @@ export function TrendDashboardPage() {
     : [];
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-10">
+    <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-clay">TrendPulse AI</h1>
+          <p className="text-eyebrow">AI Insights</p>
+          <h1 className="font-display text-3xl text-charcoal">TrendPulse AI</h1>
           <p className="mt-1 max-w-xl text-sm text-stone">
             How closely your portfolio tracks the current fashion cycle. This measures trend
             alignment — not the quality or originality of your work.

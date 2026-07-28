@@ -119,12 +119,14 @@ export function AdminJobsPage() {
       <Card>
         <div className="flex flex-wrap items-end gap-3">
           <Input
+            name="q"
             label="Search"
             placeholder="Job title or company"
             value={filters.q ?? ''}
             onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value || undefined, page: 1 }))}
           />
           <Select
+            name="status"
             label="Status"
             value={filters.status ?? ''}
             disabled={showExpiredOnly}

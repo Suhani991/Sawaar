@@ -103,7 +103,7 @@ export function InvitationPanel({ collaborationId, canManage }: InvitationPanelP
   return (
     <div className="flex flex-col gap-4">
       <Card>
-        <h3 className="font-display text-base text-charcoal">Invite a Designer</h3>
+        <h2 className="font-display text-base text-charcoal">Invite a Designer</h2>
         <div className="mt-3 flex flex-col gap-3">
           <Input
             placeholder="Search by name or username…"
@@ -131,7 +131,7 @@ export function InvitationPanel({ collaborationId, canManage }: InvitationPanelP
               ))}
             </div>
           )}
-          <Select label="Role" value={role} onChange={(event) => setRole(event.target.value as CollaborationRole)}>
+          <Select name="role" label="Role" value={role} onChange={(event) => setRole(event.target.value as CollaborationRole)}>
             {INVITABLE_ROLES.map((r) => (
               <option key={r} value={r}>
                 {COLLABORATION_ROLE_LABELS[r]}
@@ -147,7 +147,7 @@ export function InvitationPanel({ collaborationId, canManage }: InvitationPanelP
       </Card>
 
       <div>
-        <h3 className="font-display text-base text-charcoal">Invitations</h3>
+        <h2 className="font-display text-base text-charcoal">Invitations</h2>
         {invitations.length === 0 ? (
           <EmptyState title="No invitations sent yet" className="py-8" />
         ) : (

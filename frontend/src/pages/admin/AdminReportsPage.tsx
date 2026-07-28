@@ -4,8 +4,7 @@ import { Card } from '@components/ui/Card';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Select } from '@components/ui/Select';
-import { ConfirmActionModal } from '@components/admin/ConfirmActionModal';
-import { EmptyState, Skeleton } from '@design-system/components';
+import { Dialog, EmptyState, Skeleton } from '@design-system/components';
 import { adminApi } from '@/api/admin.api';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { AdminReport, ReportStatus, ReportTargetType } from '@/types/admin.types';
@@ -94,13 +93,14 @@ export function AdminReportsPage() {
 
       <Card>
         <div className="flex flex-wrap gap-3">
-          <Select label="Status" value={status} onChange={(e) => setStatus(e.target.value as ReportStatus | '')}>
+          <Select name="status" label="Status" value={status} onChange={(e) => setStatus(e.target.value as ReportStatus | '')}>
             <option value="">All statuses</option>
             <option value="open">Open</option>
             <option value="resolved">Resolved</option>
             <option value="dismissed">Dismissed</option>
           </Select>
           <Select
+            name="targetType"
             label="Target Type"
             value={targetType}
             onChange={(e) => setTargetType(e.target.value as ReportTargetType | '')}
@@ -175,44 +175,44 @@ export function AdminReportsPage() {
         </div>
       )}
 
-      <ConfirmActionModal
+      <Dialog
         isOpen={pendingModal?.kind === 'resolve'}
         onClose={() => setPendingModal(null)}
         title="Resolve this report?"
         noteLabel="Resolution note (optional)"
         confirmLabel="Resolve"
-        isSubmitting={isSubmittingModal}
+        isConfirming={isSubmittingModal}
         onConfirm={handleModalConfirm}
       />
-      <ConfirmActionModal
+      <Dialog
         isOpen={pendingModal?.kind === 'dismiss'}
         onClose={() => setPendingModal(null)}
         title="Dismiss this report?"
         noteLabel="Dismissal note (optional)"
         confirmLabel="Dismiss"
-        isSubmitting={isSubmittingModal}
+        isConfirming={isSubmittingModal}
         onConfirm={handleModalConfirm}
       />
-      <ConfirmActionModal
+      <Dialog
         isOpen={pendingModal?.kind === 'hide'}
         onClose={() => setPendingModal(null)}
         title="Hide this content?"
         description="It stays on record but is no longer visible to other users."
         noteLabel="Note (optional)"
         confirmLabel="Hide"
-        confirmVariant="danger"
-        isSubmitting={isSubmittingModal}
+        tone="danger"
+        isConfirming={isSubmittingModal}
         onConfirm={handleModalConfirm}
       />
-      <ConfirmActionModal
+      <Dialog
         isOpen={pendingModal?.kind === 'remove'}
         onClose={() => setPendingModal(null)}
         title="Remove this content?"
         description="This takes the content down. This cannot be undone."
         noteLabel="Note (optional)"
         confirmLabel="Remove"
-        confirmVariant="danger"
-        isSubmitting={isSubmittingModal}
+        tone="danger"
+        isConfirming={isSubmittingModal}
         onConfirm={handleModalConfirm}
       />
     </div>

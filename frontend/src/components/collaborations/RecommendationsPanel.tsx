@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { collaborationRecommendationApi } from '@/api/collaboration-recommendation.api';
 import { Badge } from '@components/ui/Badge';
 import { Card } from '@components/ui/Card';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Skeleton } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { RecommendedCollaborator } from '@/types/collaboration-recommendation.types';
 
@@ -24,7 +24,13 @@ export function RecommendationsPanel({ collaborationId }: RecommendationsPanelPr
   }, [collaborationId]);
 
   if (isLoading) {
-    return <Spinner label="Finding recommended collaborators…" />;
+    return (
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {[0, 1].map((i) => (
+          <Skeleton key={i} className="h-40 w-full rounded-2xl" />
+        ))}
+      </div>
+    );
   }
 
   if (error) {
@@ -32,7 +38,13 @@ export function RecommendationsPanel({ collaborationId }: RecommendationsPanelPr
   }
 
   if (recommendations.length === 0) {
-    return <p className="text-sm text-stone">No recommended collaborators yet — add required skills to this project to get matches.</p>;
+    return (
+      <EmptyState
+        title="No recommended collaborators yet"
+        description="Add required skills to this project to get matches."
+        className="py-12"
+      />
+    );
   }
 
   return (
@@ -47,12 +59,12 @@ export function RecommendationsPanel({ collaborationId }: RecommendationsPanelPr
 
           <div className="flex flex-wrap gap-1.5">
             {entry.matchedSkills.map((skill) => (
-              <Badge key={skill} tone="success">
+              <Badge key={`matched-${skill}`} tone="success">
                 {skill}
               </Badge>
             ))}
             {entry.missingSkills.map((skill) => (
-              <Badge key={skill} tone="danger">
+              <Badge key={`missing-${skill}`} tone="danger">
                 {skill}
               </Badge>
             ))}

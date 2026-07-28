@@ -91,6 +91,7 @@ function ApplicantRow({ application, onUpdated }: { application: Application; on
 
       <div className="flex items-end gap-2 border-t border-beige/60 pt-3">
         <TextArea
+          name="recruiterNotes"
           label="Recruiter notes (private)"
           value={notes}
           onChange={(event) => setNotes(event.target.value)}

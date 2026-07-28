@@ -83,6 +83,7 @@ export function AdminSettingsPage() {
         </div>
         <div className="mt-4">
           <Input
+            name="maintenanceMessage"
             label="Maintenance Message"
             value={config.maintenanceMessage ?? ''}
             onChange={(e) => setConfig({ ...config, maintenanceMessage: e.target.value })}
@@ -111,12 +112,14 @@ export function AdminSettingsPage() {
         <h2 className="font-display text-lg text-charcoal">Homepage Configuration</h2>
         <div className="mt-4 flex flex-col gap-3">
           <Input
+            name="heroHeadline"
             label="Hero Headline"
             value={config.homepageConfig.heroHeadline}
             onChange={(e) => setConfig({ ...config, homepageConfig: { ...config.homepageConfig, heroHeadline: e.target.value } })}
             onBlur={() => save({ homepageConfig: { heroHeadline: config.homepageConfig.heroHeadline } })}
           />
           <Input
+            name="heroSubheadline"
             label="Hero Subheadline"
             value={config.homepageConfig.heroSubheadline}
             onChange={(e) =>

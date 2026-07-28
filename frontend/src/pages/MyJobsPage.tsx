@@ -5,7 +5,7 @@ import { jobApi } from '@/api/job.api';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Card } from '@components/ui/Card';
-import { EmptyState, Icon, Skeleton } from '@design-system/components';
+import { Dialog, EmptyState, Icon, Skeleton } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { Job } from '@/types/job.types';
@@ -22,6 +22,7 @@ export function MyJobsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [pendingAction, setPendingAction] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     jobApi
@@ -58,7 +59,6 @@ export function MyJobsPage() {
   }
 
   async function handleDelete(jobId: string): Promise<void> {
-    if (!window.confirm('Delete this job posting? This cannot be undone.')) return;
     setPendingAction(jobId);
     setError(null);
     try {
@@ -68,6 +68,7 @@ export function MyJobsPage() {
       setError(getApiErrorMessage(err, 'Could not delete this job.'));
     } finally {
       setPendingAction(null);
+      setConfirmDeleteId(null);
     }
   }
 
@@ -131,8 +132,8 @@ export function MyJobsPage() {
                     </p>
                     {job.requiredSkills.length > 0 && (
                       <div className="mt-2 flex flex-wrap gap-1.5">
-                        {job.requiredSkills.map((skill) => (
-                          <Badge key={skill} tone="gold">
+                        {job.requiredSkills.map((skill, i) => (
+                          <Badge key={`${skill}-${i}`} tone="gold">
                             {skill}
                           </Badge>
                         ))}
@@ -189,7 +190,7 @@ export function MyJobsPage() {
                   <Button variant="ghost" isLoading={isPending} onClick={() => handleDuplicate(job.id)}>
                     Duplicate
                   </Button>
-                  <Button variant="danger" isLoading={isPending} onClick={() => handleDelete(job.id)}>
+                  <Button variant="danger" isLoading={isPending} onClick={() => setConfirmDeleteId(job.id)}>
                     Delete
                   </Button>
                 </div>
@@ -198,6 +199,17 @@ export function MyJobsPage() {
           })}
         </div>
       )}
+
+      <Dialog
+        isOpen={confirmDeleteId !== null}
+        onClose={() => setConfirmDeleteId(null)}
+        onConfirm={() => confirmDeleteId && handleDelete(confirmDeleteId)}
+        title="Delete this job posting?"
+        description="This cannot be undone."
+        confirmLabel="Delete"
+        tone="danger"
+        isConfirming={pendingAction !== null}
+      />
     </section>
   );
 }

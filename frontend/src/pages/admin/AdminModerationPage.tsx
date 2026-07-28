@@ -82,7 +82,7 @@ export function AdminModerationPage() {
 
       <Card>
         <div className="flex flex-wrap items-end gap-3">
-          <Select label="Content Type" value={targetType} onChange={(e) => setTargetType(e.target.value as ContentTargetType)}>
+          <Select name="targetType" label="Content Type" value={targetType} onChange={(e) => setTargetType(e.target.value as ContentTargetType)}>
             {TARGET_TYPES.map((t) => (
               <option key={t.value} value={t.value}>
                 {t.label}
@@ -90,6 +90,7 @@ export function AdminModerationPage() {
             ))}
           </Select>
           <Input
+            name="targetId"
             label="Content ID"
             placeholder="Paste the post/comment/project/collaboration id"
             value={targetId}
@@ -102,6 +103,7 @@ export function AdminModerationPage() {
         </div>
         <div className="mt-3">
           <Input
+            name="note"
             label="Note (optional)"
             placeholder="Reason for this action"
             value={note}

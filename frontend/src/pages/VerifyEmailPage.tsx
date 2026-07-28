@@ -95,6 +95,7 @@ export function VerifyEmailPage() {
       ) : (
         <form onSubmit={handleResend} className="mt-4 flex flex-col gap-3">
           <Input
+            name="email"
             label="Email"
             type="email"
             autoComplete="email"

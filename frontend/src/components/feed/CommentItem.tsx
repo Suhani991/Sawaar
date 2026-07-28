@@ -3,6 +3,7 @@ import { Heart } from 'lucide-react';
 import { useAuthorProfile } from '@hooks/useAuthorProfile';
 import { useAuth } from '@hooks/useAuth';
 import { EngagementButton } from '@components/feed/EngagementButton';
+import { Dialog } from '@design-system/components';
 import { interactionApi } from '@/api/interaction.api';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { Comment } from '@/types/feed.types';
@@ -17,15 +18,20 @@ export function CommentItem({ comment, onDeleted, isReply = false }: CommentItem
   const { user } = useAuth();
   const { profile } = useAuthorProfile(comment.authorId);
   const [error, setError] = useState<string | null>(null);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
   const isOwnComment = user?.id === comment.authorId;
 
   async function handleDelete(): Promise<void> {
-    if (!window.confirm('Delete this comment?')) return;
+    setIsDeleting(true);
     try {
       await interactionApi.deleteComment(comment.id);
       onDeleted(comment.id);
     } catch (err) {
       setError(getApiErrorMessage(err, 'Could not delete the comment.'));
+    } finally {
+      setIsDeleting(false);
+      setShowDeleteConfirm(false);
     }
   }
 
@@ -39,7 +45,7 @@ export function CommentItem({ comment, onDeleted, isReply = false }: CommentItem
           <p className="mt-0.5 text-sm text-charcoal">{comment.text}</p>
         </div>
         {isOwnComment && (
-          <button type="button" onClick={handleDelete} className="text-xs text-stone hover:text-terracotta">
+          <button type="button" onClick={() => setShowDeleteConfirm(true)} className="text-xs text-stone hover:text-terracotta">
             Delete
           </button>
         )}
@@ -54,6 +60,16 @@ export function CommentItem({ comment, onDeleted, isReply = false }: CommentItem
         />
       </div>
       {error && <p className="text-xs text-terracotta">{error}</p>}
+
+      <Dialog
+        isOpen={showDeleteConfirm}
+        onClose={() => setShowDeleteConfirm(false)}
+        onConfirm={handleDelete}
+        title="Delete this comment?"
+        confirmLabel="Delete"
+        tone="danger"
+        isConfirming={isDeleting}
+      />
     </div>
   );
 }

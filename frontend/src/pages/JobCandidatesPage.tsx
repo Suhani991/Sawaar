@@ -124,6 +124,7 @@ export function JobCandidatesPage() {
       <div className="surface mt-6 flex flex-wrap items-end gap-3 rounded-2xl p-4">
         <div className="min-w-[10rem] flex-1">
           <Input
+            name="search"
             label="Search candidates"
             placeholder="Name or username"
             value={search}
@@ -132,6 +133,7 @@ export function JobCandidatesPage() {
         </div>
         <div className="w-32">
           <Input
+            name="minScore"
             label="Min score"
             type="number"
             min={0}

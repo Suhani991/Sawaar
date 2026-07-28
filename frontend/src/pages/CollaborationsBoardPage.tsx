@@ -7,7 +7,7 @@ import { Input } from '@components/ui/Input';
 import { Select } from '@components/ui/Select';
 import { Button } from '@components/ui/Button';
 import { Badge } from '@components/ui/Badge';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Skeleton } from '@design-system/components';
 import { CollaborationCard } from '@components/collaborations/CollaborationCard';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
@@ -51,10 +51,11 @@ export function CollaborationsBoardPage() {
   }, []);
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-10">
+    <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-clay">Peers & Collaboration Hub</h1>
+          <p className="text-eyebrow">Collaborations</p>
+          <h1 className="font-display text-3xl text-charcoal">Peers & Collaboration Hub</h1>
           <p className="mt-1 text-sm text-stone">Find collaborators, join projects, build together.</p>
         </div>
         {isAuthenticated && user?.role === 'designer' && (
@@ -118,11 +119,15 @@ export function CollaborationsBoardPage() {
 
       <div className="mt-6">
         {isLoading ? (
-          <Spinner label="Loading collaborations…" />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {[0, 1, 2, 3].map((i) => (
+              <Skeleton key={i} className="h-40 w-full rounded-2xl" />
+            ))}
+          </div>
         ) : error ? (
           <p className="text-sm text-terracotta">{error}</p>
         ) : collaborations.length === 0 ? (
-          <p className="text-sm text-stone">No collaborations match your filters.</p>
+          <EmptyState title="No collaborations found" description="No collaborations match your filters." className="py-16" />
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {collaborations.map((collaboration) => (

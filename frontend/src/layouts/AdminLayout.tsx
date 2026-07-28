@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useAuth } from '@hooks/useAuth';
-import { Avatar, Icon } from '@design-system/components';
+import { Avatar, Icon, SkipLink } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { cn } from '@utils/cn';
 
@@ -34,6 +34,7 @@ export function AdminLayout() {
 
   return (
     <div className="flex min-h-screen bg-ivory">
+      <SkipLink />
       <aside className="flex w-60 shrink-0 flex-col gap-1 border-r border-beige bg-sand p-4">
         <Link to={ROUTES.HOME} className="mb-6 block font-display text-xl font-semibold text-charcoal">
           SAWAAR <span className="text-clay">Admin</span>
@@ -76,7 +77,7 @@ export function AdminLayout() {
           </div>
         </div>
       </aside>
-      <main className="flex-1 animate-fade-in overflow-x-hidden px-6 py-8 sm:px-8">
+      <main id="main-content" className="flex-1 animate-fade-in overflow-x-hidden px-6 py-8 sm:px-8">
         <Outlet />
       </main>
     </div>

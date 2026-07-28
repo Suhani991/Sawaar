@@ -74,7 +74,7 @@ export function FeedCard({
             const isLastVisible = index === visibleImages.length - 1;
             return (
               <div key={src} className="img-zoom relative aspect-square bg-sand">
-                <img src={src} alt="" className="h-full w-full object-cover" />
+                <img src={src} alt={title} className="h-full w-full object-cover" />
                 {isLastVisible && overflowCount > 0 && (
                   <div className="absolute inset-0 flex items-center justify-center bg-charcoal/50 text-sm font-semibold text-ivory">
                     +{overflowCount}
@@ -93,8 +93,8 @@ export function FeedCard({
 
       {tags.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <Tag key={tag}>{tag}</Tag>
+          {tags.map((tag, i) => (
+            <Tag key={`${tag}-${i}`}>{tag}</Tag>
           ))}
         </div>
       )}
@@ -103,6 +103,7 @@ export function FeedCard({
         <button
           type="button"
           onClick={onLike}
+          aria-label="Like"
           className="flex items-center gap-1.5 transition-colors duration-150 hover:text-clay"
         >
           <Icon icon={Heart} size="sm" /> {likeCount}
@@ -110,6 +111,7 @@ export function FeedCard({
         <button
           type="button"
           onClick={onComment}
+          aria-label="Comment"
           className="flex items-center gap-1.5 transition-colors duration-150 hover:text-clay"
         >
           <Icon icon={MessageCircle} size="sm" /> {commentCount}
@@ -117,6 +119,7 @@ export function FeedCard({
         <button
           type="button"
           onClick={onSave}
+          aria-label="Save"
           className="flex items-center gap-1.5 transition-colors duration-150 hover:text-clay"
         >
           <Icon icon={Bookmark} size="sm" /> {saveCount}

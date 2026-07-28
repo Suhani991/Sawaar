@@ -5,6 +5,7 @@ import { TextArea } from '@components/ui/TextArea';
 import { Select } from '@components/ui/Select';
 import { Card } from '@components/ui/Card';
 import { Spinner } from '@components/ui/Spinner';
+import { Dialog } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import { COLLABORATION_ROLE_LABELS, type CollaborationMember } from '@/types/collaboration.types';
 import { TASK_BOARD_COLUMNS, TASK_STATUS_LABELS, type Task, type TaskComment, type TaskAttachment } from '@/types/task.types';
@@ -24,6 +25,8 @@ export function TaskDetailModal({ task, members, onClose, onUpdated, onDeleted }
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     Promise.all([taskApi.listComments(task.id), taskApi.listAttachments(task.id)])
@@ -84,12 +87,15 @@ export function TaskDetailModal({ task, members, onClose, onUpdated, onDeleted }
   }
 
   async function handleDelete(): Promise<void> {
-    if (!window.confirm('Delete this task?')) return;
+    setIsDeleting(true);
     try {
       await taskApi.deleteTask(task.id);
       onDeleted(task.id);
     } catch (err) {
       setError(getApiErrorMessage(err, 'Could not delete the task.'));
+    } finally {
+      setIsDeleting(false);
+      setShowDeleteConfirm(false);
     }
   }
 
@@ -106,7 +112,7 @@ export function TaskDetailModal({ task, members, onClose, onUpdated, onDeleted }
         {task.description && <p className="mt-2 text-sm text-stone">{task.description}</p>}
 
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Select label="Status" value={task.status} onChange={(event) => handleStatusChange(event.target.value as Task['status'])}>
+          <Select name="status" label="Status" value={task.status} onChange={(event) => handleStatusChange(event.target.value as Task['status'])}>
             {TASK_BOARD_COLUMNS.map((status) => (
               <option key={status} value={status}>
                 {TASK_STATUS_LABELS[status]}
@@ -114,6 +120,7 @@ export function TaskDetailModal({ task, members, onClose, onUpdated, onDeleted }
             ))}
           </Select>
           <Select
+            name="assignedMemberId"
             label="Assigned to"
             value={task.assignedMemberId ?? ''}
             onChange={(event) => handleAssigneeChange(event.target.value)}
@@ -187,11 +194,21 @@ export function TaskDetailModal({ task, members, onClose, onUpdated, onDeleted }
         {error && <p className="mt-3 text-sm text-terracotta">{error}</p>}
 
         <div className="mt-4 flex justify-end border-t border-beige/60 pt-4">
-          <Button variant="danger" onClick={handleDelete}>
+          <Button variant="danger" onClick={() => setShowDeleteConfirm(true)}>
             Delete Task
           </Button>
         </div>
       </Card>
+
+      <Dialog
+        isOpen={showDeleteConfirm}
+        onClose={() => setShowDeleteConfirm(false)}
+        onConfirm={handleDelete}
+        title="Delete this task?"
+        confirmLabel="Delete"
+        tone="danger"
+        isConfirming={isDeleting}
+      />
     </div>
   );
 }

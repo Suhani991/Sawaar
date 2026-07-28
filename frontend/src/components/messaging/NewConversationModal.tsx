@@ -98,7 +98,7 @@ export function NewConversationModal({ onClose, onCreated }: NewConversationModa
 
       {mode === 'group' && (
         <div className="mt-4">
-          <Input label="Group name" value={groupTitle} onChange={(event) => setGroupTitle(event.target.value)} />
+          <Input name="groupTitle" label="Group name" value={groupTitle} onChange={(event) => setGroupTitle(event.target.value)} />
           {selected.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
               {selected.map((profile) => (
@@ -121,6 +121,7 @@ export function NewConversationModal({ onClose, onCreated }: NewConversationModa
 
       <div className="mt-4">
         <Input
+          name="findDesignersQuery"
           label="Find designers"
           placeholder="Search by name…"
           value={query}

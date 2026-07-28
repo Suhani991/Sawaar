@@ -6,9 +6,8 @@ import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
 import { Select } from '@components/ui/Select';
-import { ConfirmActionModal } from '@components/admin/ConfirmActionModal';
 import { UserDetailDrawer } from '@components/admin/UserDetailDrawer';
-import { Avatar, Checkbox, EmptyState, Icon, Pagination, Skeleton, Table } from '@design-system/components';
+import { Avatar, Checkbox, Dialog, EmptyState, Icon, Pagination, Skeleton, Table } from '@design-system/components';
 import type { TableColumn } from '@design-system/components';
 import { adminApi } from '@/api/admin.api';
 import { getApiErrorMessage } from '@utils/apiError';
@@ -232,12 +231,14 @@ export function AdminUsersPage() {
       <Card>
         <div className="flex flex-wrap items-end gap-3">
           <Input
+            name="q"
             label="Search"
             placeholder="Name, username, or email"
             value={filters.q ?? ''}
             onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value || undefined, page: 1 }))}
           />
           <Select
+            name="role"
             label="Role"
             value={filters.role ?? ''}
             onChange={(e) => setFilters((f) => ({ ...f, role: (e.target.value || undefined) as UserRole, page: 1 }))}
@@ -249,6 +250,7 @@ export function AdminUsersPage() {
             <option value="super_admin">Super Admin</option>
           </Select>
           <Select
+            name="isSuspended"
             label="Status"
             value={filters.isSuspended === undefined ? '' : String(filters.isSuspended)}
             onChange={(e) =>
@@ -331,7 +333,7 @@ export function AdminUsersPage() {
 
       <UserDetailDrawer userId={detailUserId} onClose={() => setDetailUserId(null)} />
 
-      <ConfirmActionModal
+      <Dialog
         isOpen={pendingModal?.kind === 'suspend'}
         onClose={() => setPendingModal(null)}
         title={pendingModal?.kind === 'suspend' ? `Suspend ${pendingModal.user.username}?` : ''}
@@ -339,23 +341,23 @@ export function AdminUsersPage() {
         noteLabel="Reason (optional)"
         notePlaceholder="Why is this account being suspended?"
         confirmLabel="Suspend"
-        confirmVariant="danger"
-        isSubmitting={isSubmittingModal}
+        tone="danger"
+        isConfirming={isSubmittingModal}
         onConfirm={handleModalConfirm}
       />
 
-      <ConfirmActionModal
+      <Dialog
         isOpen={pendingModal?.kind === 'delete'}
         onClose={() => setPendingModal(null)}
         title={pendingModal?.kind === 'delete' ? `Delete ${pendingModal.user.username}?` : ''}
         description="This permanently deletes the account. This cannot be undone."
         confirmLabel="Delete"
-        confirmVariant="danger"
-        isSubmitting={isSubmittingModal}
+        tone="danger"
+        isConfirming={isSubmittingModal}
         onConfirm={handleModalConfirm}
       />
 
-      <ConfirmActionModal
+      <Dialog
         isOpen={pendingModal?.kind === 'bulk-suspend'}
         onClose={() => setPendingModal(null)}
         title={`Suspend ${selectedIds.size} user(s)?`}
@@ -363,8 +365,8 @@ export function AdminUsersPage() {
         noteLabel="Reason (optional)"
         notePlaceholder="Why are these accounts being suspended?"
         confirmLabel="Suspend"
-        confirmVariant="danger"
-        isSubmitting={isSubmittingModal}
+        tone="danger"
+        isConfirming={isSubmittingModal}
         onConfirm={handleModalConfirm}
       />
     </div>

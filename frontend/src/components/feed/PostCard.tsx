@@ -47,7 +47,7 @@ export function PostCard({ post }: PostCardProps) {
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 overflow-hidden rounded-full bg-sand">
             {profile?.photoUrl && (
-              <img src={profile.photoUrl} alt="" className="h-full w-full object-cover" />
+              <img src={profile.photoUrl} alt={profile.displayName} className="h-full w-full object-cover" />
             )}
           </div>
           <div>
@@ -76,8 +76,8 @@ export function PostCard({ post }: PostCardProps) {
 
       {post.hashtags.length > 0 && (
         <div className="flex flex-wrap gap-1.5 px-5 pt-3">
-          {post.hashtags.map((tag) => (
-            <Badge key={tag} tone="neutral">
+          {post.hashtags.map((tag, i) => (
+            <Badge key={`${tag}-${i}`} tone="neutral">
               #{tag}
             </Badge>
           ))}
@@ -127,6 +127,7 @@ export function PostCard({ post }: PostCardProps) {
           <button
             type="button"
             onClick={() => setCommentsOpen((open) => !open)}
+            aria-label="Comment on post"
             className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-stone transition-colors duration-150 hover:text-clay"
           >
             <Icon icon={MessageCircle} size="sm" />
@@ -135,6 +136,7 @@ export function PostCard({ post }: PostCardProps) {
           <button
             type="button"
             onClick={handleShare}
+            aria-label="Share post"
             className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-stone transition-colors duration-150 hover:text-clay"
           >
             <Icon icon={Share2} size="sm" />

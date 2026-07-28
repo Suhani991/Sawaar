@@ -98,8 +98,8 @@ function CareerRoadmap({ payload }: { payload: CareerRoadmapPayload }) {
       <section>
         <h3 className="font-display text-sm text-clay">Skills to build</h3>
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {payload.recommendedSkills.map((skill) => (
-            <Badge key={skill} tone="gold">
+          {payload.recommendedSkills.map((skill, i) => (
+            <Badge key={`${skill}-${i}`} tone="gold">
               {skill}
             </Badge>
           ))}
@@ -190,7 +190,7 @@ function ResumeEnhancement({ payload }: { payload: ResumeEnhancementPayload }) {
         <h3 className="font-display text-sm text-clay">Skills, re-ordered by market value</h3>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {payload.skillOrder.map((skill, index) => (
-            <Badge key={skill} tone={index < 3 ? 'gold' : 'neutral'}>
+            <Badge key={`${skill}-${index}`} tone={index < 3 ? 'gold' : 'neutral'}>
               {skill}
             </Badge>
           ))}

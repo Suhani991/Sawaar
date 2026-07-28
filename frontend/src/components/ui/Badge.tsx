@@ -12,7 +12,8 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 // existing callers; it now renders in the dusty-rose/clay editorial accent.
 const TONE_CLASSES: Record<BadgeTone, string> = {
   gold: 'bg-rose-400/20 text-clay ring-1 ring-inset ring-clay/25',
-  neutral: 'bg-sand text-stone ring-1 ring-inset ring-beige',
+  // text-charcoal (not text-stone) — stone-on-sand measures 4.10:1, failing WCAG AA for this widely-reused tag.
+  neutral: 'bg-sand text-charcoal ring-1 ring-inset ring-beige',
   success: 'bg-sage/12 text-sage ring-1 ring-inset ring-sage/30',
   danger: 'bg-terracotta/12 text-terracotta ring-1 ring-inset ring-terracotta/30',
 };

@@ -1,5 +1,5 @@
 import { Link, Outlet } from 'react-router-dom';
-import { FlowerSketch, LeafSketch } from '@design-system/components';
+import { FlowerSketch, LeafSketch, SkipLink } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 
 /**
@@ -18,6 +18,7 @@ import { ROUTES } from '@constants/routes.constants';
 export function AuthLayout() {
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
+      <SkipLink />
       {/* Desktop editorial panel */}
       <div className="relative hidden overflow-hidden bg-sand lg:flex lg:w-2/5 lg:shrink-0 lg:flex-col lg:justify-between lg:p-12">
         <Link to={ROUTES.HOME} className="font-display text-2xl font-semibold tracking-tight text-charcoal">
@@ -49,7 +50,7 @@ export function AuthLayout() {
       </div>
 
       {/* Form panel */}
-      <div className="animate-fade-in flex flex-1 items-center justify-center bg-ivory px-4 py-12 sm:px-8">
+      <div id="main-content" className="animate-fade-in flex flex-1 items-center justify-center bg-ivory px-4 py-12 sm:px-8">
         <div className="w-full max-w-md">
           <Outlet />
         </div>

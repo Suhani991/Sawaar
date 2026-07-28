@@ -55,8 +55,8 @@ export function ProfileDetailsSection({ profile }: ProfileDetailsSectionProps) {
           <Card>
             <h2 className="font-display text-lg text-clay">Skills</h2>
             <div className="mt-3 flex flex-wrap gap-2">
-              {profile.skills.map((skill) => (
-                <SkillBadge key={skill} skill={skill} />
+              {profile.skills.map((skill, i) => (
+                <SkillBadge key={`${skill}-${i}`} skill={skill} />
               ))}
             </div>
           </Card>
@@ -66,8 +66,8 @@ export function ProfileDetailsSection({ profile }: ProfileDetailsSectionProps) {
           <Card>
             <h2 className="font-display text-lg text-clay">Software</h2>
             <div className="mt-3 flex flex-wrap gap-2">
-              {profile.softwareSkills.map((skill) => (
-                <SkillBadge key={skill} skill={skill} />
+              {profile.softwareSkills.map((skill, i) => (
+                <SkillBadge key={`${skill}-${i}`} skill={skill} />
               ))}
             </div>
           </Card>

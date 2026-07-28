@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { collaborationApi } from '@/api/collaboration.api';
 import { Badge } from '@components/ui/Badge';
 import { Spinner } from '@components/ui/Spinner';
+import { Dialog } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import { COLLABORATION_ROLE_LABELS, type CollaborationMember } from '@/types/collaboration.types';
 
@@ -16,6 +17,7 @@ export function TeamPanel({ collaborationId, canManage, currentUserId }: TeamPan
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [removingId, setRemovingId] = useState<string | null>(null);
+  const [confirmMemberId, setConfirmMemberId] = useState<string | null>(null);
 
   useEffect(() => {
     collaborationApi
@@ -26,7 +28,6 @@ export function TeamPanel({ collaborationId, canManage, currentUserId }: TeamPan
   }, [collaborationId]);
 
   async function handleRemove(memberId: string): Promise<void> {
-    if (!window.confirm('Remove this member from the project?')) return;
     setRemovingId(memberId);
     try {
       await collaborationApi.removeMember(collaborationId, memberId);
@@ -35,6 +36,7 @@ export function TeamPanel({ collaborationId, canManage, currentUserId }: TeamPan
       setError(getApiErrorMessage(err, 'Could not remove this member.'));
     } finally {
       setRemovingId(null);
+      setConfirmMemberId(null);
     }
   }
 
@@ -57,7 +59,7 @@ export function TeamPanel({ collaborationId, canManage, currentUserId }: TeamPan
               {canManage && member.role !== 'owner' && member.designer.userId !== currentUserId && (
                 <button
                   type="button"
-                  onClick={() => handleRemove(member.id)}
+                  onClick={() => setConfirmMemberId(member.id)}
                   disabled={removingId === member.id}
                   className="text-xs text-stone hover:text-terracotta"
                 >
@@ -68,6 +70,16 @@ export function TeamPanel({ collaborationId, canManage, currentUserId }: TeamPan
           </li>
         ))}
       </ul>
+
+      <Dialog
+        isOpen={confirmMemberId !== null}
+        onClose={() => setConfirmMemberId(null)}
+        onConfirm={() => confirmMemberId && handleRemove(confirmMemberId)}
+        title="Remove this member from the project?"
+        confirmLabel="Remove"
+        tone="danger"
+        isConfirming={removingId !== null}
+      />
     </div>
   );
 }

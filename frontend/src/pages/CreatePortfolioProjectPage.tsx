@@ -90,8 +90,8 @@ export function CreatePortfolioProjectPage() {
             />
             {tagPreview.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">
-                {tagPreview.map((tag) => (
-                  <Tag key={tag}>{tag}</Tag>
+                {tagPreview.map((tag, i) => (
+                  <Tag key={`${tag}-${i}`}>{tag}</Tag>
                 ))}
               </div>
             )}

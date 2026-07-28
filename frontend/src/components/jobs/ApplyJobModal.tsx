@@ -67,6 +67,7 @@ export function ApplyJobModal({ jobId, onClose, onApplied }: ApplyJobModalProps)
     <Modal isOpen onClose={onClose} title="Apply for this role" size="md">
       <div className="flex flex-col gap-4">
         <TextArea
+          name="coverNote"
           label="Cover letter"
           placeholder="Tell the recruiter why you're a great fit…"
           value={coverNote}
@@ -75,6 +76,7 @@ export function ApplyJobModal({ jobId, onClose, onApplied }: ApplyJobModalProps)
 
         {projects.length > 0 && (
           <Select
+            name="attachedPortfolioProjectId"
             label="Attach a portfolio project (optional)"
             value={attachedPortfolioProjectId}
             onChange={(event) => setAttachedPortfolioProjectId(event.target.value)}

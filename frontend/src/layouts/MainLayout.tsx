@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { Navbar } from '@components/layout/Navbar';
 import { AppSidebar } from '@components/layout/Sidebar';
-import { Drawer } from '@design-system/components';
+import { Drawer, SkipLink } from '@design-system/components';
 import { useDisclosure } from '@design-system/hooks';
 
 /**
@@ -24,11 +24,12 @@ export function MainLayout() {
 
   return (
     <div className="flex min-h-screen">
+      <SkipLink />
       <AppSidebar />
 
       <div className="flex min-h-screen flex-1 flex-col">
         <Navbar onOpenMenu={mobileNav.open} />
-        <main className="animate-fade-in flex-1">
+        <main id="main-content" className="animate-fade-in flex-1">
           <Outlet />
         </main>
       </div>

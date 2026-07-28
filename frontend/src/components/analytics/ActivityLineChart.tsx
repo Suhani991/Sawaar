@@ -1,5 +1,6 @@
 import { useState, type MouseEvent } from 'react';
 import { categoricalColor, CHART_ACCENT } from '@components/analytics/chartTheme';
+import { formatDate } from '@utils/formatDate';
 import type { ActivityPoint } from '@/types/analytics.types';
 
 export interface ActivityLineSeries {
@@ -23,10 +24,6 @@ const PAD_BOTTOM = 28;
 const PLOT_W = WIDTH - PAD_LEFT - PAD_RIGHT;
 const PLOT_H = HEIGHT - PAD_TOP - PAD_BOTTOM;
 const TICK_COUNT = 4;
-
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-}
 
 /** Rounds a maximum up to a "clean" tick ceiling (…10, 20, 25, 50, 100, 200…) rather than an arbitrary data max. */
 function niceMax(rawMax: number): number {
@@ -105,10 +102,10 @@ export function ActivityLineChart({ data, series, emptyMessage = 'Not enough dat
           onMouseMove={handleMove}
           onMouseLeave={() => setHoverIndex(null)}
         >
-          {ticks.map((tick) => {
+          {ticks.map((tick, i) => {
             const y = yFor(tick);
             return (
-              <g key={tick}>
+              <g key={i}>
                 <line x1={PAD_LEFT} y1={y} x2={WIDTH - PAD_RIGHT} y2={y} stroke="var(--color-beige)" strokeWidth={1} />
                 <text x={PAD_LEFT - 8} y={y + 3} textAnchor="end" className="fill-stone text-[9px] tabular-nums">
                   {tick}

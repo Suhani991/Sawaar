@@ -5,11 +5,12 @@ import { useAuth } from '@hooks/useAuth';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Card } from '@components/ui/Card';
-import { Spinner } from '@components/ui/Spinner';
 import { KanbanBoard } from '@components/collaborations/KanbanBoard';
 import { TeamPanel } from '@components/collaborations/TeamPanel';
 import { InvitationPanel } from '@components/collaborations/InvitationPanel';
 import { RecommendationsPanel } from '@components/collaborations/RecommendationsPanel';
+import { Dialog, Skeleton } from '@design-system/components';
+import { GridLayout } from '@design-system/layouts';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { Collaboration } from '@/types/collaboration.types';
@@ -31,6 +32,7 @@ export function CollaborationDetailPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [actionPending, setActionPending] = useState(false);
+  const [confirmAction, setConfirmAction] = useState<'leave' | 'delete' | null>(null);
 
   useEffect(() => {
     if (!id) return;
@@ -69,7 +71,7 @@ export function CollaborationDetailPage() {
   }
 
   async function handleLeave(): Promise<void> {
-    if (!id || !window.confirm('Leave this collaboration?')) return;
+    if (!id) return;
     setActionPending(true);
     try {
       await collaborationApi.leaveCollaboration(id);
@@ -77,11 +79,13 @@ export function CollaborationDetailPage() {
     } catch (err) {
       setError(getApiErrorMessage(err, 'Could not leave the project.'));
       setActionPending(false);
+    } finally {
+      setConfirmAction(null);
     }
   }
 
   async function handleDelete(): Promise<void> {
-    if (!id || !window.confirm('Delete this collaboration? This cannot be undone.')) return;
+    if (!id) return;
     setActionPending(true);
     try {
       await collaborationApi.deleteCollaboration(id);
@@ -89,20 +93,29 @@ export function CollaborationDetailPage() {
     } catch (err) {
       setError(getApiErrorMessage(err, 'Could not delete the project.'));
       setActionPending(false);
+    } finally {
+      setConfirmAction(null);
     }
   }
 
   if (isLoading) {
     return (
-      <section className="mx-auto max-w-4xl px-4 py-10">
-        <Spinner label="Loading collaboration…" />
+      <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="flex flex-col gap-6">
+          <Skeleton className="h-48 w-full rounded-2xl" />
+          <GridLayout columns={3}>
+            {Array.from({ length: 3 }).map((_, i) => (
+              <Skeleton key={i} className="h-10 w-full rounded-full" />
+            ))}
+          </GridLayout>
+        </div>
       </section>
     );
   }
 
   if (error && !collaboration) {
     return (
-      <section className="mx-auto max-w-4xl px-4 py-10">
+      <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
         <p className="text-sm text-terracotta">{error}</p>
       </section>
     );
@@ -119,11 +132,12 @@ export function CollaborationDetailPage() {
   ];
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-10">
-      <Card>
+    <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+      <p className="text-eyebrow">Collaborations</p>
+      <Card className="mt-2">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl text-charcoal">{collaboration.title}</h1>
+            <h1 className="font-display text-3xl text-charcoal">{collaboration.title}</h1>
             <p className="mt-1 text-sm text-stone">{collaboration.category}</p>
           </div>
           <Badge tone={STATUS_TONE[collaboration.status] ?? 'neutral'} className="capitalize">
@@ -139,8 +153,8 @@ export function CollaborationDetailPage() {
 
         {collaboration.requiredSkills.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {collaboration.requiredSkills.map((skill) => (
-              <Badge key={skill} tone="gold">
+            {collaboration.requiredSkills.map((skill, i) => (
+              <Badge key={`${skill}-${i}`} tone="gold">
                 {skill}
               </Badge>
             ))}
@@ -164,12 +178,12 @@ export function CollaborationDetailPage() {
               </>
             )}
             {collaboration.myRole !== 'owner' && (
-              <Button variant="secondary" onClick={handleLeave} isLoading={actionPending}>
+              <Button variant="secondary" onClick={() => setConfirmAction('leave')} isLoading={actionPending}>
                 Leave
               </Button>
             )}
             {collaboration.myRole === 'owner' && (
-              <Button variant="danger" onClick={handleDelete} isLoading={actionPending}>
+              <Button variant="danger" onClick={() => setConfirmAction('delete')} isLoading={actionPending}>
                 Delete Project
               </Button>
             )}
@@ -199,7 +213,7 @@ export function CollaborationDetailPage() {
           <div className="text-sm text-stone">
             {collaboration.expectedDeliverables.length > 0 && (
               <>
-                <h3 className="text-xs font-medium uppercase tracking-wide text-stone">Expected Deliverables</h3>
+                <h2 className="text-xs font-medium uppercase tracking-wide text-stone">Expected Deliverables</h2>
                 <ul className="mt-2 list-inside list-disc">
                   {collaboration.expectedDeliverables.map((item) => (
                     <li key={item}>{item}</li>
@@ -214,6 +228,26 @@ export function CollaborationDetailPage() {
         {tab === 'invitations' && canManage && <InvitationPanel collaborationId={collaboration.id} canManage={canManage} />}
         {tab === 'recommendations' && canManage && <RecommendationsPanel collaborationId={collaboration.id} />}
       </div>
+
+      <Dialog
+        isOpen={confirmAction === 'leave'}
+        onClose={() => setConfirmAction(null)}
+        onConfirm={handleLeave}
+        title="Leave this collaboration?"
+        confirmLabel="Leave"
+        tone="danger"
+        isConfirming={actionPending}
+      />
+      <Dialog
+        isOpen={confirmAction === 'delete'}
+        onClose={() => setConfirmAction(null)}
+        onConfirm={handleDelete}
+        title="Delete this collaboration?"
+        description="This cannot be undone."
+        confirmLabel="Delete"
+        tone="danger"
+        isConfirming={actionPending}
+      />
     </section>
   );
 }

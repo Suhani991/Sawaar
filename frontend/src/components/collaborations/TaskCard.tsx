@@ -1,5 +1,7 @@
+import { MessageCircle, Paperclip } from 'lucide-react';
 import { Badge } from '@components/ui/Badge';
 import { Card } from '@components/ui/Card';
+import { Icon } from '@design-system/components';
 import type { CollaborationMember } from '@/types/collaboration.types';
 import type { Task, TaskPriority } from '@/types/task.types';
 
@@ -32,8 +34,16 @@ export function TaskCard({ task, members, onOpen }: TaskCardProps) {
       )}
       {assignee && <p className="mt-1 text-xs text-clay">@{assignee.designer.username}</p>}
       <div className="mt-2 flex items-center gap-3 text-xs text-stone">
-        {task.commentsCount > 0 && <span>💬 {task.commentsCount}</span>}
-        {task.attachmentsCount > 0 && <span>📎 {task.attachmentsCount}</span>}
+        {task.commentsCount > 0 && (
+          <span className="flex items-center gap-1">
+            <Icon icon={MessageCircle} size="xs" /> {task.commentsCount}
+          </span>
+        )}
+        {task.attachmentsCount > 0 && (
+          <span className="flex items-center gap-1">
+            <Icon icon={Paperclip} size="xs" /> {task.attachmentsCount}
+          </span>
+        )}
       </div>
     </Card>
   );

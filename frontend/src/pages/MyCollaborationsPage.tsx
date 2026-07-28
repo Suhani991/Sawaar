@@ -4,7 +4,7 @@ import { collaborationApi } from '@/api/collaboration.api';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Card } from '@components/ui/Card';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Skeleton } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import { COLLABORATION_ROLE_LABELS, type Collaboration } from '@/types/collaboration.types';
@@ -29,9 +29,12 @@ export function MyCollaborationsPage() {
   }, []);
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-10">
+    <section className="mx-auto max-w-4xl px-4 py-8 sm:py-10">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-display text-2xl font-semibold text-clay">My Collaborations</h1>
+        <div>
+          <p className="text-eyebrow">Collaborations</p>
+          <h1 className="font-display text-3xl text-charcoal">My Collaborations</h1>
+        </div>
         <div className="flex gap-2">
           <Link to={ROUTES.MY_INVITATIONS}>
             <Button variant="secondary">My Invitations</Button>
@@ -43,11 +46,15 @@ export function MyCollaborationsPage() {
       </div>
 
       {isLoading ? (
-        <Spinner label="Loading your collaborations…" />
+        <div className="flex flex-col gap-3">
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="h-20 w-full rounded-2xl" />
+          ))}
+        </div>
       ) : error ? (
         <p className="text-sm text-terracotta">{error}</p>
       ) : collaborations.length === 0 ? (
-        <p className="text-sm text-stone">You're not part of any collaborations yet.</p>
+        <EmptyState title="No collaborations yet" description="You're not part of any collaborations yet." className="py-16" />
       ) : (
         <div className="flex flex-col gap-3">
           {collaborations.map((collaboration) => (

@@ -7,11 +7,10 @@ import { useAuth } from '@hooks/useAuth';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Card } from '@components/ui/Card';
-import { Spinner } from '@components/ui/Spinner';
 import { ImagePreview } from '@components/portfolio/ImagePreview';
 import { VideoPreview } from '@components/portfolio/VideoPreview';
 import { AIAnalysisCard } from '@components/portfolio/AIAnalysisCard';
-import { Icon } from '@design-system/components';
+import { Dialog, Icon, Skeleton } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { AiAnalysis, PortfolioMedia, ProjectWithMedia } from '@/types/portfolio.types';
@@ -32,6 +31,8 @@ export function PortfolioDetailPage() {
   const [data, setData] = useState<ProjectWithMedia | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -46,18 +47,23 @@ export function PortfolioDetailPage() {
   // Feeds Analytics' "Portfolio Views"/"Recruiter Profile Visits" — skip logging a
   // viewer's own visits to their own project, same as the backend's own viewsCount guard.
   useEffect(() => {
-    if (!id || !user || data?.project.ownerId === user.id) return;
+    if (!id || !user || data?.project?.ownerId === user.id) return;
     searchApi.recordView('portfolio', id).catch(() => {
       // Best-effort — a failed view-history write shouldn't block the reader.
     });
   }, [id, user, data?.project.ownerId]);
 
   async function handleDelete(): Promise<void> {
-    if (!id || !window.confirm('Delete this project and all its media? This cannot be undone.')) {
-      return;
+    if (!id) return;
+    setIsDeleting(true);
+    try {
+      await portfolioApi.deleteProject(id);
+      navigate(ROUTES.PORTFOLIO_MY);
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Could not delete the project.'));
+      setIsDeleting(false);
+      setShowDeleteConfirm(false);
     }
-    await portfolioApi.deleteProject(id);
-    navigate(ROUTES.PORTFOLIO_MY);
   }
 
   function handleAnalysisRetried(mediaId: string, analysis: AiAnalysis): void {
@@ -70,9 +76,11 @@ export function PortfolioDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <Spinner label="Loading project…" />
-      </div>
+      <article className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+        <Skeleton className="mb-8 aspect-[16/10] w-full rounded-2xl" />
+        <Skeleton className="h-10 w-1/2" />
+        <Skeleton className="mt-4 h-24 w-full" />
+      </article>
     );
   }
 
@@ -123,7 +131,7 @@ export function PortfolioDetailPage() {
             <Link to={ROUTES.PORTFOLIO_EDIT(project.id)}>
               <Button variant="secondary">Edit</Button>
             </Link>
-            <Button variant="danger" onClick={handleDelete}>
+            <Button variant="danger" onClick={() => setShowDeleteConfirm(true)}>
               Delete
             </Button>
           </div>
@@ -140,8 +148,8 @@ export function PortfolioDetailPage() {
 
       {project.tags.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
-            <Badge key={tag} tone="gold">
+          {project.tags.map((tag, i) => (
+            <Badge key={`${tag}-${i}`} tone="gold">
               {tag}
             </Badge>
           ))}
@@ -192,6 +200,17 @@ export function PortfolioDetailPage() {
           </div>
         </Card>
       )}
+
+      <Dialog
+        isOpen={showDeleteConfirm}
+        onClose={() => setShowDeleteConfirm(false)}
+        onConfirm={handleDelete}
+        title="Delete this project and all its media?"
+        description="This cannot be undone."
+        confirmLabel="Delete"
+        tone="danger"
+        isConfirming={isDeleting}
+      />
     </article>
   );
 }

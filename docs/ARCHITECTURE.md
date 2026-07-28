@@ -1,7 +1,7 @@
 # SAWAAR — Software Architecture Document
 
 **Version:** 1.0
-**Status:** Approved blueprint — all future sprints derive from this document
+**Status:** Original approved blueprint — implemented. All epics/sprints in § 15 are complete; the design/UI layer went through a further "Sprint 17A–17M" frontend design-system migration and production-readiness pass not detailed in this document (see [frontend/docs/DESIGN-SYSTEM.md](../frontend/docs/DESIGN-SYSTEM.md) and [frontend/docs/COMPONENT-LIBRARY.md](../frontend/docs/COMPONENT-LIBRARY.md)). The architectural decisions below reflect what was actually built, not just what was planned.
 **Project:** AI-powered professional networking platform for fashion designers
 **Author context:** B.Tech Final Year Project, built incrementally, production-quality standard
 

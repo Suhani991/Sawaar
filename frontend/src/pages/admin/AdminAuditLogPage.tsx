@@ -75,7 +75,7 @@ export function AdminAuditLogPage() {
       </div>
 
       <Card>
-        <Select label="Entity Type" value={entityType} onChange={(e) => setEntityType(e.target.value)}>
+        <Select name="entityType" label="Entity Type" value={entityType} onChange={(e) => setEntityType(e.target.value)}>
           <option value="">All entity types</option>
           {ENTITY_TYPES.map((type) => (
             <option key={type} value={type}>

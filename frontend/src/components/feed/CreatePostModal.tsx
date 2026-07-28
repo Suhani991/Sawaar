@@ -84,6 +84,7 @@ export function CreatePostModal({ onClose, onCreated }: CreatePostModalProps) {
     <Modal isOpen onClose={onClose} title="New Post" size="lg">
       <div className="flex flex-col gap-4">
         <Select
+          name="postType"
           label="Post type"
           value={postType}
           onChange={(event) => setPostType(event.target.value as (typeof POST_TYPES)[number])}
@@ -96,6 +97,7 @@ export function CreatePostModal({ onClose, onCreated }: CreatePostModalProps) {
         </Select>
 
         <TextArea
+          name="caption"
           label="Caption"
           placeholder="Tell the story behind this work…"
           value={text}
@@ -139,7 +141,7 @@ export function CreatePostModal({ onClose, onCreated }: CreatePostModalProps) {
           onChange={(event) => setHashtags(event.target.value)}
         />
 
-        <Select label="Visibility" value={visibility} onChange={(event) => setVisibility(event.target.value as PostVisibility)}>
+        <Select name="visibility" label="Visibility" value={visibility} onChange={(event) => setVisibility(event.target.value as PostVisibility)}>
           <option value="public">Public — visible to everyone</option>
           <option value="followers">Followers only</option>
         </Select>

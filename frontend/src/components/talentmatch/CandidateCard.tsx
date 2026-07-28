@@ -97,8 +97,8 @@ export function CandidateCard({ recommendation }: CandidateCardProps) {
 
         {recommendation.matchedSkills.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {recommendation.matchedSkills.map((skill) => (
-              <Badge key={skill} tone="gold">
+            {recommendation.matchedSkills.map((skill, i) => (
+              <Badge key={`${skill}-${i}`} tone="gold">
                 {skill}
               </Badge>
             ))}
@@ -108,8 +108,8 @@ export function CandidateCard({ recommendation }: CandidateCardProps) {
         {recommendation.missingSkills.length > 0 && (
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
             <span className="text-xs text-stone">Missing</span>
-            {recommendation.missingSkills.map((skill) => (
-              <Badge key={skill} tone="danger">
+            {recommendation.missingSkills.map((skill, i) => (
+              <Badge key={`${skill}-${i}`} tone="danger">
                 {skill}
               </Badge>
             ))}

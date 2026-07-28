@@ -39,8 +39,8 @@ export function JobCard({ href, title, company, location, logoUrl, tags = [], sa
 
       {tags.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <Tag key={tag}>{tag}</Tag>
+          {tags.map((tag, i) => (
+            <Tag key={`${tag}-${i}`}>{tag}</Tag>
           ))}
         </div>
       )}

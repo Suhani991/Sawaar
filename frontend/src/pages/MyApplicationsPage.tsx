@@ -5,7 +5,7 @@ import { jobApi } from '@/api/job.api';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Card } from '@components/ui/Card';
-import { EmptyState, Skeleton } from '@design-system/components';
+import { Dialog, EmptyState, Skeleton } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import { APPLICATION_STATUS_LABELS, type Application } from '@/types/job-application.types';
@@ -26,6 +26,7 @@ export function MyApplicationsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [withdrawingId, setWithdrawingId] = useState<string | null>(null);
+  const [confirmWithdrawId, setConfirmWithdrawId] = useState<string | null>(null);
 
   useEffect(() => {
     jobApplicationApi
@@ -47,7 +48,6 @@ export function MyApplicationsPage() {
   }, []);
 
   async function handleWithdraw(applicationId: string): Promise<void> {
-    if (!window.confirm('Withdraw this application?')) return;
     setWithdrawingId(applicationId);
     try {
       await jobApplicationApi.withdraw(applicationId);
@@ -56,6 +56,7 @@ export function MyApplicationsPage() {
       setError(getApiErrorMessage(err, 'Could not withdraw the application.'));
     } finally {
       setWithdrawingId(null);
+      setConfirmWithdrawId(null);
     }
   }
 
@@ -106,7 +107,7 @@ export function MyApplicationsPage() {
                 </div>
                 <Button
                   variant="danger"
-                  onClick={() => handleWithdraw(application.id)}
+                  onClick={() => setConfirmWithdrawId(application.id)}
                   isLoading={withdrawingId === application.id}
                 >
                   Withdraw
@@ -116,6 +117,16 @@ export function MyApplicationsPage() {
           </div>
         )}
       </div>
+
+      <Dialog
+        isOpen={confirmWithdrawId !== null}
+        onClose={() => setConfirmWithdrawId(null)}
+        onConfirm={() => confirmWithdrawId && handleWithdraw(confirmWithdrawId)}
+        title="Withdraw this application?"
+        confirmLabel="Withdraw"
+        tone="danger"
+        isConfirming={withdrawingId !== null}
+      />
     </section>
   );
 }

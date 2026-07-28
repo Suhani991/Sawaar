@@ -15,7 +15,7 @@ export function SharePreviewCard({ share }: SharePreviewCardProps) {
   return (
     <div className="mt-1 flex gap-3 rounded-lg border border-beige bg-linen/60 p-2">
       {share.imageUrl && (
-        <img src={share.imageUrl} alt="" className="h-14 w-14 shrink-0 rounded object-cover" />
+        <img src={share.imageUrl} alt="" aria-hidden="true" className="h-14 w-14 shrink-0 rounded object-cover" />
       )}
       <div className="min-w-0">
         <p className="text-[10px] font-medium uppercase tracking-wide text-clay">{KIND_LABEL[share.kind]}</p>

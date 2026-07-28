@@ -41,8 +41,8 @@ export function ProfileCard({ profile }: ProfileCardProps) {
 
         {profile.skills.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
-            {profile.skills.slice(0, 4).map((skill) => (
-              <SkillBadge key={skill} skill={skill} />
+            {profile.skills.slice(0, 4).map((skill, i) => (
+              <SkillBadge key={`${skill}-${i}`} skill={skill} />
             ))}
           </div>
         )}

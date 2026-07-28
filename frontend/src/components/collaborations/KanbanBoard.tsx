@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { taskApi } from '@/api/task.api';
 import { collaborationApi } from '@/api/collaboration.api';
 import { Button } from '@components/ui/Button';
-import { Spinner } from '@components/ui/Spinner';
 import { TaskCard } from '@components/collaborations/TaskCard';
 import { CreateTaskModal } from '@components/collaborations/CreateTaskModal';
 import { TaskDetailModal } from '@components/collaborations/TaskDetailModal';
+import { Icon, Skeleton } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { CollaborationMember } from '@/types/collaboration.types';
 import { TASK_BOARD_COLUMNS, TASK_STATUS_LABELS, type Task, type TaskStatus } from '@/types/task.types';
@@ -52,7 +53,13 @@ export function KanbanBoard({ collaborationId }: KanbanBoardProps) {
   }
 
   if (isLoading) {
-    return <Spinner label="Loading board…" />;
+    return (
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} className="h-64 w-full rounded-2xl" />
+        ))}
+      </div>
+    );
   }
 
   return (
@@ -82,9 +89,9 @@ export function KanbanBoard({ collaborationId }: KanbanBoardProps) {
                           key={target}
                           type="button"
                           onClick={() => handleQuickStatusChange(task, target)}
-                          className="rounded bg-sand px-1.5 py-0.5 text-[10px] text-stone hover:text-clay"
+                          className="flex items-center gap-0.5 rounded bg-sand px-1.5 py-0.5 text-[10px] text-stone transition-colors duration-150 hover:text-clay"
                         >
-                          → {TASK_STATUS_LABELS[target]}
+                          <Icon icon={ArrowRight} size="xs" /> {TASK_STATUS_LABELS[target]}
                         </button>
                       ))}
                     </div>

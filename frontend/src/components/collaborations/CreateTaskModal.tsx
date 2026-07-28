@@ -53,16 +53,17 @@ export function CreateTaskModal({ collaborationId, members, onClose, onCreated }
       <Card className="w-full max-w-md">
         <h2 className="font-display text-lg font-semibold text-clay">New Task</h2>
         <div className="mt-4 flex flex-col gap-4">
-          <Input label="Title" value={title} onChange={(event) => setTitle(event.target.value)} />
-          <TextArea label="Description" value={description} onChange={(event) => setDescription(event.target.value)} />
-          <Select label="Priority" value={priority} onChange={(event) => setPriority(event.target.value as TaskPriority)}>
+          <Input name="title" label="Title" value={title} onChange={(event) => setTitle(event.target.value)} />
+          <TextArea name="description" label="Description" value={description} onChange={(event) => setDescription(event.target.value)} />
+          <Select name="priority" label="Priority" value={priority} onChange={(event) => setPriority(event.target.value as TaskPriority)}>
             <option value="low">Low</option>
             <option value="medium">Medium</option>
             <option value="high">High</option>
             <option value="urgent">Urgent</option>
           </Select>
-          <Input label="Due date" type="date" value={dueDate} onChange={(event) => setDueDate(event.target.value)} />
+          <Input name="dueDate" label="Due date" type="date" value={dueDate} onChange={(event) => setDueDate(event.target.value)} />
           <Select
+            name="assignedMemberId"
             label="Assign to"
             value={assignedMemberId}
             onChange={(event) => setAssignedMemberId(event.target.value)}

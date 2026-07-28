@@ -6,7 +6,7 @@ import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
 import { TextArea } from '@components/ui/TextArea';
 import { Card } from '@components/ui/Card';
-import { Spinner } from '@components/ui/Spinner';
+import { Skeleton } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { getApiErrorMessage } from '@utils/apiError';
 import { parseCommaList } from '@utils/parseCommaList';
@@ -146,9 +146,12 @@ export function EditProfilePage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Spinner label="Loading…" />
-      </div>
+      <section className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
+        <div className="flex flex-col gap-6">
+          <Skeleton className="h-10 w-1/3" />
+          <Skeleton className="h-96 w-full rounded-2xl" />
+        </div>
+      </section>
     );
   }
 
@@ -163,14 +166,15 @@ export function EditProfilePage() {
   const isRecruiter = profile.profileType === 'recruiter' || profile.profileType === 'brand';
 
   return (
-    <section className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-display text-2xl font-semibold text-clay">Edit Profile</h1>
+    <section className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
+      <p className="text-eyebrow">Your Profile</p>
+      <h1 className="font-display text-3xl text-charcoal">Edit Profile</h1>
 
       <Card className="mt-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-beige">
             {profile.photoUrl && (
-              <img src={profile.photoUrl} alt="Profile" className="h-full w-full object-cover" />
+              <img src={profile.photoUrl} alt={profile.displayName} className="h-full w-full object-cover" />
             )}
           </div>
           <div className="flex flex-col gap-2 sm:flex-row">

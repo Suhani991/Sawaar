@@ -44,6 +44,7 @@ export * from './Skeleton';
 export * from './Navbar';
 export * from './Sidebar';
 export * from './Footer';
+export * from './SkipLink';
 
 // Content cards
 export * from './cards/PortfolioCard';

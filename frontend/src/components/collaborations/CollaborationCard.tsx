@@ -30,8 +30,8 @@ export function CollaborationCard({ collaboration }: CollaborationCardProps) {
 
       {collaboration.requiredSkills.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
-          {collaboration.requiredSkills.slice(0, 6).map((skill) => (
-            <Badge key={skill}>{skill}</Badge>
+          {collaboration.requiredSkills.slice(0, 6).map((skill, i) => (
+            <Badge key={`${skill}-${i}`}>{skill}</Badge>
           ))}
         </div>
       )}

@@ -17,6 +17,20 @@ function toKeywordDto(doc: SearchAnalyticsDocument): KeywordDto {
   return { query: doc.query, count: doc.count };
 }
 
+// The counter table is keyed by (query, category) — see search-analytics.model.ts —
+// so an "all categories" read returns one row per category the same term was
+// searched under. Merge those back into a single row per query before serving
+// "Popular"/"Trending" without a category filter, or the same term repeats.
+function mergeAcrossCategories(rows: SearchAnalyticsDocument[], limit: number): KeywordDto[] {
+  const counts = new Map<string, number>();
+  for (const row of rows) {
+    counts.set(row.query, (counts.get(row.query) ?? 0) + row.count);
+  }
+  return Array.from(counts, ([query, count]) => ({ query, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit);
+}
+
 /**
  * Records every search as a deduped counter bump (never a per-event insert —
  * see search-analytics.model.ts) and serves "Popular Searches"/"Trending
@@ -41,6 +55,10 @@ export class SearchAnalyticsService {
   async getPopular(category: SearchCategory | undefined, limit: number): Promise<KeywordDto[]> {
     const cacheKey = `popular:${category ?? 'all'}:${limit}`;
     return this.popularCache.getOrCompute(cacheKey, async () => {
+      if (!category) {
+        const rows = await this.analyticsRepo.listPopular(category, limit * 4);
+        return mergeAcrossCategories(rows, limit);
+      }
       const rows = await this.analyticsRepo.listPopular(category, limit);
       return rows.map(toKeywordDto);
     });
@@ -50,6 +68,10 @@ export class SearchAnalyticsService {
     const cacheKey = `trending:${category ?? 'all'}:${limit}`;
     return this.popularCache.getOrCompute(cacheKey, async () => {
       const since = new Date(Date.now() - TRENDING_WINDOW_DAYS * 24 * 60 * 60 * 1000);
+      if (!category) {
+        const rows = await this.analyticsRepo.listTrending(category, since, limit * 4);
+        return mergeAcrossCategories(rows, limit);
+      }
       const rows = await this.analyticsRepo.listTrending(category, since, limit);
       return rows.map(toKeywordDto);
     });

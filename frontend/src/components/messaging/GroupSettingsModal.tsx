@@ -4,7 +4,7 @@ import { profileApi } from '@/api/profile.api';
 import { conversationApi } from '@/api/conversation.api';
 import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
-import { Avatar, Icon, Modal } from '@design-system/components';
+import { Avatar, Dialog, Icon, Modal } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { PublicProfile } from '@/types/profile.types';
 import type { Conversation } from '@/types/messaging.types';
@@ -26,6 +26,7 @@ export function GroupSettingsModal({ conversation, currentUserId, onClose, onUpd
   const [results, setResults] = useState<PublicProfile[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   useEffect(() => {
     const term = query.trim();
@@ -62,11 +63,11 @@ export function GroupSettingsModal({ conversation, currentUserId, onClose, onUpd
   const memberIds = new Set(conversation.participants.map((p) => p.userId));
 
   return (
-    <Modal isOpen onClose={onClose} title="Group settings" size="md">
+    <Modal isOpen onClose={() => !showDeleteConfirm && onClose()} title="Group settings" size="md">
       {canManage && (
         <div className="flex items-end gap-2">
           <div className="flex-1">
-            <Input label="Group name" value={title} onChange={(event) => setTitle(event.target.value)} />
+            <Input name="title" label="Group name" value={title} onChange={(event) => setTitle(event.target.value)} />
           </div>
           <Button
             variant="secondary"
@@ -114,6 +115,7 @@ export function GroupSettingsModal({ conversation, currentUserId, onClose, onUpd
       {canManage && (
         <div className="mt-4">
           <Input
+            name="addMembersQuery"
             label="Add members"
             placeholder="Search by name…"
             value={query}
@@ -149,19 +151,25 @@ export function GroupSettingsModal({ conversation, currentUserId, onClose, onUpd
           Leave group
         </Button>
         {isOwner && (
-          <Button
-            variant="danger"
-            isLoading={busy}
-            onClick={() => {
-              if (window.confirm('Delete this group for everyone? This cannot be undone.')) {
-                void run(() => conversationApi.deleteConversation(conversation.id), true);
-              }
-            }}
-          >
+          <Button variant="danger" isLoading={busy} onClick={() => setShowDeleteConfirm(true)}>
             Delete group
           </Button>
         )}
       </div>
+
+      <Dialog
+        isOpen={showDeleteConfirm}
+        onClose={() => setShowDeleteConfirm(false)}
+        onConfirm={() => {
+          setShowDeleteConfirm(false);
+          void run(() => conversationApi.deleteConversation(conversation.id), true);
+        }}
+        title="Delete this group for everyone?"
+        description="This cannot be undone."
+        confirmLabel="Delete"
+        tone="danger"
+        isConfirming={busy}
+      />
     </Modal>
   );
 }
