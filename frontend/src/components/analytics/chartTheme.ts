@@ -1,48 +1,54 @@
 /**
- * Chart color roles for the Analytics dashboard — SAWAAR has one theme (dark
- * luxury, no light/dark toggle), so these are plain hex constants rather than
- * CSS custom properties with a light/dark branch. Every chart here is
- * hand-rolled SVG (matching `components/trend/TrendTimeline.tsx` and
- * `TrendBars.tsx` — no charting library dependency), so gridlines/axis text
- * reference the existing `var(--color-beige)`/Tailwind ivory tokens
- * directly; only the series/sequential/status roles, which those components
- * don't already define, live here.
+ * Chart color roles for the Analytics dashboard. Single-series accent and the
+ * sequential/status ramps reuse SAWAAR's existing design tokens directly (as
+ * CSS custom properties), so chart color always tracks the palette rather
+ * than drifting from it — the previous version of this file hardcoded a gold
+ * hex (`#c9a961`) that matched none of the app's actual tokens.
  *
- * `CHART_CATEGORICAL` is the dataviz skill's validated 8-hue dark-mode order,
- * re-validated against our actual ivory chart surface (#0d0d10):
- * `node scripts/validate_palette.js "<hexes>" --mode dark --surface "#0d0d10"`
- * → all six checks pass (worst adjacent CVD ΔE 8.4, normal-vision ΔE 19.3).
- * The order is the CVD-safety mechanism — never reorder or cycle past 8
- * series; fold the tail into "Other" instead.
- *
- * `CHART_ACCENT` (brand gold) is deliberately NOT part of the categorical set —
- * it is reserved for single-series charts (the "emphasis" form: one line in
- * the accent, no legend needed) and as the anchor of the sequential ramp,
- * consistent with gold's role everywhere else in the app (buttons, badges,
- * spinner, TrendScoreMeter). Status tones reuse the existing Badge
- * success/danger colors rather than inventing a second status scale.
+ * Multi-series identity encoding needs genuinely distinct, colorblind-safe
+ * hues that the app's muted editorial tokens can't provide — validated: the
+ * token palette (clay/olive/honey/sage) fails the categorical chroma and CVD
+ * checks (`node scripts/validate_palette.js "#9c5f57,#8c9473,#9a7a33,#5f7355"
+ * --mode light --surface "#f8f5f0"` → chroma-floor and normal-vision FAILs).
+ * `CHART_CATEGORICAL` instead uses the dataviz skill's documented default
+ * order, re-validated against SAWAAR's own ivory surface:
+ * `node scripts/validate_palette.js
+ * "#2a78d6,#eb6834,#1baf7a,#eda100,#e87ba4,#008300,#4a3aa7,#e34948"
+ * --mode light --surface "#f8f5f0"` → all adjacent-pair checks pass (the
+ * relevant check for this app's line/bar charts, never scatter or
+ * small-multiples). The contrast WARN on several slots is mitigated by
+ * `ActivityLineChart`'s existing hover tooltip (visible text labels) and its
+ * "View data" table twin — never color alone.
  */
-export const CHART_ACCENT = '#c9a961';
+export const CHART_ACCENT = 'var(--color-clay)';
 
-/** Gold 200→700, light→dark — the sequential ramp for magnitude (ProgressRing's fill/track). */
-export const CHART_SEQUENTIAL = ['#f0e2b6', '#e3cd8f', '#d4b96e', '#c9a961', '#ab8a49', '#8a6f3a'] as const;
+/** Rose → clay, light→dark — the sequential ramp for magnitude (ProgressRing's fill/track). */
+export const CHART_SEQUENTIAL = [
+  'var(--color-rose-200)',
+  'var(--color-rose-300)',
+  'var(--color-rose-400)',
+  'var(--color-rose-500)',
+  'var(--color-rose-600)',
+  'var(--color-clay)',
+] as const;
 
 /** Fixed hue order — identity encoding for multi-series charts. Never reorder; never cycle past index 7. */
 export const CHART_CATEGORICAL = [
-  '#3987e5', // 1 blue
-  '#d95926', // 2 orange
-  '#199e70', // 3 aqua
-  '#c98500', // 4 yellow
-  '#d55181', // 5 magenta
+  '#2a78d6', // 1 blue
+  '#eb6834', // 2 orange
+  '#1baf7a', // 3 aqua
+  '#eda100', // 4 yellow
+  '#e87ba4', // 5 magenta
   '#008300', // 6 green
-  '#9085e9', // 7 violet
-  '#e66767', // 8 red
+  '#4a3aa7', // 7 violet
+  '#e34948', // 8 red
 ] as const;
 
+/** Reuses the app's existing success/error/muted tokens — a status color must never impersonate a series. */
 export const CHART_STATUS = {
-  positive: '#34d399',
-  negative: '#f87171',
-  neutral: '#b8b2a4',
+  positive: 'var(--color-sage)',
+  negative: 'var(--color-terracotta)',
+  neutral: 'var(--color-stone)',
 } as const;
 
 export function categoricalColor(index: number): string {

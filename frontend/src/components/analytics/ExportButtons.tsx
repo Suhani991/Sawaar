@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Download } from 'lucide-react';
 import { Button } from '@components/ui/Button';
+import { Icon } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { ExportFormat } from '@/types/analytics.types';
 
@@ -27,10 +29,10 @@ export function ExportButtons({ onExport }: ExportButtonsProps) {
   return (
     <div className="flex items-center gap-2">
       <Button variant="secondary" isLoading={pending === 'csv'} onClick={() => handleExport('csv')}>
-        Export CSV
+        <Icon icon={Download} size="xs" /> Export CSV
       </Button>
       <Button variant="secondary" isLoading={pending === 'pdf'} onClick={() => handleExport('pdf')}>
-        Export PDF
+        <Icon icon={Download} size="xs" /> Export PDF
       </Button>
       {error && <span className="text-xs text-terracotta">{error}</span>}
     </div>

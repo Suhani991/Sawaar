@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Briefcase, FileText, Lock, Target } from 'lucide-react';
 import { Card } from '@components/ui/Card';
 import { StatCard } from '@components/analytics/StatCard';
 import { ProgressRing } from '@components/analytics/ProgressRing';
@@ -24,17 +25,17 @@ export function RecruiterAnalyticsSection({ data }: { data: RecruiterAnalytics }
   }));
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <StatCard label="Open Jobs" value={data.kpis.openJobs} />
-        <StatCard label="Closed Jobs" value={data.kpis.closedJobs} />
-        <StatCard label="Applications Received" value={data.kpis.applicationsReceived} />
-        <StatCard label="Avg Match Score" value={data.kpis.avgMatchScore} />
+        <StatCard label="Open Jobs" value={data.kpis.openJobs} icon={Briefcase} />
+        <StatCard label="Closed Jobs" value={data.kpis.closedJobs} icon={Lock} />
+        <StatCard label="Applications Received" value={data.kpis.applicationsReceived} icon={FileText} />
+        <StatCard label="Avg Match Score" value={data.kpis.avgMatchScore} icon={Target} />
       </div>
 
-      <Card>
+      <Card className="animate-fade-in">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-lg text-clay">Hiring Timeline</h2>
+          <h2 className="font-display text-lg text-charcoal">Hiring Timeline</h2>
           <PeriodToggle value={period} onChange={setPeriod} />
         </div>
         <div className="mt-4">
@@ -52,14 +53,14 @@ export function RecruiterAnalyticsSection({ data }: { data: RecruiterAnalytics }
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Card>
-          <h2 className="font-display text-lg text-clay">Hiring Funnel</h2>
+          <h2 className="font-display text-lg text-charcoal">Hiring Funnel</h2>
           <div className="mt-4">
             <RankedBarChart data={funnelBars} />
           </div>
         </Card>
 
         <Card>
-          <h2 className="font-display text-lg text-clay">Conversion Rates</h2>
+          <h2 className="font-display text-lg text-charcoal">Conversion Rates</h2>
           <div className="mt-4 flex flex-wrap justify-around gap-4">
             <ProgressRing value={data.kpis.interviewRate} label="Interview Rate" />
             <ProgressRing value={data.kpis.offerRate} label="Offer Rate" />
@@ -70,14 +71,14 @@ export function RecruiterAnalyticsSection({ data }: { data: RecruiterAnalytics }
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Card>
-          <h2 className="font-display text-lg text-clay">Most Requested Skills</h2>
+          <h2 className="font-display text-lg text-charcoal">Most Requested Skills</h2>
           <div className="mt-4">
             <RankedBarChart data={data.topSkills} />
           </div>
         </Card>
 
         <Card>
-          <h2 className="font-display text-lg text-clay">Most Requested Fashion Categories</h2>
+          <h2 className="font-display text-lg text-charcoal">Most Requested Fashion Categories</h2>
           <div className="mt-4">
             <RankedBarChart data={data.topCategories} />
           </div>
@@ -85,7 +86,7 @@ export function RecruiterAnalyticsSection({ data }: { data: RecruiterAnalytics }
       </div>
 
       <Card>
-        <h2 className="font-display text-lg text-clay">Most Searched Skills</h2>
+        <h2 className="font-display text-lg text-charcoal">Most Searched Skills</h2>
         <div className="mt-4">
           <RankedBarChart data={data.mostSearchedSkills} />
         </div>

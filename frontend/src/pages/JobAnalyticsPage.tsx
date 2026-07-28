@@ -1,15 +1,37 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { Briefcase, FileText, Target, Users } from 'lucide-react';
 import { recruiterApi } from '@/api/recruiter.api';
 import { jobApi } from '@/api/job.api';
 import { Card } from '@components/ui/Card';
-import { Badge } from '@components/ui/Badge';
-import { Skeleton } from '@design-system/components';
+import { StatCard } from '@components/analytics/StatCard';
+import { RankedBarChart } from '@components/analytics/RankedBarChart';
+import { Avatar, Skeleton, Table } from '@design-system/components';
+import type { TableColumn } from '@design-system/components';
 import { GridLayout } from '@design-system/layouts';
 import { getApiErrorMessage } from '@utils/apiError';
-import { APPLICATION_STATUS_LABELS } from '@/types/job-application.types';
-import type { JobAnalytics } from '@/types/recruiter.types';
+import { APPLICATION_PIPELINE_STAGES, APPLICATION_STATUS_LABELS } from '@/types/job-application.types';
+import type { ActiveDesigner, JobAnalytics } from '@/types/recruiter.types';
 import type { Job } from '@/types/job.types';
+
+const ACTIVE_DESIGNER_COLUMNS: TableColumn<ActiveDesigner>[] = [
+  {
+    key: 'designer',
+    header: 'Designer',
+    render: (entry) => (
+      <span className="flex items-center gap-2.5">
+        <Avatar src={entry.designer.photoUrl} name={entry.designer.displayName} size="sm" />
+        {entry.designer.displayName}
+      </span>
+    ),
+  },
+  {
+    key: 'applications',
+    header: 'Applications',
+    render: (entry) => entry.applicationCount,
+    className: 'w-32 text-right',
+  },
+];
 
 export function JobAnalyticsPage() {
   const { jobId } = useParams<{ jobId: string }>();
@@ -52,84 +74,57 @@ export function JobAnalyticsPage() {
     );
   }
 
+  const funnelBars = APPLICATION_PIPELINE_STAGES.map((stage) => ({
+    term: APPLICATION_STATUS_LABELS[stage],
+    count: analytics.hiringFunnel[stage],
+  }));
+  const topSkillBars = analytics.topSkills.map((entry) => ({ term: entry.skill, count: entry.count }));
+  const trendBars = analytics.trendPulseDistribution.map((entry) => ({ term: entry.bucket, count: entry.count }));
+
   return (
     <section className="mx-auto max-w-4xl px-4 py-8 sm:py-10">
       <p className="text-eyebrow">Recruiter Workspace</p>
       <h1 className="font-display text-3xl text-charcoal">Analytics{job ? ` — ${job.title}` : ''}</h1>
 
-      <div className="mt-8">
+      <div className="mt-8 flex flex-col gap-6">
         <GridLayout columns={4}>
-          <Card className="hover-lift text-center">
-            <p className="font-display text-3xl text-clay">{analytics.jobViews}</p>
-            <p className="mt-1 text-xs text-stone">Job Views</p>
-          </Card>
-          <Card className="hover-lift text-center">
-            <p className="font-display text-3xl text-clay">{analytics.applicationCount}</p>
-            <p className="mt-1 text-xs text-stone">Applications</p>
-          </Card>
-          <Card className="hover-lift text-center">
-            <p className="font-display text-3xl text-clay">{analytics.averageMatchScore ?? '—'}</p>
-            <p className="mt-1 text-xs text-stone">Avg. Match Score</p>
-          </Card>
-          <Card className="hover-lift text-center">
-            <p className="font-display text-3xl text-clay">{analytics.mostActiveDesigners.length}</p>
-            <p className="mt-1 text-xs text-stone">Active Designers</p>
-          </Card>
+          <StatCard label="Job Views" value={analytics.jobViews} icon={Briefcase} />
+          <StatCard label="Applications" value={analytics.applicationCount} icon={FileText} />
+          <StatCard label="Avg. Match Score" value={analytics.averageMatchScore ?? '—'} icon={Target} />
+          <StatCard label="Active Designers" value={analytics.mostActiveDesigners.length} icon={Users} />
         </GridLayout>
+
+        <Card>
+          <h2 className="font-display text-lg text-charcoal">Hiring Funnel</h2>
+          <div className="mt-4">
+            <RankedBarChart data={funnelBars} />
+          </div>
+        </Card>
+
+        <Card>
+          <h2 className="font-display text-lg text-charcoal">Top Skills</h2>
+          <div className="mt-4">
+            <RankedBarChart data={topSkillBars} emptyMessage="No skills data yet." />
+          </div>
+        </Card>
+
+        <div>
+          <h2 className="mb-3 font-display text-lg text-charcoal">Most Active Designers</h2>
+          <Table
+            columns={ACTIVE_DESIGNER_COLUMNS}
+            rows={analytics.mostActiveDesigners}
+            rowKey={(entry) => entry.designer.userId}
+            emptyMessage="No applicant activity yet."
+          />
+        </div>
+
+        <Card>
+          <h2 className="font-display text-lg text-charcoal">TrendPulse Distribution</h2>
+          <div className="mt-4">
+            <RankedBarChart data={trendBars} />
+          </div>
+        </Card>
       </div>
-
-      <Card className="mt-6">
-        <h2 className="font-display text-lg text-charcoal">Hiring Funnel</h2>
-        <div className="mt-3 flex flex-wrap gap-3">
-          {Object.entries(analytics.hiringFunnel).map(([stage, count]) => (
-            <Badge key={stage} tone="gold">
-              {APPLICATION_STATUS_LABELS[stage as keyof typeof APPLICATION_STATUS_LABELS]}: {count}
-            </Badge>
-          ))}
-        </div>
-      </Card>
-
-      <Card className="mt-6">
-        <h2 className="font-display text-lg text-charcoal">Top Skills</h2>
-        <div className="mt-3 flex flex-wrap gap-3">
-          {analytics.topSkills.length === 0 ? (
-            <p className="text-sm text-stone">No skills data yet.</p>
-          ) : (
-            analytics.topSkills.map((entry) => (
-              <Badge key={entry.skill}>
-                {entry.skill} ({entry.count})
-              </Badge>
-            ))
-          )}
-        </div>
-      </Card>
-
-      <Card className="mt-6">
-        <h2 className="font-display text-lg text-charcoal">Most Active Designers</h2>
-        {analytics.mostActiveDesigners.length === 0 ? (
-          <p className="mt-2 text-sm text-stone">No applicant activity yet.</p>
-        ) : (
-          <ul className="mt-3 flex flex-col gap-2">
-            {analytics.mostActiveDesigners.map((entry) => (
-              <li key={entry.designer.userId} className="flex items-center justify-between text-sm">
-                <span className="text-charcoal">{entry.designer.displayName}</span>
-                <span className="text-stone">{entry.applicationCount} application(s)</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
-
-      <Card className="mt-6">
-        <h2 className="font-display text-lg text-charcoal">TrendPulse Distribution</h2>
-        <div className="mt-3 flex flex-wrap gap-3">
-          {analytics.trendPulseDistribution.map((bucket) => (
-            <Badge key={bucket.bucket} tone="neutral">
-              {bucket.bucket}: {bucket.count}
-            </Badge>
-          ))}
-        </div>
-      </Card>
     </section>
   );
 }

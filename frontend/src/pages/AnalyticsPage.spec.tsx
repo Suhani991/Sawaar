@@ -131,7 +131,7 @@ describe('AnalyticsPage', () => {
     await waitFor(() => expect(analyticsApi.getDesignerAnalytics).toHaveBeenCalledOnce());
     expect(analyticsApi.getCommunityAnalytics).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Community' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Community' }));
 
     await waitFor(() => expect(analyticsApi.getCommunityAnalytics).toHaveBeenCalledOnce());
     expect(await screen.findByText('Community Growth')).toBeInTheDocument();

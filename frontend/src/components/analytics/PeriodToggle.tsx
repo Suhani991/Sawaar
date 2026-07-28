@@ -22,7 +22,7 @@ export function PeriodToggle({ value, onChange }: PeriodToggleProps) {
           type="button"
           onClick={() => onChange(option.value)}
           className={cn(
-            'rounded-full px-3 py-1 text-xs font-medium transition',
+            'rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150',
             value === option.value
               ? 'bg-charcoal text-ivory'
               : 'bg-linen text-stone hover:bg-sand',

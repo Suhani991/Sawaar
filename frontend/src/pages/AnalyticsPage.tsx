@@ -1,42 +1,28 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@hooks/useAuth';
-import { Spinner } from '@components/ui/Spinner';
 import { DesignerAnalyticsSection } from '@components/analytics/DesignerAnalyticsSection';
 import { RecruiterAnalyticsSection } from '@components/analytics/RecruiterAnalyticsSection';
 import { CommunityAnalyticsSection } from '@components/analytics/CommunityAnalyticsSection';
 import { analyticsApi } from '@/api/analytics.api';
+import { Skeleton, Tabs } from '@design-system/components';
+import { GridLayout } from '@design-system/layouts';
 import { getApiErrorMessage } from '@utils/apiError';
-import { cn } from '@utils/cn';
 import type { CommunityAnalytics, DesignerAnalytics, RecruiterAnalytics } from '@/types/analytics.types';
 
 type Tab = 'mine' | 'community';
 
-function TabButton({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn(
-        'rounded-full px-4 py-1.5 text-sm font-medium transition',
-        active ? 'bg-charcoal text-ivory' : 'bg-linen text-stone hover:bg-sand',
-      )}
-    >
-      {children}
-    </button>
-  );
-}
-
 function LoadingOrError({ isLoading, error }: { isLoading: boolean; error: string | null }) {
   if (isLoading) {
-    return <Spinner label="Loading analytics…" />;
+    return (
+      <div className="flex flex-col gap-6">
+        <GridLayout columns={4}>
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-24 w-full rounded-2xl" />
+          ))}
+        </GridLayout>
+        <Skeleton className="h-64 w-full rounded-2xl" />
+      </div>
+    );
   }
   return <p className="text-sm text-terracotta">{error}</p>;
 }
@@ -77,30 +63,45 @@ export function AnalyticsPage() {
   const community = useLazyFetch<CommunityAnalytics>(analyticsApi.getCommunityAnalytics, tab === 'community');
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-1 font-display text-2xl text-charcoal">Analytics &amp; Insights</h1>
-      <p className="mb-6 text-sm text-stone">
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <p className="text-eyebrow">Insights</p>
+      <h1 className="font-display text-3xl text-charcoal">Analytics &amp; Insights</h1>
+      <p className="mt-1 text-sm text-stone">
         Your performance, hiring, and community trends — powered by TrendPulse, StyleSense, and TalentMatch data.
       </p>
 
-      <div className="mb-6 flex flex-wrap gap-2">
-        <TabButton active={tab === 'mine'} onClick={() => setTab('mine')}>
-          {isRecruiter ? 'Recruiter Analytics' : 'Designer Analytics'}
-        </TabButton>
-        <TabButton active={tab === 'community'} onClick={() => setTab('community')}>
-          Community
-        </TabButton>
-      </div>
+      <Tabs
+        tabs={[
+          { value: 'mine', label: isRecruiter ? 'Recruiter Analytics' : 'Designer Analytics' },
+          { value: 'community', label: 'Community' },
+        ]}
+        value={tab}
+        onChange={(value) => setTab(value as Tab)}
+        className="mt-6"
+      />
 
-      {tab === 'mine' && !isRecruiter && (
-        designer.data ? <DesignerAnalyticsSection data={designer.data} /> : <LoadingOrError isLoading={designer.isLoading} error={designer.error} />
-      )}
-      {tab === 'mine' && isRecruiter && (
-        recruiter.data ? <RecruiterAnalyticsSection data={recruiter.data} /> : <LoadingOrError isLoading={recruiter.isLoading} error={recruiter.error} />
-      )}
-      {tab === 'community' && (
-        community.data ? <CommunityAnalyticsSection data={community.data} /> : <LoadingOrError isLoading={community.isLoading} error={community.error} />
-      )}
+      <div className="mt-8">
+        {tab === 'mine' &&
+          !isRecruiter &&
+          (designer.data ? (
+            <DesignerAnalyticsSection data={designer.data} />
+          ) : (
+            <LoadingOrError isLoading={designer.isLoading} error={designer.error} />
+          ))}
+        {tab === 'mine' &&
+          isRecruiter &&
+          (recruiter.data ? (
+            <RecruiterAnalyticsSection data={recruiter.data} />
+          ) : (
+            <LoadingOrError isLoading={recruiter.isLoading} error={recruiter.error} />
+          ))}
+        {tab === 'community' &&
+          (community.data ? (
+            <CommunityAnalyticsSection data={community.data} />
+          ) : (
+            <LoadingOrError isLoading={community.isLoading} error={community.error} />
+          ))}
+      </div>
     </section>
   );
 }
