@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { FlagTriangleRight } from 'lucide-react';
 import { Card } from '@components/ui/Card';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Select } from '@components/ui/Select';
-import { Spinner } from '@components/ui/Spinner';
+import { ConfirmActionModal } from '@components/admin/ConfirmActionModal';
+import { EmptyState, Skeleton } from '@design-system/components';
 import { adminApi } from '@/api/admin.api';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { AdminReport, ReportStatus, ReportTargetType } from '@/types/admin.types';
@@ -18,6 +20,14 @@ function isModeratable(targetType: ReportTargetType): targetType is keyof typeof
   return targetType in TARGET_TYPE_TO_MODERATION;
 }
 
+const STATUS_TONE: Record<ReportStatus, 'danger' | 'success' | 'neutral'> = {
+  open: 'danger',
+  resolved: 'success',
+  dismissed: 'neutral',
+};
+
+type PendingModal = { kind: 'resolve' | 'dismiss' | 'hide' | 'remove'; report: AdminReport };
+
 export function AdminReportsPage() {
   const [status, setStatus] = useState<ReportStatus | ''>('open');
   const [targetType, setTargetType] = useState<ReportTargetType | ''>('');
@@ -26,7 +36,8 @@ export function AdminReportsPage() {
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [pendingId, setPendingId] = useState<string | null>(null);
+  const [pendingModal, setPendingModal] = useState<PendingModal | null>(null);
+  const [isSubmittingModal, setIsSubmittingModal] = useState(false);
 
   function load(reset: boolean): void {
     setIsLoading(true);
@@ -50,46 +61,36 @@ export function AdminReportsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reload only when the filters themselves change, not on every cursor advance
   }, [status, targetType]);
 
-  async function withPending(id: string, action: () => Promise<void>): Promise<void> {
-    setPendingId(id);
+  async function handleModalConfirm(note: string | undefined): Promise<void> {
+    if (!pendingModal) return;
+    const { kind, report } = pendingModal;
+    setIsSubmittingModal(true);
     try {
-      await action();
+      if (kind === 'resolve') {
+        await adminApi.resolveReport(report.id, note);
+      } else if (kind === 'dismiss') {
+        await adminApi.dismissReport(report.id, note);
+      } else if (isModeratable(report.targetType)) {
+        await adminApi.moderateContent(TARGET_TYPE_TO_MODERATION[report.targetType], report.targetId, kind, {
+          reportId: report.id,
+          note,
+        });
+      }
+      setPendingModal(null);
       load(true);
     } catch (err: unknown) {
       setError(getApiErrorMessage(err, 'Action failed.'));
     } finally {
-      setPendingId(null);
+      setIsSubmittingModal(false);
     }
-  }
-
-  async function handleResolve(report: AdminReport): Promise<void> {
-    const note = window.prompt('Resolution note (optional):') ?? undefined;
-    await withPending(report.id, async () => {
-      await adminApi.resolveReport(report.id, note);
-    });
-  }
-
-  async function handleDismiss(report: AdminReport): Promise<void> {
-    const note = window.prompt('Dismissal note (optional):') ?? undefined;
-    await withPending(report.id, async () => {
-      await adminApi.dismissReport(report.id, note);
-    });
-  }
-
-  async function handleTakeAction(report: AdminReport, action: 'hide' | 'remove'): Promise<void> {
-    if (!isModeratable(report.targetType)) return;
-    const note = window.prompt(`Note for this ${action} action (optional):`) ?? undefined;
-    await withPending(report.id, async () => {
-      await adminApi.moderateContent(TARGET_TYPE_TO_MODERATION[report.targetType as keyof typeof TARGET_TYPE_TO_MODERATION], report.targetId, action, {
-        reportId: report.id,
-        note,
-      });
-    });
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-charcoal">Report Management</h1>
+      <div>
+        <p className="text-eyebrow">Operations</p>
+        <h1 className="font-display text-3xl text-charcoal">Report Management</h1>
+      </div>
 
       <Card>
         <div className="flex flex-wrap gap-3">
@@ -117,23 +118,26 @@ export function AdminReportsPage() {
       {error && <p className="text-sm text-terracotta">{error}</p>}
 
       {isLoading && reports.length === 0 ? (
-        <Spinner label="Loading reports…" />
+        <div className="flex flex-col gap-3">
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="h-28 w-full rounded-2xl" />
+          ))}
+        </div>
       ) : (
         <div className="flex flex-col gap-3">
-          {reports.length === 0 && <p className="text-sm text-stone">No reports match these filters.</p>}
+          {reports.length === 0 && (
+            <EmptyState icon={FlagTriangleRight} title="No reports found" description="No reports match these filters." className="py-16" />
+          )}
           {reports.map((report) => {
-            const isPending = pendingId === report.id;
             return (
-              <Card key={report.id}>
+              <Card key={report.id} className="hover-lift">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <Badge tone="gold" className="capitalize">
                         {report.targetType}
                       </Badge>
-                      <Badge tone={report.status === 'open' ? 'danger' : report.status === 'resolved' ? 'success' : 'neutral'}>
-                        {report.status}
-                      </Badge>
+                      <Badge tone={STATUS_TONE[report.status]}>{report.status}</Badge>
                       <span className="text-xs capitalize text-stone">{report.reason.replace(/_/g, ' ')}</span>
                     </div>
                     {report.details && <p className="mt-2 text-sm text-charcoal">{report.details}</p>}
@@ -143,18 +147,18 @@ export function AdminReportsPage() {
                     <div className="flex flex-wrap gap-2">
                       {isModeratable(report.targetType) && (
                         <>
-                          <Button variant="secondary" isLoading={isPending} onClick={() => handleTakeAction(report, 'hide')}>
+                          <Button variant="secondary" onClick={() => setPendingModal({ kind: 'hide', report })}>
                             Hide Content
                           </Button>
-                          <Button variant="danger" isLoading={isPending} onClick={() => handleTakeAction(report, 'remove')}>
+                          <Button variant="danger" onClick={() => setPendingModal({ kind: 'remove', report })}>
                             Remove Content
                           </Button>
                         </>
                       )}
-                      <Button variant="secondary" isLoading={isPending} onClick={() => handleResolve(report)}>
+                      <Button variant="secondary" onClick={() => setPendingModal({ kind: 'resolve', report })}>
                         Resolve
                       </Button>
-                      <Button variant="ghost" isLoading={isPending} onClick={() => handleDismiss(report)}>
+                      <Button variant="ghost" onClick={() => setPendingModal({ kind: 'dismiss', report })}>
                         Dismiss
                       </Button>
                     </div>
@@ -170,6 +174,47 @@ export function AdminReportsPage() {
           )}
         </div>
       )}
+
+      <ConfirmActionModal
+        isOpen={pendingModal?.kind === 'resolve'}
+        onClose={() => setPendingModal(null)}
+        title="Resolve this report?"
+        noteLabel="Resolution note (optional)"
+        confirmLabel="Resolve"
+        isSubmitting={isSubmittingModal}
+        onConfirm={handleModalConfirm}
+      />
+      <ConfirmActionModal
+        isOpen={pendingModal?.kind === 'dismiss'}
+        onClose={() => setPendingModal(null)}
+        title="Dismiss this report?"
+        noteLabel="Dismissal note (optional)"
+        confirmLabel="Dismiss"
+        isSubmitting={isSubmittingModal}
+        onConfirm={handleModalConfirm}
+      />
+      <ConfirmActionModal
+        isOpen={pendingModal?.kind === 'hide'}
+        onClose={() => setPendingModal(null)}
+        title="Hide this content?"
+        description="It stays on record but is no longer visible to other users."
+        noteLabel="Note (optional)"
+        confirmLabel="Hide"
+        confirmVariant="danger"
+        isSubmitting={isSubmittingModal}
+        onConfirm={handleModalConfirm}
+      />
+      <ConfirmActionModal
+        isOpen={pendingModal?.kind === 'remove'}
+        onClose={() => setPendingModal(null)}
+        title="Remove this content?"
+        description="This takes the content down. This cannot be undone."
+        noteLabel="Note (optional)"
+        confirmLabel="Remove"
+        confirmVariant="danger"
+        isSubmitting={isSubmittingModal}
+        onConfirm={handleModalConfirm}
+      />
     </div>
   );
 }

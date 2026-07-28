@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { AdminUsersPage } from '@pages/admin/AdminUsersPage';
 import { adminApi } from '@/api/admin.api';
 import type { AdminUser } from '@/types/admin.types';
@@ -18,6 +18,7 @@ vi.mock('@/api/admin.api', () => ({
     setUserVerified: vi.fn(),
     resetUserPassword: vi.fn(),
     deleteUser: vi.fn(),
+    getUserActivity: vi.fn(),
   },
 }));
 
@@ -50,23 +51,28 @@ describe('AdminUsersPage', () => {
     expect(screen.getByText(/@ada_lovelace/)).toBeInTheDocument();
   });
 
-  it('suspends a user after confirming the prompt, then reloads the list', async () => {
-    vi.spyOn(window, 'prompt').mockReturnValue('policy violation');
+  it('suspends a user after confirming the modal, then reloads the list', async () => {
     render(<AdminUsersPage />);
 
     await screen.findByText('Ada Lovelace');
     fireEvent.click(screen.getByRole('button', { name: 'Suspend' }));
+
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText('Reason (optional)'), { target: { value: 'policy violation' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Suspend' }));
 
     await waitFor(() => expect(adminApi.suspendUser).toHaveBeenCalledWith('user-1', 'policy violation'));
     expect(adminApi.listUsers).toHaveBeenCalledTimes(2);
   });
 
-  it('does not suspend when the admin cancels the prompt', async () => {
-    vi.spyOn(window, 'prompt').mockReturnValue(null);
+  it('does not suspend when the admin cancels the modal', async () => {
     render(<AdminUsersPage />);
 
     await screen.findByText('Ada Lovelace');
     fireEvent.click(screen.getByRole('button', { name: 'Suspend' }));
+
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
 
     expect(adminApi.suspendUser).not.toHaveBeenCalled();
   });

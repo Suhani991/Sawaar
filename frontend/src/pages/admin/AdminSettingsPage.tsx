@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Card } from '@components/ui/Card';
-import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
-import { Spinner } from '@components/ui/Spinner';
+import { Skeleton, Toggle } from '@design-system/components';
 import { adminApi } from '@/api/admin.api';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { AiFeatureToggles, PlatformConfiguration } from '@/types/admin.types';
@@ -45,7 +44,13 @@ export function AdminSettingsPage() {
   }
 
   if (isLoading) {
-    return <Spinner label="Loading platform settings…" />;
+    return (
+      <div className="flex flex-col gap-6">
+        <Skeleton className="h-24 w-full rounded-2xl" />
+        <Skeleton className="h-24 w-full rounded-2xl" />
+        <Skeleton className="h-40 w-full rounded-2xl" />
+      </div>
+    );
   }
 
   if (!config) {
@@ -54,26 +59,29 @@ export function AdminSettingsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-charcoal">Platform Settings</h1>
+      <div>
+        <p className="text-eyebrow">Operations</p>
+        <h1 className="font-display text-3xl text-charcoal">Platform Settings</h1>
+      </div>
       {message && <p className="text-sm text-sage">{message}</p>}
       {error && <p className="text-sm text-terracotta">{error}</p>}
 
       <Card>
-        <h2 className="font-display text-lg text-clay">Maintenance Mode</h2>
-        <p className="mt-1 text-xs text-stone">
-          When enabled, non-admin traffic should be shown the maintenance message below (enforcement is a
-          frontend/infra concern outside this panel).
-        </p>
-        <div className="mt-3 flex items-center gap-3">
-          <Button
-            variant={config.maintenanceMode ? 'danger' : 'secondary'}
-            isLoading={isSaving}
-            onClick={() => save({ maintenanceMode: !config.maintenanceMode })}
-          >
-            {config.maintenanceMode ? 'Disable Maintenance Mode' : 'Enable Maintenance Mode'}
-          </Button>
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h2 className="font-display text-lg text-charcoal">Maintenance Mode</h2>
+            <p className="mt-1 text-xs text-stone">
+              When enabled, non-admin traffic should be shown the maintenance message below (enforcement is a
+              frontend/infra concern outside this panel).
+            </p>
+          </div>
+          <Toggle
+            checked={config.maintenanceMode}
+            onChange={(checked) => save({ maintenanceMode: checked })}
+            disabled={isSaving}
+          />
         </div>
-        <div className="mt-3">
+        <div className="mt-4">
           <Input
             label="Maintenance Message"
             value={config.maintenanceMessage ?? ''}
@@ -84,24 +92,24 @@ export function AdminSettingsPage() {
       </Card>
 
       <Card>
-        <h2 className="font-display text-lg text-clay">AI Feature Toggles</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <h2 className="font-display text-lg text-charcoal">AI Feature Toggles</h2>
+        <div className="mt-4 flex flex-col divide-y divide-beige">
           {(Object.keys(AI_TOGGLE_LABELS) as Array<keyof AiFeatureToggles>).map((key) => (
-            <Button
-              key={key}
-              variant={config.aiFeatureToggles[key] ? 'secondary' : 'ghost'}
-              isLoading={isSaving}
-              onClick={() => save({ aiFeatureToggles: { [key]: !config.aiFeatureToggles[key] } })}
-            >
-              {AI_TOGGLE_LABELS[key]}: {config.aiFeatureToggles[key] ? 'On' : 'Off'}
-            </Button>
+            <div key={key} className="flex items-center justify-between py-2.5 first:pt-0 last:pb-0">
+              <span className="text-sm text-charcoal">{AI_TOGGLE_LABELS[key]}</span>
+              <Toggle
+                checked={config.aiFeatureToggles[key]}
+                onChange={(checked) => save({ aiFeatureToggles: { [key]: checked } })}
+                disabled={isSaving}
+              />
+            </div>
           ))}
         </div>
       </Card>
 
       <Card>
-        <h2 className="font-display text-lg text-clay">Homepage Configuration</h2>
-        <div className="mt-3 flex flex-col gap-3">
+        <h2 className="font-display text-lg text-charcoal">Homepage Configuration</h2>
+        <div className="mt-4 flex flex-col gap-3">
           <Input
             label="Hero Headline"
             value={config.homepageConfig.heroHeadline}

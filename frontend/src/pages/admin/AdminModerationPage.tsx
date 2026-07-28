@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Shield } from 'lucide-react';
 import { Card } from '@components/ui/Card';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
 import { Select } from '@components/ui/Select';
+import { EmptyState } from '@design-system/components';
 import { getApiErrorMessage } from '@utils/apiError';
 import { adminApi } from '@/api/admin.api';
 import type {
@@ -73,7 +75,10 @@ export function AdminModerationPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-charcoal">Content Moderation</h1>
+      <div>
+        <p className="text-eyebrow">Operations</p>
+        <h1 className="font-display text-3xl text-charcoal">Content Moderation</h1>
+      </div>
 
       <Card>
         <div className="flex flex-wrap items-end gap-3">
@@ -120,13 +125,13 @@ export function AdminModerationPage() {
 
       {history && (
         <Card>
-          <h2 className="font-display text-lg text-clay">Moderation History</h2>
+          <h2 className="font-display text-lg text-charcoal">Moderation History</h2>
           {history.length === 0 ? (
-            <p className="mt-2 text-sm text-stone">No moderation actions recorded for this content yet.</p>
+            <EmptyState title="No moderation actions yet" description="Nothing recorded for this content yet." className="py-8" />
           ) : (
-            <ul className="mt-3 flex flex-col gap-2">
+            <ul className="mt-3 flex flex-col divide-y divide-beige">
               {history.map((entry) => (
-                <li key={entry.id} className="flex items-center justify-between text-sm">
+                <li key={entry.id} className="flex items-center justify-between py-2 text-sm first:pt-0 last:pb-0">
                   <span className="capitalize text-charcoal">{entry.action.replace(/_/g, ' ')}</span>
                   <span className="text-xs text-stone">{new Date(entry.createdAt).toLocaleString()}</span>
                 </li>
@@ -137,13 +142,13 @@ export function AdminModerationPage() {
       )}
 
       <Card>
-        <h2 className="font-display text-lg text-clay">Recent Moderation Activity</h2>
+        <h2 className="font-display text-lg text-charcoal">Recent Moderation Activity</h2>
         {recentActions.length === 0 ? (
-          <p className="mt-2 text-sm text-stone">No moderation actions taken yet.</p>
+          <EmptyState icon={Shield} title="No moderation actions taken yet" className="py-8" />
         ) : (
-          <ul className="mt-3 flex flex-col gap-2">
+          <ul className="mt-3 flex flex-col divide-y divide-beige">
             {recentActions.map((entry) => (
-              <li key={entry.id} className="flex items-center justify-between gap-3 border-t border-sand pt-2 text-sm">
+              <li key={entry.id} className="flex items-center justify-between gap-3 py-2 text-sm first:pt-0 last:pb-0">
                 <div className="flex items-center gap-2">
                   <Badge tone="gold" className="capitalize">
                     {entry.targetType}

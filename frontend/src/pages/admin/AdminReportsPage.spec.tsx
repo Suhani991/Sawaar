@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { AdminReportsPage } from '@pages/admin/AdminReportsPage';
 import { adminApi } from '@/api/admin.api';
 import type { AdminReport } from '@/types/admin.types';
@@ -42,21 +42,29 @@ describe('AdminReportsPage', () => {
   });
 
   it('resolves a report and reloads the queue', async () => {
-    vi.spyOn(window, 'prompt').mockReturnValue('handled manually');
     render(<AdminReportsPage />);
 
     await screen.findByText('This looks like spam');
     fireEvent.click(screen.getByRole('button', { name: 'Resolve' }));
 
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText('Resolution note (optional)'), {
+      target: { value: 'handled manually' },
+    });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Resolve' }));
+
     await waitFor(() => expect(adminApi.resolveReport).toHaveBeenCalledWith('report-1', 'handled manually'));
   });
 
   it('takes a "hide content" moderation action tied to the report', async () => {
-    vi.spyOn(window, 'prompt').mockReturnValue('policy violation');
     render(<AdminReportsPage />);
 
     await screen.findByText('This looks like spam');
     fireEvent.click(screen.getByRole('button', { name: 'Hide Content' }));
+
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText('Note (optional)'), { target: { value: 'policy violation' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Hide' }));
 
     await waitFor(() =>
       expect(adminApi.moderateContent).toHaveBeenCalledWith('post', 'post-1', 'hide', {
@@ -70,6 +78,6 @@ describe('AdminReportsPage', () => {
     vi.mocked(adminApi.listReports).mockResolvedValue({ items: [], nextCursor: null, hasMore: false });
     render(<AdminReportsPage />);
 
-    expect(await screen.findByText('No reports match these filters.')).toBeInTheDocument();
+    expect(await screen.findByText('No reports found')).toBeInTheDocument();
   });
 });

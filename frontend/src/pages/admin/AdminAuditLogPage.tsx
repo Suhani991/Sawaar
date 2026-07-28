@@ -1,14 +1,45 @@
 import { useEffect, useState } from 'react';
+import { ScrollText } from 'lucide-react';
 import { Card } from '@components/ui/Card';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Select } from '@components/ui/Select';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Skeleton, Table } from '@design-system/components';
+import type { TableColumn } from '@design-system/components';
 import { adminApi } from '@/api/admin.api';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { AuditLogEntry } from '@/types/admin.types';
 
 const ENTITY_TYPES = ['user', 'post', 'comment', 'portfolioProject', 'collaboration', 'job', 'report', 'platformConfiguration'];
+
+const COLUMNS: TableColumn<AuditLogEntry>[] = [
+  {
+    key: 'action',
+    header: 'Action',
+    render: (entry) => (
+      <Badge tone="gold" className="capitalize">
+        {entry.action.replace(/_/g, ' ')}
+      </Badge>
+    ),
+  },
+  {
+    key: 'entity',
+    header: 'Entity',
+    render: (entry) => (
+      <span className="text-xs">
+        {entry.entityType}
+        {entry.entityId ? ` · ${entry.entityId}` : ''}
+      </span>
+    ),
+  },
+  { key: 'admin', header: 'Admin', render: (entry) => <span className="text-xs">{entry.adminId}</span> },
+  { key: 'ip', header: 'IP', render: (entry) => <span className="text-xs">{entry.ipAddress ?? '—'}</span> },
+  {
+    key: 'when',
+    header: 'When',
+    render: (entry) => <span className="text-xs">{new Date(entry.createdAt).toLocaleString()}</span>,
+  },
+];
 
 export function AdminAuditLogPage() {
   const [entityType, setEntityType] = useState('');
@@ -38,7 +69,10 @@ export function AdminAuditLogPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-charcoal">Audit Log</h1>
+      <div>
+        <p className="text-eyebrow">Operations</p>
+        <h1 className="font-display text-3xl text-charcoal">Audit Log</h1>
+      </div>
 
       <Card>
         <Select label="Entity Type" value={entityType} onChange={(e) => setEntityType(e.target.value)}>
@@ -54,53 +88,24 @@ export function AdminAuditLogPage() {
       {error && <p className="text-sm text-terracotta">{error}</p>}
 
       {isLoading && entries.length === 0 ? (
-        <Spinner label="Loading audit log…" />
+        <div className="flex flex-col gap-3">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <Skeleton key={i} className="h-12 w-full rounded-xl" />
+          ))}
+        </div>
+      ) : entries.length === 0 ? (
+        <EmptyState icon={ScrollText} title="No audit log entries yet" className="py-16" />
       ) : (
-        <Card className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="text-stone">
-                <th className="py-2 font-normal">Action</th>
-                <th className="py-2 font-normal">Entity</th>
-                <th className="py-2 font-normal">Admin</th>
-                <th className="py-2 font-normal">IP</th>
-                <th className="py-2 font-normal">When</th>
-              </tr>
-            </thead>
-            <tbody className="text-charcoal">
-              {entries.map((entry) => (
-                <tr key={entry.id} className="border-t border-sand">
-                  <td className="py-2">
-                    <Badge tone="gold" className="capitalize">
-                      {entry.action.replace(/_/g, ' ')}
-                    </Badge>
-                  </td>
-                  <td className="py-2 text-xs">
-                    {entry.entityType}
-                    {entry.entityId ? ` · ${entry.entityId}` : ''}
-                  </td>
-                  <td className="py-2 text-xs">{entry.adminId}</td>
-                  <td className="py-2 text-xs">{entry.ipAddress ?? '—'}</td>
-                  <td className="py-2 text-xs">{new Date(entry.createdAt).toLocaleString()}</td>
-                </tr>
-              ))}
-              {entries.length === 0 && (
-                <tr>
-                  <td colSpan={5} className="py-6 text-center text-stone">
-                    No audit log entries yet.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+        <>
+          <Table columns={COLUMNS} rows={entries} rowKey={(entry) => entry.id} />
           {hasMore && (
-            <div className="mt-4 flex justify-center">
+            <div className="flex justify-center">
               <Button variant="secondary" isLoading={isLoading} onClick={() => load(false)}>
                 Load more
               </Button>
             </div>
           )}
-        </Card>
+        </>
       )}
     </div>
   );

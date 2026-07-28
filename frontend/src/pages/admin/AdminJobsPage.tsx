@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
+import { Briefcase } from 'lucide-react';
 import { Card } from '@components/ui/Card';
 import { Badge } from '@components/ui/Badge';
 import { Button } from '@components/ui/Button';
 import { Input } from '@components/ui/Input';
 import { Select } from '@components/ui/Select';
-import { Spinner } from '@components/ui/Spinner';
+import { EmptyState, Pagination, Skeleton, Table } from '@design-system/components';
+import type { TableColumn } from '@design-system/components';
 import { adminApi } from '@/api/admin.api';
 import { getApiErrorMessage } from '@utils/apiError';
 import type { AdminJobFilters } from '@/types/admin.types';
@@ -52,9 +54,67 @@ export function AdminJobsPage() {
     }
   }
 
+  const columns: TableColumn<Job>[] = [
+    {
+      key: 'job',
+      header: 'Job',
+      render: (job) => (
+        <span>
+          <span className="block text-charcoal">{job.title}</span>
+          <span className="block text-xs text-stone">{job.companyName ?? 'Independent'}</span>
+        </span>
+      ),
+    },
+    { key: 'category', header: 'Category', render: (job) => job.category },
+    {
+      key: 'status',
+      header: 'Status',
+      render: (job) => (
+        <Badge tone={STATUS_TONE[job.status]} className="capitalize">
+          {job.status}
+        </Badge>
+      ),
+    },
+    { key: 'applications', header: 'Applications', render: (job) => job.applicationsCount, className: 'tabular-nums' },
+    {
+      key: 'deadline',
+      header: 'Deadline',
+      render: (job) => (job.deadline ? new Date(job.deadline).toLocaleDateString() : '—'),
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      render: (job) => {
+        const isPending = pendingId === job.id;
+        return (
+          <div className="flex flex-wrap gap-2">
+            {job.status !== 'closed' && (
+              <Button variant="secondary" isLoading={isPending} onClick={() => handleSetStatus(job, 'closed')}>
+                Close
+              </Button>
+            )}
+            {job.status !== 'archived' && (
+              <Button variant="ghost" isLoading={isPending} onClick={() => handleSetStatus(job, 'archived')}>
+                Archive
+              </Button>
+            )}
+            {job.status === 'closed' && (
+              <Button variant="secondary" isLoading={isPending} onClick={() => handleSetStatus(job, 'open')}>
+                Reopen
+              </Button>
+            )}
+          </div>
+        );
+      },
+    },
+  ];
+
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-2xl text-charcoal">Job Moderation</h1>
+      <div>
+        <p className="text-eyebrow">Operations</p>
+        <h1 className="font-display text-3xl text-charcoal">Job Moderation</h1>
+      </div>
 
       <Card>
         <div className="flex flex-wrap items-end gap-3">
@@ -76,104 +136,40 @@ export function AdminJobsPage() {
             <option value="draft">Draft</option>
             <option value="archived">Archived</option>
           </Select>
-          <Button
-            variant={showExpiredOnly ? 'primary' : 'secondary'}
+          <button
+            type="button"
             onClick={() => {
               setShowExpiredOnly((v) => !v);
               setFilters((f) => ({ ...f, page: 1 }));
             }}
+            className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
+              showExpiredOnly ? 'bg-charcoal text-ivory' : 'bg-linen text-stone hover:bg-sand'
+            }`}
           >
             {showExpiredOnly ? 'Showing Expired Only' : 'Show Expired Only'}
-          </Button>
+          </button>
         </div>
       </Card>
 
       {error && <p className="text-sm text-terracotta">{error}</p>}
 
       {isLoading ? (
-        <Spinner label="Loading jobs…" />
+        <div className="flex flex-col gap-3">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <Skeleton key={i} className="h-14 w-full rounded-xl" />
+          ))}
+        </div>
+      ) : jobs.length === 0 ? (
+        <EmptyState icon={Briefcase} title="No jobs found" description="No jobs match these filters." className="py-16" />
       ) : (
-        <Card className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="text-stone">
-                <th className="py-2 font-normal">Job</th>
-                <th className="py-2 font-normal">Category</th>
-                <th className="py-2 font-normal">Status</th>
-                <th className="py-2 font-normal">Applications</th>
-                <th className="py-2 font-normal">Deadline</th>
-                <th className="py-2 font-normal">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="text-charcoal">
-              {jobs.map((job) => {
-                const isPending = pendingId === job.id;
-                return (
-                  <tr key={job.id} className="border-t border-sand">
-                    <td className="py-2">
-                      <p className="text-charcoal">{job.title}</p>
-                      <p className="text-xs text-stone">{job.companyName ?? 'Independent'}</p>
-                    </td>
-                    <td className="py-2">{job.category}</td>
-                    <td className="py-2">
-                      <Badge tone={STATUS_TONE[job.status]} className="capitalize">
-                        {job.status}
-                      </Badge>
-                    </td>
-                    <td className="py-2 tabular-nums">{job.applicationsCount}</td>
-                    <td className="py-2 text-xs">{job.deadline ? new Date(job.deadline).toLocaleDateString() : '—'}</td>
-                    <td className="py-2">
-                      <div className="flex flex-wrap gap-2">
-                        {job.status !== 'closed' && (
-                          <Button variant="secondary" isLoading={isPending} onClick={() => handleSetStatus(job, 'closed')}>
-                            Close
-                          </Button>
-                        )}
-                        {job.status !== 'archived' && (
-                          <Button variant="ghost" isLoading={isPending} onClick={() => handleSetStatus(job, 'archived')}>
-                            Archive
-                          </Button>
-                        )}
-                        {job.status === 'closed' && (
-                          <Button variant="secondary" isLoading={isPending} onClick={() => handleSetStatus(job, 'open')}>
-                            Reopen
-                          </Button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-              {jobs.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="py-6 text-center text-stone">
-                    No jobs match these filters.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-
-          <div className="mt-4 flex items-center justify-between">
-            <Button
-              variant="secondary"
-              disabled={(filters.page ?? 1) <= 1}
-              onClick={() => setFilters((f) => ({ ...f, page: (f.page ?? 1) - 1 }))}
-            >
-              Previous
-            </Button>
-            <span className="text-xs text-stone">
-              Page {filters.page ?? 1} of {totalPages}
-            </span>
-            <Button
-              variant="secondary"
-              disabled={(filters.page ?? 1) >= totalPages}
-              onClick={() => setFilters((f) => ({ ...f, page: (f.page ?? 1) + 1 }))}
-            >
-              Next
-            </Button>
-          </div>
-        </Card>
+        <>
+          <Table columns={columns} rows={jobs} rowKey={(job) => job.id} />
+          <Pagination
+            page={filters.page ?? 1}
+            totalPages={totalPages}
+            onPageChange={(page) => setFilters((f) => ({ ...f, page }))}
+          />
+        </>
       )}
     </div>
   );
