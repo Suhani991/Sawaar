@@ -76,6 +76,7 @@ src/design-system/
 | `Sidebar` | Icon+label vertical nav, rose-tinted active state, optional badge counts and a `footer` slot. Distinct from `@components/layout/Sidebar` (`AppSidebar`), the real role-aware nav — generic version not wired into the app. |
 | `Footer` | Wordmark + tagline + optional link columns. Not currently wired into any layout — the app has no site footer today. |
 | `SkipLink` (added Sprint 17M) | "Skip to main content" — visually hidden until focused. Wired into all three layouts (`MainLayout`, `AuthLayout`, `AdminLayout`), pairing with each layout's `id="main-content"` landmark. |
+| `Logo` (replaced post-Sprint 18) | A supplied fashion-figure illustration + "SAWAAR" wordmark — `icon`/`wordmark`/`horizontal`/`stacked` variants, each a fixed image crop (no vector paths to render). Wired into `Navbar`, `AppSidebar`, `AuthLayout`, `AdminLayout`, `RouteFallback`, `ErrorBoundary`, and this file's own `NavbarBrand`/`Footer`. See [DESIGN-SYSTEM.md § 5a](./DESIGN-SYSTEM.md#5a-brand-mark--logo-replaced-post-sprint-18) for usage/clear-space/minimum-size rules — the illustration does not stay legible below ~48px, a real constraint of the source art. |
 
 ### Content cards (`components/cards/`)
 | Component | Notes |

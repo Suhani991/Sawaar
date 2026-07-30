@@ -1,7 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { Button } from '@components/ui/Button';
-import { EmptyState } from '@design-system/components';
+import { EmptyState, Logo } from '@design-system/components';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -26,7 +26,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-ivory px-4">
+        <div className="flex min-h-screen flex-col items-center justify-center gap-8 bg-ivory px-4">
+          <Logo variant="icon" size={72} title="SAWAAR" />
           <EmptyState
             icon={AlertTriangle}
             title="Something went wrong"

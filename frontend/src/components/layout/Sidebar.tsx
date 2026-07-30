@@ -15,7 +15,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useAuth } from '@hooks/useAuth';
-import { Sidebar as DesignSystemSidebar } from '@design-system/components';
+import { Logo, Sidebar as DesignSystemSidebar } from '@design-system/components';
 import type { SidebarItem } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 import { cn } from '@utils/cn';
@@ -103,9 +103,8 @@ export function AppSidebar({ variant = 'desktop', onNavigate }: AppSidebarProps)
         variant === 'desktop' ? 'hidden w-60 shrink-0 border-r lg:flex' : 'flex w-full',
       )}
     >
-      <Link to={ROUTES.HOME} className="flex flex-col gap-0.5 px-4 pb-2 pt-6">
-        <span className="font-display text-xl font-semibold text-charcoal">SAWAAR</span>
-        <span className="text-eyebrow">Stitch Your Story</span>
+      <Link to={ROUTES.HOME} aria-label="SAWAAR home" className="px-4 pb-2 pt-6 text-charcoal">
+        <Logo variant="horizontal" size={36} />
       </Link>
 
       <DesignSystemSidebar

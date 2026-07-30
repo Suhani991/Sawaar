@@ -1,5 +1,5 @@
 import { Link, Outlet } from 'react-router-dom';
-import { FlowerSketch, LeafSketch, SkipLink } from '@design-system/components';
+import { FlowerSketch, LeafSketch, Logo, SkipLink } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 
 /**
@@ -21,8 +21,8 @@ export function AuthLayout() {
       <SkipLink />
       {/* Desktop editorial panel */}
       <div className="relative hidden overflow-hidden bg-sand lg:flex lg:w-2/5 lg:shrink-0 lg:flex-col lg:justify-between lg:p-12">
-        <Link to={ROUTES.HOME} className="font-display text-2xl font-semibold tracking-tight text-charcoal">
-          SAWAAR
+        <Link to={ROUTES.HOME} aria-label="SAWAAR home" className="inline-block text-charcoal">
+          <Logo variant="horizontal" size={44} />
         </Link>
 
         <div className="max-w-sm">
@@ -43,8 +43,8 @@ export function AuthLayout() {
 
       {/* Mobile / tablet brand strip */}
       <div className="flex items-center justify-between border-b border-beige bg-sand px-6 py-4 lg:hidden">
-        <Link to={ROUTES.HOME} className="font-display text-xl font-semibold tracking-tight text-charcoal">
-          SAWAAR
+        <Link to={ROUTES.HOME} aria-label="SAWAAR home" className="inline-block text-charcoal">
+          <Logo variant="horizontal" size={32} />
         </Link>
         <p className="text-eyebrow text-clay">Stitch Your Story</p>
       </div>

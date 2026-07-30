@@ -105,6 +105,74 @@ bounce or elastic. Available as theme animations and helper classes:
 | `.hairline` | Fashion-plate horizontal divider |
 | `.text-eyebrow` | Tracked uppercase label |
 
+## 5a. Brand mark — Logo (replaced post-Sprint 18)
+
+The mark is a hand-illustrated figure in a fashion silhouette, set inside an
+arch, paired with the "SAWAAR" wordmark. Unlike the "Stitch S" mark it
+replaced, this is a **supplied illustration, not vector paths authored in
+this codebase** — there is no `logoMarks.ts` geometry file to point to.
+Every asset under `frontend/public/brand/` is a crop of one source image, so
+treat the PNGs as the source of truth; nothing here is redrawable in code.
+
+**Component.** `<Logo />` from `@design-system/components`
+(`frontend/src/design-system/components/Logo.tsx`) — a thin wrapper around
+three fixed image crops, not a renderer of any path data.
+
+| Prop | Values | Notes |
+| --- | --- | --- |
+| `variant` | `icon` \| `wordmark` \| `horizontal` \| `stacked` | `icon` = the illustration alone (square crop). `wordmark` = "SAWAAR" type alone. `horizontal` = icon + wordmark side by side — the compact nav/header lockup. `stacked` = the full illustration-above-wordmark composition (needs real vertical room; see below). |
+| `size` | number (px) | Height of the mark (for `horizontal`, the height of its icon). Width follows the source asset's own aspect ratio — there's no way to resize width independently without stretching the illustration. |
+| `title` | string | Pass `"SAWAAR"` when the mark has no adjacent text naming it (loading/error states); omit when a wrapping `<Link>`/heading already does. |
+
+**No `tone` prop.** The old mark's `ink`/`ivory`/`mono-black`/`mono-white`
+tones existed because it was hand-drawn stroke paths that could recolor to
+`currentColor`. This illustration ships with its own fixed colors (a red
+figure on a peach arch) baked into the raster — it cannot recolor itself per
+theme. It was tested on ivory, charcoal, and clay grounds and reads fine on
+all three without recoloring, because every export is transparency-keyed
+(the pink/blush card the source image arrived on is gone, not preserved).
+
+**Minimum size — a real constraint, not a style choice.** The illustration
+has fine linework (a face, sparkles, dress folds) that a "Stitch S"-style
+bold monogram never had to worry about. Tested directly: legible from
+**~48px** up; by 32px the sparkles and facial detail are gone; by 16–24px
+it's a soft blob, not a mark. This is why `icon` and `wordmark` exist as
+*separate* crops rather than one image shrunk to fit — the favicon and any
+other ≤32px placement use the `icon` crop at whatever fidelity 16–32px
+allows, which is genuinely less crisp than the old vector monogram was at
+the same size. There was no way to "fix" this without redrawing the
+illustration, which was explicitly out of scope for the edit that produced
+this asset.
+
+**`stacked` needs real vertical room.** The source image's proportions put
+almost all of its height in the illustration, with the wordmark as a small
+band at the bottom — at any `size` under roughly 150px the wordmark portion
+becomes unreadably small. Sidebar/Navbar-scale placements should use
+`horizontal`, not `stacked`; reserve `stacked` for spacious, mostly-vertical
+contexts (a loading/error full-page state, a large auth panel).
+
+**Incorrect usage — don't:**
+- Recolor, recrop, or re-trace the illustration in code — there's no vector
+  source to regenerate it from; any edit has to go back to the original
+  image and be re-cropped the same way this one was.
+- Stretch either axis independently — always resize by `size` (height) and
+  let width follow.
+- Add a drop shadow, outline, or background chip — the exports are already
+  transparency-keyed to sit directly on any surface.
+
+**Color.** Fixed by the source illustration (red/terracotta figure, peach
+arch) — not drawn from this document's token palette, and not meant to be.
+
+**Static assets** (`frontend/public/` and `frontend/public/brand/`):
+`favicon.svg`, `favicon.ico`, `apple-touch-icon.png` (180px, solid card-pink
+ground), `og-image.png` (1200×630, on the app's ivory), `site.webmanifest`,
+plus `logo-icon`/`logo-wordmark`/`logo-stacked` as both `.svg` (a raster
+wrapper — an `<image>` embed, not real vector paths, since none exist) and
+`.png` (`logo-stacked-transparent@2x.png` for high-DPI contexts). A flattened
+`logo-stacked-solid.png` (the original card-pink background, unkeyed) is also
+kept for reference — the raw source screenshot these were cropped from was
+not retained, so `logo-stacked-solid.png` is the closest thing to it on disk.
+
 ## 6. Component library
 
 The original seven primitives still live in `src/components/ui/` (Button,

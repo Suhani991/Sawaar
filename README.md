@@ -1,6 +1,12 @@
+<p align="center">
+  <img src="frontend/public/brand/logo-stacked.svg" alt="SAWAAR" width="200" />
+</p>
+
 # SAWAAR
 
 **"Stitch Your Story"** — an AI-powered professional networking platform for fashion designers and the recruiters/brands who hire them. A B.Tech Final Year Project, built incrementally to a production-quality standard.
+
+Brand assets and usage guidelines: [frontend/docs/DESIGN-SYSTEM.md § 5a](frontend/docs/DESIGN-SYSTEM.md#5a-brand-mark--logo-replaced-post-sprint-18) · exports live in [frontend/public/brand/](frontend/public/brand/).
 
 Full architecture, roadmap, and design rationale: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 Frontend design system reference: [frontend/docs/DESIGN-SYSTEM.md](frontend/docs/DESIGN-SYSTEM.md) and [frontend/docs/COMPONENT-LIBRARY.md](frontend/docs/COMPONENT-LIBRARY.md)

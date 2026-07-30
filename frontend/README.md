@@ -1,6 +1,12 @@
+<p align="center">
+  <img src="public/brand/logo-stacked.svg" alt="SAWAAR" width="180" />
+</p>
+
 # SAWAAR — Frontend
 
 React 19 + Vite + TypeScript client. See the repo root [README.md](../README.md) for full setup instructions and [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) for the design rationale.
+
+Brand assets (logo, favicon, app icons, OG image) live in [public/brand/](public/brand/) and [public/](public/); usage rules are in [docs/DESIGN-SYSTEM.md § 5a](docs/DESIGN-SYSTEM.md#5a-brand-mark--logo-replaced-post-sprint-18).
 
 ## Stack
 

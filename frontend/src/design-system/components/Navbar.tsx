@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { cn } from '@design-system/utilities';
+import { Logo } from './Logo';
 
 export interface NavbarItem {
   label: string;
@@ -53,12 +54,12 @@ export function Navbar({ brand, items = [], right, className }: NavbarProps) {
   );
 }
 
-/** The wordmark + tagline lockup shown in the reference image ("SAWAAR" / "STITCH YOUR STORY"). */
+/** The wordmark lockup — the icon mark + "SAWAAR", with an optional caller-supplied caption underneath. */
 export function NavbarBrand({ tagline, href = '/' }: { tagline?: string; href?: string }) {
   return (
-    <Link to={href} className="flex flex-col leading-none">
-      <span className="font-display text-2xl font-semibold tracking-tight text-charcoal">SAWAAR</span>
-      {tagline && <span className="text-eyebrow mt-0.5">{tagline}</span>}
+    <Link to={href} aria-label="SAWAAR home" className="inline-block text-charcoal">
+      <Logo variant="horizontal" size={32} />
+      {tagline && <span className="text-eyebrow mt-0.5 block text-clay">{tagline}</span>}
     </Link>
   );
 }

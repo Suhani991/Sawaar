@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { cn } from '@design-system/utilities';
+import { Logo } from './Logo';
 
 export interface FooterColumn {
   title: string;
@@ -8,17 +9,20 @@ export interface FooterColumn {
 
 interface FooterProps {
   columns?: FooterColumn[];
+  /** A one-line brand statement shown under the logo/tagline lockup. */
+  statement?: string;
   className?: string;
 }
 
-export function Footer({ columns = [], className }: FooterProps) {
+export function Footer({ columns = [], statement, className }: FooterProps) {
   return (
     <footer className={cn('border-t border-beige bg-sand px-6 py-12', className)}>
       <div className="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:justify-between">
-        <div className="flex flex-col gap-2">
-          <span className="font-display text-xl font-semibold text-charcoal">SAWAAR</span>
-          <p className="text-eyebrow">Stitch Your Story</p>
+        <div className="max-w-xs">
+          <Logo variant="horizontal" size={40} />
+          {statement && <p className="mt-4 text-sm text-stone">{statement}</p>}
         </div>
+
         {columns.length > 0 && (
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {columns.map((column) => (

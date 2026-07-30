@@ -3,15 +3,69 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f8f5f0" />
+
+    <title>SAWAAR — Stitch Your Story</title>
+    <meta
+      name="description"
+      content="SAWAAR is a professional network built for fashion designers — portfolios, collaboration, jobs, and AI-assisted craft, in one considered space."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SAWAAR" />
+    <meta property="og:title" content="SAWAAR — Stitch Your Story" />
+    <meta
+      property="og:description"
+      content="A professional network built for fashion designers — portfolios, collaboration, jobs, and AI-assisted craft, in one considered space."
+    />
+    <meta property="og:image" content="/og-image.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SAWAAR — Stitch Your Story" />
+    <meta
+      name="twitter:description"
+      content="A professional network built for fashion designers — portfolios, collaboration, jobs, and AI-assisted craft, in one considered space."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!--
+      Structured data (Organization + WebSite). `url`/`logo` are left
+      site-relative, same as the og:image above — resolve them to an
+      absolute production domain once one exists.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "SAWAAR",
+            "url": "/",
+            "logo": "/brand/icon-512.png",
+            "description": "A professional network built for fashion designers — portfolios, AI-assisted craft feedback, and a job market built only for this industry."
+          },
+          {
+            "@type": "WebSite",
+            "name": "SAWAAR",
+            "alternateName": "Stitch Your Story",
+            "url": "/"
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>SAWAAR</title>
   </head>
   <body>
     <div id="root"></div>
