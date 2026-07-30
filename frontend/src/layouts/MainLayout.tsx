@@ -1,8 +1,10 @@
 import { Outlet } from 'react-router-dom';
 import { Navbar } from '@components/layout/Navbar';
 import { AppSidebar } from '@components/layout/Sidebar';
-import { Drawer, SkipLink } from '@design-system/components';
+import { Drawer, Footer, SkipLink } from '@design-system/components';
 import { useDisclosure } from '@design-system/hooks';
+import { useAuth } from '@hooks/useAuth';
+import { ROUTES } from '@constants/routes.constants';
 
 /**
  * The shared authenticated-app shell: a fixed left sidebar (hidden below
@@ -21,6 +23,7 @@ import { useDisclosure } from '@design-system/hooks';
  */
 export function MainLayout() {
   const mobileNav = useDisclosure();
+  const { isAuthenticated, isLoading } = useAuth();
 
   return (
     <div className="flex min-h-screen">
@@ -32,6 +35,15 @@ export function MainLayout() {
         <main id="main-content" className="animate-fade-in flex-1">
           <Outlet />
         </main>
+        {!isLoading && !isAuthenticated && (
+          <Footer
+            statement="A considered home for fashion designers — portfolios, AI-assisted craft feedback, and a job market built only for this industry."
+            columns={[
+              { title: 'Platform', links: [{ label: 'Home', href: ROUTES.HOME }, { label: 'Job Board', href: ROUTES.JOB_BOARD }] },
+              { title: 'Account', links: [{ label: 'Sign in', href: ROUTES.LOGIN }, { label: 'Join', href: ROUTES.REGISTER }] },
+            ]}
+          />
+        )}
       </div>
 
       <Drawer isOpen={mobileNav.isOpen} onClose={mobileNav.close} side="left">

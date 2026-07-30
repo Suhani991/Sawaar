@@ -30,7 +30,7 @@ describe('App', () => {
   it('renders the home page instead of a blank screen', async () => {
     render(<App />);
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'SAWAAR' })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: 'Stitch Your Story.' })).toBeInTheDocument(),
     );
     expect(document.body.textContent).not.toBe('');
   });

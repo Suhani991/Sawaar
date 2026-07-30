@@ -1,5 +1,6 @@
 import { useAuth } from '@hooks/useAuth';
 import { useDiscovery } from '@hooks/useDiscovery';
+import { LandingPage } from '@pages/LandingPage';
 import { HeroSection } from '@components/home/HeroSection';
 import { QuickActionsSection } from '@components/home/QuickActionsSection';
 import { FeedPreviewSection } from '@components/home/FeedPreviewSection';
@@ -14,8 +15,8 @@ import { DiscoverySection } from '@components/home/DiscoverySection';
  * own width, since it has no prior layout to stay visually compatible with.
  *
  * Logged-out visitors still land here unauthenticated (routing is
- * unchanged) and see a minimal public placeholder instead of personalized
- * content that doesn't exist for them yet.
+ * unchanged) and render `LandingPage` (Sprint 18) instead — the same `/`
+ * URL, same `MainLayout` shell, just a different component tree.
  */
 export function HomePage() {
   const { isAuthenticated, user } = useAuth();
@@ -23,15 +24,7 @@ export function HomePage() {
     useDiscovery();
 
   if (!isAuthenticated || !user) {
-    return (
-      <section className="flex min-h-[80vh] flex-col items-center justify-center gap-4 px-6 text-center">
-        <h1 className="font-display text-4xl font-bold tracking-tight text-clay">SAWAAR</h1>
-        <p className="max-w-md text-stone">
-          AI-powered professional networking platform for fashion designers. Project foundation is live —
-          features ship epic by epic.
-        </p>
-      </section>
-    );
+    return <LandingPage trendingPortfolios={trendingPortfolios} />;
   }
 
   const isDesigner = user.role === 'designer';

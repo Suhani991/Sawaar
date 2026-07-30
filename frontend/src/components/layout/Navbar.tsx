@@ -1,8 +1,8 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronDown, LogOut, Menu, Search as SearchIcon, User as UserIcon } from 'lucide-react';
 import { useAuth } from '@hooks/useAuth';
-import { Avatar, Button, Icon } from '@design-system/components';
+import { Avatar, Button, Icon, Logo } from '@design-system/components';
 import { useDisclosure, useOutsideClick } from '@design-system/hooks';
 import { NotificationBell } from '@components/notifications/NotificationBell';
 import { GlobalSearchBar } from '@components/search/GlobalSearchBar';
@@ -20,6 +20,16 @@ export function Navbar({ onOpenMenu }: NavbarProps) {
   const profileMenu = useDisclosure();
   const profileRef = useRef<HTMLDivElement>(null);
   useOutsideClick(profileRef, profileMenu.close, profileMenu.isOpen);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    function handleScroll(): void {
+      setIsScrolled(window.scrollY > 8);
+    }
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   async function handleLogout(): Promise<void> {
     profileMenu.close();
@@ -27,8 +37,18 @@ export function Navbar({ onOpenMenu }: NavbarProps) {
     navigate(ROUTES.HOME);
   }
 
+  function scrollToSection(event: React.MouseEvent, id: string): void {
+    event.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   return (
-    <header className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-beige bg-ivory/85 px-4 py-3 backdrop-blur-sm sm:px-6">
+    <header
+      className={cn(
+        'sticky top-0 z-10 flex items-center justify-between gap-4 border-b bg-ivory/85 px-4 py-3 backdrop-blur-sm transition-shadow duration-300 sm:px-6',
+        isScrolled ? 'border-beige shadow-whisper' : 'border-transparent',
+      )}
+    >
       <div className="flex items-center gap-3">
         {isAuthenticated && (
           <button
@@ -42,14 +62,31 @@ export function Navbar({ onOpenMenu }: NavbarProps) {
         )}
         <Link
           to={ROUTES.HOME}
-          className={cn(
-            'font-display text-xl font-semibold tracking-tight text-charcoal',
-            isAuthenticated && 'lg:hidden',
-          )}
+          aria-label="SAWAAR home"
+          className={cn('text-charcoal', isAuthenticated && 'lg:hidden')}
         >
-          SAWAAR
+          <Logo variant="horizontal" size={32} />
         </Link>
       </div>
+
+      {!isLoading && !isAuthenticated && (
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Page sections">
+          <a
+            href="#platform"
+            onClick={(e) => scrollToSection(e, 'platform')}
+            className="text-sm text-charcoal transition-colors duration-150 hover:text-clay"
+          >
+            Platform
+          </a>
+          <a
+            href="#faq"
+            onClick={(e) => scrollToSection(e, 'faq')}
+            className="text-sm text-charcoal transition-colors duration-150 hover:text-clay"
+          >
+            FAQ
+          </a>
+        </nav>
+      )}
 
       {!isLoading && isAuthenticated && (
         <>

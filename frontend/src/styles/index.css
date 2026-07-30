@@ -63,6 +63,7 @@
   --animate-fade-in: fade-in 240ms var(--ease-editorial) both;
   --animate-scale-in: scale-in 220ms var(--ease-editorial) both;
   --animate-slide-up: slide-up 260ms var(--ease-editorial) both;
+  --animate-breathe: breathe 2200ms var(--ease-editorial) infinite;
 
   /**
    * Elevation scale — three tiers, all soft/warm-tinted (never a harsh
@@ -106,6 +107,16 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
   }
 }
 
@@ -177,6 +188,24 @@ h4 {
 }
 .img-zoom:hover img {
   transform: scale(1.04);
+}
+
+/**
+ * Scroll reveal — a slow, single fade + rise for landing-page sections
+ * scrolling into view (paired with `useScrollReveal`). Deliberately slower
+ * than `.hover-lift`'s 240ms (this is a one-time entrance, not a repeated
+ * interaction) but still ease-out only, never a bounce.
+ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms var(--ease-editorial),
+    transform 700ms var(--ease-editorial);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Small tracked uppercase label — the editorial "eyebrow". */
