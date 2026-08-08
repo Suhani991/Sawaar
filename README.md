@@ -23,6 +23,41 @@ SAWAAR is feature-complete across three coupled systems:
 
 The frontend ships one unified editorial design system ("Atelier" — see the design-system docs above) across every screen, is fully code-split per route, and includes a top-level error boundary and accessible focus/skip-navigation handling.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <b>Landing / Home</b><br/>
+      <img src="docs/screenshots/landing.png" width="420" alt="SAWAAR landing page" />
+    </td>
+    <td align="center" width="50%">
+      <b>Login / Authentication</b><br/>
+      <img src="docs/screenshots/login.png" width="420" alt="SAWAAR login page" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <b>Feed</b><br/>
+      <img src="docs/screenshots/feed.png" width="420" alt="SAWAAR community feed dashboard" />
+    </td>
+    <td align="center" width="50%">
+      <b>Portfolio</b><br/>
+      <img src="docs/screenshots/portfolio.png" width="420" alt="SAWAAR new portfolio project form" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <b>Job Board</b><br/>
+      <img src="docs/screenshots/jobs.png" width="420" alt="SAWAAR job board" />
+    </td>
+    <td align="center" width="50%">
+      <b>AI Insights</b><br/>
+      <img src="docs/screenshots/ai-insights.png" width="420" alt="SAWAAR Style Mentor AI" />
+    </td>
+  </tr>
+</table>
+
 ## Monorepo layout
 
 ```
