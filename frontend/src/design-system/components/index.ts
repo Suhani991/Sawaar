@@ -44,6 +44,7 @@ export * from './Skeleton';
 export * from './Navbar';
 export * from './Sidebar';
 export * from './Footer';
+export * from './PageEnd';
 export * from './SkipLink';
 export * from './Logo';
 export * from './Reveal';
@@ -55,6 +56,7 @@ export * from './cards/JobCard';
 export * from './cards/InsightCard';
 
 // Botanical decorative assets
+export * from './botanical/BotanicalSpray';
 export * from './botanical/FlowerSketch';
 export * from './botanical/LeafSketch';
 export * from './botanical/FabricTexture';

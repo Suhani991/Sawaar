@@ -34,6 +34,7 @@ const baseProject: PortfolioProject = {
   likesCount: 0,
   commentsCount: 0,
   bookmarksCount: 0,
+  viewsCount: 0,
   createdAt: new Date().toISOString(),
   updatedAt: new Date().toISOString(),
 };

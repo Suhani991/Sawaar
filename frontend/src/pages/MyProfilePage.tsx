@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { profileApi } from '@/api/profile.api';
+import { portfolioApi } from '@/api/portfolio.api';
 import { ProfileHeader } from '@components/profile/ProfileHeader';
 import { ProfileDetailsSection } from '@components/profile/ProfileDetailsSection';
 import { FeaturedWorkSection } from '@components/profile/FeaturedWorkSection';
@@ -13,6 +14,7 @@ import type { OwnerProfile } from '@/types/profile.types';
 
 export function MyProfilePage() {
   const [profile, setProfile] = useState<OwnerProfile | null>(null);
+  const [appreciationsCount, setAppreciationsCount] = useState<number | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -33,6 +35,25 @@ export function MyProfilePage() {
       isMounted = false;
     };
   }, []);
+
+  // "Appreciations" isn't a stored Profile field — it's the sum of likes
+  // across the designer's own portfolio, so it's derived here rather than
+  // fetched directly. Recruiters have no portfolio to sum, so this is
+  // skipped for them (the stat block just stays hidden). Best-effort: any
+  // failure here never blocks the rest of the page.
+  useEffect(() => {
+    if (!profile || profile.role === 'recruiter') return;
+    let isMounted = true;
+    portfolioApi
+      .listMyProjects({ limit: 100 })
+      .then((result) => {
+        if (isMounted) setAppreciationsCount(result.items.reduce((sum, p) => sum + p.likesCount, 0));
+      })
+      .catch(() => undefined);
+    return () => {
+      isMounted = false;
+    };
+  }, [profile]);
 
   if (isLoading) {
     return (
@@ -55,6 +76,7 @@ export function MyProfilePage() {
     <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
       <ProfileHeader
         profile={profile}
+        appreciationsCount={appreciationsCount}
         actions={
           <div className="flex gap-2">
             <Link to={ROUTES.PORTFOLIO_MY}>

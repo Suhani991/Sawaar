@@ -25,7 +25,7 @@ export function LandingHero({ featuredPortfolios }: LandingHeroProps) {
 
   return (
     <section className="relative overflow-hidden px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:px-8 lg:pt-24">
-      <FlowerSketch size={260} className="pointer-events-none absolute -left-16 -top-10 text-rose-300/40" />
+      <FlowerSketch size={260} className="pointer-events-none absolute -left-16 -top-10 text-rose-300/[0.10]" />
 
       <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-8">
         <div>

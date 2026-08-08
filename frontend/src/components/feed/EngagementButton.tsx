@@ -67,7 +67,7 @@ export function EngagementButton({ active, count, icon, label, onToggle }: Engag
       aria-pressed={isActive}
       aria-label={label}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition-colors duration-150 disabled:opacity-60',
+        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm transition-colors duration-150 hover:bg-sand/70 disabled:opacity-60',
         isActive ? 'text-clay' : 'text-stone hover:text-clay',
       )}
     >

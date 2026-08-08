@@ -37,8 +37,18 @@ function buildItems(role: string | undefined, isAdmin: boolean, pathname: string
   const common: SidebarItem[] = [
     { label: 'Feed', href: ROUTES.FEED, icon: Home, active: isActive(ROUTES.FEED) },
     { label: 'Discover', href: ROUTES.DISCOVER, icon: Compass, active: isActive(ROUTES.DISCOVER) },
-    { label: 'Messages', href: ROUTES.MESSAGES, icon: MessageSquare, active: isActive(ROUTES.MESSAGES) },
-    { label: 'Notifications', href: ROUTES.NOTIFICATIONS, icon: Bell, active: isActive(ROUTES.NOTIFICATIONS) },
+    {
+      label: 'Messages',
+      href: ROUTES.MESSAGES,
+      icon: MessageSquare,
+      active: isActive(ROUTES.MESSAGES),
+    },
+    {
+      label: 'Notifications',
+      href: ROUTES.NOTIFICATIONS,
+      icon: Bell,
+      active: isActive(ROUTES.NOTIFICATIONS),
+    },
   ];
 
   const recruiterItems: SidebarItem[] = [
@@ -49,18 +59,48 @@ function buildItems(role: string | undefined, isAdmin: boolean, pathname: string
       icon: LayoutDashboard,
       active: isActive(ROUTES.RECRUITER_DASHBOARD),
     },
-    { label: 'Analytics', href: ROUTES.ANALYTICS, icon: BarChart3, active: isActive(ROUTES.ANALYTICS) },
+    {
+      label: 'Analytics',
+      href: ROUTES.ANALYTICS,
+      icon: BarChart3,
+      active: isActive(ROUTES.ANALYTICS),
+    },
   ];
 
   const designerItems: SidebarItem[] = [
-    { label: 'Portfolio', href: ROUTES.PORTFOLIO_MY, icon: Image, active: isActive(ROUTES.PORTFOLIO_MY) },
+    {
+      label: 'Portfolio',
+      href: ROUTES.PORTFOLIO_MY,
+      icon: Image,
+      active: isActive(ROUTES.PORTFOLIO_MY),
+    },
     { label: 'Jobs', href: ROUTES.JOB_BOARD, icon: Briefcase, active: isActive(ROUTES.JOB_BOARD) },
-    { label: 'My Applications', href: ROUTES.MY_APPLICATIONS, icon: FileText, active: isActive(ROUTES.MY_APPLICATIONS) },
-    { label: 'Saved', href: ROUTES.SAVED_JOBS, icon: Bookmark, active: isActive(ROUTES.SAVED_JOBS) },
+    {
+      label: 'My Applications',
+      href: ROUTES.MY_APPLICATIONS,
+      icon: FileText,
+      active: isActive(ROUTES.MY_APPLICATIONS),
+    },
+    {
+      label: 'Saved',
+      href: ROUTES.SAVED_JOBS,
+      icon: Bookmark,
+      active: isActive(ROUTES.SAVED_JOBS),
+    },
     { label: 'Trends', href: ROUTES.TRENDS, icon: TrendingUp, active: isActive(ROUTES.TRENDS) },
     { label: 'Mentor', href: ROUTES.MENTOR, icon: Sparkles, active: isActive(ROUTES.MENTOR) },
-    { label: 'Analytics', href: ROUTES.ANALYTICS, icon: BarChart3, active: isActive(ROUTES.ANALYTICS) },
-    { label: 'Collaborate', href: ROUTES.COLLABORATIONS_BROWSE, icon: Users, active: isActive(ROUTES.COLLABORATIONS_BROWSE) },
+    {
+      label: 'Analytics',
+      href: ROUTES.ANALYTICS,
+      icon: BarChart3,
+      active: isActive(ROUTES.ANALYTICS),
+    },
+    {
+      label: 'Collaborate',
+      href: ROUTES.COLLABORATIONS_BROWSE,
+      icon: Users,
+      active: isActive(ROUTES.COLLABORATIONS_BROWSE),
+    },
   ];
 
   return [...common, ...(role === 'recruiter' ? recruiterItems : designerItems)];
@@ -100,14 +140,24 @@ export function AppSidebar({ variant = 'desktop', onNavigate }: AppSidebarProps)
       onClick={onNavigate}
       className={cn(
         'flex-col border-beige bg-ivory',
-        variant === 'desktop' ? 'hidden w-60 shrink-0 border-r lg:flex' : 'flex w-full',
+        // The rail is its own full-viewport column pinned to the top of the
+        // scrollport, so the page scrolls past a stationary sidebar without a
+        // second scroll container wrapping the main content.
+        variant === 'desktop'
+          ? 'sticky top-0 hidden h-screen w-60 shrink-0 border-r lg:flex'
+          : 'flex w-full',
       )}
     >
-      <Link to={ROUTES.HOME} aria-label="SAWAAR home" className="px-4 pb-2 pt-6 text-charcoal">
+      <Link
+        to={ROUTES.HOME}
+        aria-label="SAWAAR home"
+        className="shrink-0 px-4 pb-2 pt-6 text-charcoal"
+      >
         <Logo variant="horizontal" size={36} />
       </Link>
 
       <DesignSystemSidebar
+        className="min-h-0 flex-1"
         items={items}
         footer={
           <div className="border-t border-beige pt-4 text-xs text-stone">

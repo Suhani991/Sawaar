@@ -92,6 +92,7 @@ beforeEach(() => {
     followersCount: 0,
     followingCount: 0,
     portfolioProjectsCount: 0,
+    viewsCount: 0,
     createdAt: new Date().toISOString(),
   });
   vi.mocked(interactionApi.listComments).mockResolvedValue({ items: [], nextCursor: null, hasMore: false });

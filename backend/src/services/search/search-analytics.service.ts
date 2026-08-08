@@ -81,8 +81,12 @@ export class SearchAnalyticsService {
     if (!prefix.trim()) {
       return [];
     }
-    const rows = await this.analyticsRepo.findByPrefix(prefix, limit);
-    return rows.map(toKeywordDto);
+    // Same (query, category) keying as getPopular/getTrending — a prefix
+    // match isn't scoped to one category, so it can return the same term
+    // once per category it was searched under. Merge before returning, or
+    // the client sees (and reacts to) the same suggestion text twice.
+    const rows = await this.analyticsRepo.findByPrefix(prefix, limit * 4);
+    return mergeAcrossCategories(rows, limit);
   }
 }
 

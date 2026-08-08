@@ -26,6 +26,7 @@ const baseProfile: PublicProfile = {
   followersCount: 0,
   followingCount: 0,
   portfolioProjectsCount: 3,
+  viewsCount: 0,
   createdAt: new Date().toISOString(),
 };
 

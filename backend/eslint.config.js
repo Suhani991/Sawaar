@@ -4,7 +4,7 @@ const eslintConfigPrettier = require('eslint-config-prettier');
 
 module.exports = tseslint.config(
   {
-    ignores: ['dist/**', 'node_modules/**', 'eslint.config.js'],
+    ignores: ['dist/**', 'node_modules/**', 'eslint.config.js', 'scripts/*.js'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

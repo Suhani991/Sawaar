@@ -9,7 +9,7 @@ export function NotFoundPage() {
     <section className="relative flex min-h-[70vh] flex-col items-center justify-center overflow-hidden px-6 text-center">
       <FlowerSketch
         size={220}
-        className="pointer-events-none absolute -bottom-10 -left-10 text-rose-300/50"
+        className="pointer-events-none absolute -bottom-10 -left-10 text-rose-300/[0.10]"
       />
       <p className="text-eyebrow">404</p>
       <h1 className="sr-only">This page has wandered off</h1>

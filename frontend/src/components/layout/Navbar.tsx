@@ -1,6 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronDown, LogOut, Menu, Search as SearchIcon, User as UserIcon } from 'lucide-react';
+import {
+  BarChart3,
+  Bell,
+  Bookmark,
+  Briefcase,
+  ChevronDown,
+  FolderKanban,
+  Image,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Pencil,
+  Search as SearchIcon,
+  User as UserIcon,
+  type LucideIcon,
+} from 'lucide-react';
 import { useAuth } from '@hooks/useAuth';
 import { Avatar, Button, Icon, Logo } from '@design-system/components';
 import { useDisclosure, useOutsideClick } from '@design-system/hooks';
@@ -14,8 +29,47 @@ interface NavbarProps {
   onOpenMenu?: () => void;
 }
 
+interface AccountMenuItem {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+}
+
+// Two groups per role, only ever linking to routes that genuinely exist —
+// no "Settings"/"Privacy & Security"/"Help & Support" entries, since this
+// app has no page behind any of those yet and a dead link is worse than a
+// shorter menu. "My Projects" reads as collaborative work for a designer
+// (distinct from their solo portfolio) and as their job postings for a
+// recruiter (there's no separate "projects" concept on that side).
+const DESIGNER_MENU: AccountMenuItem[][] = [
+  [
+    { label: 'View Profile', href: ROUTES.PROFILE_ME, icon: UserIcon },
+    { label: 'Edit Profile', href: ROUTES.PROFILE_EDIT, icon: Pencil },
+    { label: 'My Portfolio', href: ROUTES.PORTFOLIO_MY, icon: Image },
+    { label: 'My Projects', href: ROUTES.COLLABORATIONS_MY, icon: FolderKanban },
+    { label: 'Saved Items', href: ROUTES.SAVED_JOBS, icon: Bookmark },
+  ],
+  [
+    { label: 'Analytics', href: ROUTES.ANALYTICS, icon: BarChart3 },
+    { label: 'Notification Preferences', href: ROUTES.NOTIFICATION_PREFERENCES, icon: Bell },
+  ],
+];
+
+const RECRUITER_MENU: AccountMenuItem[][] = [
+  [
+    { label: 'View Profile', href: ROUTES.PROFILE_ME, icon: UserIcon },
+    { label: 'Edit Profile', href: ROUTES.PROFILE_EDIT, icon: Pencil },
+    { label: 'My Jobs', href: ROUTES.JOBS_MY, icon: Briefcase },
+    { label: 'Dashboard', href: ROUTES.RECRUITER_DASHBOARD, icon: LayoutDashboard },
+  ],
+  [
+    { label: 'Analytics', href: ROUTES.ANALYTICS, icon: BarChart3 },
+    { label: 'Notification Preferences', href: ROUTES.NOTIFICATION_PREFERENCES, icon: Bell },
+  ],
+];
+
 export function Navbar({ onOpenMenu }: NavbarProps) {
-  const { isAuthenticated, isLoading, user, logout } = useAuth();
+  const { isAuthenticated, isLoading, user, photoUrl, logout } = useAuth();
   const navigate = useNavigate();
   const profileMenu = useDisclosure();
   const profileRef = useRef<HTMLDivElement>(null);
@@ -116,7 +170,7 @@ export function Navbar({ onOpenMenu }: NavbarProps) {
                   aria-expanded={profileMenu.isOpen}
                   className="flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2 transition-colors duration-150 hover:bg-linen"
                 >
-                  <Avatar name={user.name} size="sm" />
+                  <Avatar src={photoUrl} name={user.name} size="sm" />
                   <Icon
                     icon={ChevronDown}
                     size="xs"
@@ -127,27 +181,40 @@ export function Navbar({ onOpenMenu }: NavbarProps) {
                 {profileMenu.isOpen && (
                   <div
                     role="menu"
-                    className="animate-scale-in surface absolute right-0 top-11 z-20 w-48 rounded-2xl p-2 shadow-floating"
+                    className="animate-scale-in surface absolute right-0 top-11 z-20 w-64 rounded-2xl p-2 shadow-floating"
                   >
-                    <div className="px-3 py-2">
-                      <p className="truncate text-sm font-medium text-charcoal">{user.name}</p>
-                      <p className="truncate text-xs capitalize text-stone">{user.role.replace('_', ' ')}</p>
+                    <div className="flex items-center gap-3 px-3 py-2.5">
+                      <Avatar src={photoUrl} name={user.name} size="md" />
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-charcoal">{user.name}</p>
+                        <p className="truncate text-xs capitalize text-stone">{user.role.replace('_', ' ')}</p>
+                      </div>
                     </div>
+
+                    {(user.role === 'recruiter' ? RECRUITER_MENU : DESIGNER_MENU).map((group, i) => (
+                      <div key={i}>
+                        <hr className="hairline my-1" />
+                        {group.map((item) => (
+                          <Link
+                            key={item.href}
+                            to={item.href}
+                            role="menuitem"
+                            onClick={profileMenu.close}
+                            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-charcoal transition-colors duration-150 hover:bg-sand"
+                          >
+                            <Icon icon={item.icon} size="sm" className="text-stone" />
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    ))}
+
                     <hr className="hairline my-1" />
-                    <Link
-                      to={ROUTES.PROFILE_ME}
-                      role="menuitem"
-                      onClick={profileMenu.close}
-                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-charcoal transition-colors duration-150 hover:bg-sand"
-                    >
-                      <Icon icon={UserIcon} size="sm" />
-                      View Profile
-                    </Link>
                     <button
                       type="button"
                       role="menuitem"
                       onClick={() => void handleLogout()}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-terracotta transition-colors duration-150 hover:bg-terracotta/5"
+                      className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-terracotta transition-colors duration-150 hover:bg-terracotta/5"
                     >
                       <Icon icon={LogOut} size="sm" />
                       Log out

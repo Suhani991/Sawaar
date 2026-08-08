@@ -7,12 +7,23 @@ import { getAccessToken, refreshAccessToken } from '@services/tokenStore';
  * profile.api.ts, portfolio.api.ts, ...) instead of each one constructing
  * its own client.
  */
+/**
+ * No default `Content-Type` here — axios sets `application/json` on its own
+ * for a plain-object body, and (crucially) leaves it *unset* for a
+ * `FormData` body so the browser can generate the multipart boundary
+ * itself. A hardcoded `'Content-Type': 'application/json'` default used to
+ * sit here and win for every request regardless of body type — every
+ * `FormData` upload through this client (profile photo/cover, portfolio
+ * media, resumes, collaboration images, message/task attachments) sent a
+ * multipart body labeled as JSON, which the backend's multer middleware
+ * can't parse, so `req.file` was always `undefined` and every one of those
+ * uploads failed with "No file was uploaded" — confirmed on the wire
+ * (`content-type: application/json` on an actual multipart POST) before
+ * this fix.
+ */
 export const axiosClient = axios.create({
   baseURL: ENV.API_BASE_URL,
   withCredentials: true,
-  headers: {
-    'Content-Type': 'application/json',
-  },
 });
 
 axiosClient.interceptors.request.use((config) => {

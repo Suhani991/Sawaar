@@ -9,6 +9,30 @@ const envSchema = z.object({
 
   MONGO_URI: z.string().min(1, 'MONGO_URI is required'),
 
+  // Startup DB-connect retry policy.
+  //
+  // `0` means "retry forever" and is the development default: a dev machine's
+  // database is routinely stopped and restarted underneath a running server
+  // (Docker Desktop quitting, a laptop waking from sleep), and giving up turns
+  // that recoverable blip into a dead backend — nodemon does NOT restart a
+  // process that exits non-zero, it just prints "app crashed - waiting for
+  // file changes" and idles until someone edits a file.
+  //
+  // Production keeps a bounded budget so a genuinely misconfigured URI fails
+  // loudly and lets the orchestrator restart/alert, rather than hanging a
+  // deploy or a CI run forever.
+  DB_CONNECT_MAX_ATTEMPTS: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .default(() => (process.env.NODE_ENV === 'production' ? 10 : 0)),
+  DB_CONNECT_INITIAL_DELAY_MS: z.coerce.number().int().positive().default(1000),
+  DB_CONNECT_MAX_DELAY_MS: z.coerce.number().int().positive().default(15000),
+  // Per-attempt ceiling. The driver's own default is 30s, which would make
+  // backoff meaningless (one attempt would outlast the whole retry budget),
+  // so each attempt is deliberately made to fail fast and retry instead.
+  DB_SERVER_SELECTION_TIMEOUT_MS: z.coerce.number().int().positive().default(5000),
+
   JWT_ACCESS_SECRET: z.string().min(1, 'JWT_ACCESS_SECRET is required'),
   JWT_REFRESH_SECRET: z.string().min(1, 'JWT_REFRESH_SECRET is required'),
   JWT_ACCESS_EXPIRY: z.string().default('15m'),

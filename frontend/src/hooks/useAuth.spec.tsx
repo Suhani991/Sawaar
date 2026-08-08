@@ -16,6 +16,8 @@ describe('useAuth', () => {
       permissions: [],
       isLoading: false,
       isAuthenticated: false,
+      photoUrl: null,
+      setPhotoUrl: () => {},
       login: async () => {},
       register: async () => {},
       logout: async () => {},

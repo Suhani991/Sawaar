@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import { profileApi } from '@/api/profile.api';
+import { portfolioApi } from '@/api/portfolio.api';
 import { searchApi } from '@/api/search.api';
 import { conversationApi } from '@/api/conversation.api';
 import { useAuth } from '@hooks/useAuth';
@@ -19,6 +20,7 @@ export function PublicProfilePage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [profile, setProfile] = useState<PublicProfile | null>(null);
+  const [appreciationsCount, setAppreciationsCount] = useState<number | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isContacting, setIsContacting] = useState(false);
@@ -44,6 +46,24 @@ export function PublicProfilePage() {
       isMounted = false;
     };
   }, [username]);
+
+  // Same derived "Appreciations" total as MyProfilePage — see that file for
+  // why this can't just be a Profile field. Public portfolio listing is
+  // already a public endpoint, so this works for any visitor, not just the
+  // signed-in owner.
+  useEffect(() => {
+    if (!profile || profile.role === 'recruiter') return;
+    let isMounted = true;
+    portfolioApi
+      .listPublicProjects({ ownerUsername: profile.username, limit: 100 })
+      .then((result) => {
+        if (isMounted) setAppreciationsCount(result.items.reduce((sum, p) => sum + p.likesCount, 0));
+      })
+      .catch(() => undefined);
+    return () => {
+      isMounted = false;
+    };
+  }, [profile]);
 
   // Feeds Analytics' "Recruiter Profile Visits" KPI — skip logging a viewer's own
   // visits to their own profile, same as the backend's own viewsCount guard.
@@ -90,6 +110,7 @@ export function PublicProfilePage() {
     <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
       <ProfileHeader
         profile={profile}
+        appreciationsCount={appreciationsCount}
         actions={
           <div className="flex gap-2">
             <Link to={ROUTES.PORTFOLIO_BY_USERNAME(profile.username)}>

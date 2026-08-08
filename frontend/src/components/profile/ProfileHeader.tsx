@@ -6,6 +6,8 @@ import type { OwnerProfile, PublicProfile, SocialLinks } from '@/types/profile.t
 
 interface ProfileHeaderProps {
   profile: OwnerProfile | PublicProfile;
+  /** Sum of `likesCount` across the profile's own portfolio projects — not a `Profile` field itself, so the caller computes and passes it. */
+  appreciationsCount?: number;
   actions?: ReactNode;
 }
 
@@ -19,7 +21,7 @@ function StatBlock({ label, value }: { label: string; value: number }) {
 }
 
 /** The top-of-profile banner: cover image, avatar, name/headline, and follow/portfolio stats. */
-export function ProfileHeader({ profile, actions }: ProfileHeaderProps) {
+export function ProfileHeader({ profile, appreciationsCount, actions }: ProfileHeaderProps) {
   return (
     <div className="overflow-hidden rounded-2xl">
       <div
@@ -76,10 +78,14 @@ export function ProfileHeader({ profile, actions }: ProfileHeaderProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-6">
-          <StatBlock label="Portfolio" value={profile.portfolioProjectsCount} />
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <StatBlock label="Projects" value={profile.portfolioProjectsCount} />
           <StatBlock label="Followers" value={profile.followersCount} />
           <StatBlock label="Following" value={profile.followingCount} />
+          {typeof appreciationsCount === 'number' && (
+            <StatBlock label="Appreciations" value={appreciationsCount} />
+          )}
+          <StatBlock label="Views" value={profile.viewsCount} />
           {actions}
         </div>
       </div>

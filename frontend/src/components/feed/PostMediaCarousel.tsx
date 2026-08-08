@@ -31,7 +31,7 @@ export function PostMediaCarousel({ media }: PostMediaCarouselProps) {
   }
 
   return (
-    <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-sand">
+    <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-beige/50 bg-sand shadow-whisper">
       {current.type === 'video' ? (
         <video src={current.url} controls className="h-full w-full object-cover" />
       ) : (

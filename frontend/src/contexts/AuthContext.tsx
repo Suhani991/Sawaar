@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { authApi, type RegisterPayload } from '@/api/auth.api';
+import { profileApi } from '@/api/profile.api';
 import { getAccessToken, refreshAccessToken, setAccessToken } from '@services/tokenStore';
 import type { AuthUser } from '@/types/auth.types';
 import { AuthContext, type AuthContextValue } from '@contexts/AuthContextBase';
@@ -7,6 +8,7 @@ import { AuthContext, type AuthContextValue } from '@contexts/AuthContextBase';
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [permissions, setPermissions] = useState<string[]>([]);
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   const loadCurrentUser = useCallback(async () => {
@@ -14,9 +16,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const me = await authApi.getMe();
       setUser(me.user);
       setPermissions(me.permissions);
+      // Best-effort — a profile fetch failing shouldn't block auth itself;
+      // the navbar avatar just falls back to initials, same as today.
+      profileApi
+        .getMyProfile()
+        .then((profile) => setPhotoUrl(profile.photoUrl))
+        .catch(() => setPhotoUrl(null));
     } catch {
       setUser(null);
       setPermissions([]);
+      setPhotoUrl(null);
     }
   }, []);
 
@@ -58,6 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setAccessToken(null);
       setUser(null);
       setPermissions([]);
+      setPhotoUrl(null);
     }
   }, []);
 
@@ -67,11 +77,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       permissions,
       isLoading,
       isAuthenticated: user !== null,
+      photoUrl,
+      setPhotoUrl,
       login,
       register,
       logout,
     }),
-    [user, permissions, isLoading, login, register, logout],
+    [user, permissions, isLoading, photoUrl, login, register, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

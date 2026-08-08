@@ -40,6 +40,7 @@ export interface PortfolioProject {
   likesCount: number;
   commentsCount: number;
   bookmarksCount: number;
+  viewsCount: number;
   createdAt: string;
   updatedAt: string;
 }

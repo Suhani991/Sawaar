@@ -1,5 +1,5 @@
 import { Link, Outlet } from 'react-router-dom';
-import { FlowerSketch, LeafSketch, Logo, SkipLink } from '@design-system/components';
+import { BotanicalSpray, LeafSketch, Logo, SkipLink } from '@design-system/components';
 import { ROUTES } from '@constants/routes.constants';
 
 /**
@@ -31,14 +31,23 @@ export function AuthLayout() {
             Where fashion designers build their story.
           </h1>
           <p className="mt-4 text-sm text-stone">
-            A quiet, considered space for portfolios, collaboration and craft — not another feed to scroll.
+            A quiet, considered space for portfolios, collaboration and craft — not another feed to
+            scroll.
           </p>
         </div>
 
-        <p className="text-xs text-stone">© {new Date().getFullYear()} SAWAAR. All rights reserved.</p>
+        <p className="text-xs text-stone">
+          © {new Date().getFullYear()} SAWAAR. All rights reserved.
+        </p>
 
-        <FlowerSketch size={220} className="pointer-events-none absolute -bottom-10 -left-10 text-rose-300/60" />
-        <LeafSketch size={120} className="pointer-events-none absolute right-8 top-24 text-olive-400/50" />
+        <BotanicalSpray
+          size={300}
+          className="pointer-events-none absolute -bottom-16 -left-14 text-clay/[0.10]"
+        />
+        <LeafSketch
+          size={120}
+          className="pointer-events-none absolute right-8 top-24 text-olive-500/[0.08]"
+        />
       </div>
 
       {/* Mobile / tablet brand strip */}
@@ -50,7 +59,10 @@ export function AuthLayout() {
       </div>
 
       {/* Form panel */}
-      <div id="main-content" className="animate-fade-in flex flex-1 items-center justify-center bg-ivory px-4 py-12 sm:px-8">
+      <div
+        id="main-content"
+        className="animate-fade-in flex flex-1 items-center justify-center bg-ivory px-4 py-12 sm:px-8"
+      >
         <div className="w-full max-w-md">
           <Outlet />
         </div>

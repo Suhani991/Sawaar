@@ -18,7 +18,12 @@ interface TagProps {
  */
 export function Tag({ children, onRemove, className }: TagProps) {
   return (
-    <span className={cn('inline-flex items-center gap-1 rounded-full bg-sand px-3 py-1 text-xs text-charcoal', className)}>
+    <span
+      className={cn(
+        'inline-flex items-center gap-1 rounded-full bg-sand/60 px-3 py-1 text-xs tracking-wide text-charcoal ring-1 ring-inset ring-beige/80',
+        className,
+      )}
+    >
       {children}
       {onRemove && (
         <button

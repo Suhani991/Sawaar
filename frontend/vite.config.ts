@@ -28,6 +28,14 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // Fail loudly instead of silently drifting to 5174, 5175, … when 5173 is
+    // taken (typically by an orphaned dev server from a previous session).
+    // That silent fallback is a genuine trap: the app still loads, but its
+    // origin is no longer in the backend's CORS allowlist, so every
+    // credentialed API call dies at the preflight with a browser-side CORS
+    // error and no response headers — which looks like a backend fault and
+    // isn't. Better to refuse to start and say the port is busy.
+    strictPort: true,
   },
   optimizeDeps: {
     // @sawaar/shared is a symlinked npm-workspace package, so Vite serves its

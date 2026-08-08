@@ -15,7 +15,7 @@ function firstName(name: string): string {
   return name.trim().split(/\s+/)[0] ?? name;
 }
 
-/** The "Create. Inspire. Elevate." editorial hero — personalized welcome over a legibility scrim. */
+/** The "The Runway to your next Opportunity." editorial hero — personalized welcome over a legibility scrim. */
 export function HeroSection({ user, featuredPortfolio }: HeroSectionProps) {
   const navigate = useNavigate();
   const isRecruiter = user.role === 'recruiter';
@@ -23,7 +23,7 @@ export function HeroSection({ user, featuredPortfolio }: HeroSectionProps) {
   return (
     <HeroContainer
       eyebrow={`Welcome back, ${firstName(user.name)}`}
-      title={isRecruiter ? 'Discover. Hire. Elevate.' : 'Create. Inspire. Elevate.'}
+      title="The Runway to your next Opportunity."
       description={
         isRecruiter
           ? 'Your next great hire is already sharing their work on SAWAAR — see who stands out today.'

@@ -110,7 +110,7 @@ export function LandingFeatures({ portfolios }: LandingFeaturesProps) {
           ctaHref={ROUTES.REGISTER}
           visual={
             <div className="surface relative overflow-hidden rounded-2xl p-8">
-              <LeafSketch size={72} className="pointer-events-none absolute -bottom-4 -right-4 text-olive-400/40" />
+              <LeafSketch size={72} className="pointer-events-none absolute -bottom-4 -right-4 text-olive-500/[0.10]" />
               <p className="text-eyebrow">What people are posting about</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {MOOD_TAGS.map((tag) => (

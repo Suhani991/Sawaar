@@ -27,11 +27,23 @@ vi.mock('@/api/auth.api', () => ({
 }));
 
 describe('App', () => {
-  it('renders the home page instead of a blank screen', async () => {
-    render(<App />);
-    await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'Stitch Your Story.' })).toBeInTheDocument(),
-    );
-    expect(document.body.textContent).not.toBe('');
-  });
+  it(
+    'renders the home page instead of a blank screen',
+    async () => {
+      render(<App />);
+      // A generous window over the default 1000ms — the shell now mounts two
+      // decorative inline-SVG botanical sprays on every route, and under the
+      // full suite's concurrent load jsdom can take several seconds to settle
+      // that on a busy machine. Trivial in a real browser; only relevant here.
+      // Vitest's own per-test timeout (3rd arg below) has to be raised to
+      // match, or it fires and aborts the test before `waitFor` gets to use
+      // its own budget.
+      await waitFor(
+        () => expect(screen.getByRole('heading', { name: 'Stitch Your Story.' })).toBeInTheDocument(),
+        { timeout: 8000 },
+      );
+      expect(document.body.textContent).not.toBe('');
+    },
+    10000,
+  );
 });

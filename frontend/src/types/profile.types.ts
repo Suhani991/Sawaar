@@ -56,6 +56,7 @@ export interface OwnerProfile {
   followersCount: number;
   followingCount: number;
   portfolioProjectsCount: number;
+  viewsCount: number;
   createdAt: string;
 }
 

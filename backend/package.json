@@ -5,6 +5,7 @@
   "description": "SAWAAR API — Node.js + Express + TypeScript + Socket.io",
   "main": "dist/server.js",
   "scripts": {
+    "predev": "node scripts/ensure-mongo.js && node scripts/free-port.js",
     "dev": "nodemon",
     "build": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
     "start": "node dist/server.js",
@@ -13,7 +14,9 @@
     "lint:fix": "eslint . --fix",
     "test": "vitest run",
     "test:watch": "vitest",
-    "clean": "rimraf dist"
+    "clean": "rimraf dist",
+    "seed": "ts-node -r tsconfig-paths/register src/scripts/seed-demo-data.ts",
+    "enrich": "ts-node -r tsconfig-paths/register src/scripts/enrich-demo-data.ts"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

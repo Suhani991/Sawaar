@@ -45,7 +45,7 @@ export function PostCard({ post }: PostCardProps) {
     <article className="surface overflow-hidden rounded-2xl">
       <div className="flex items-center justify-between px-5 pt-5">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 overflow-hidden rounded-full bg-sand">
+          <div className="h-10 w-10 overflow-hidden rounded-full bg-sand ring-1 ring-beige/70">
             {profile?.photoUrl && (
               <img src={profile.photoUrl} alt={profile.displayName} className="h-full w-full object-cover" />
             )}
@@ -75,7 +75,7 @@ export function PostCard({ post }: PostCardProps) {
       )}
 
       {post.hashtags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 px-5 pt-3">
+        <div className="flex flex-wrap gap-2 px-5 pt-3.5">
           {post.hashtags.map((tag, i) => (
             <Badge key={`${tag}-${i}`} tone="neutral">
               #{tag}
@@ -115,7 +115,7 @@ export function PostCard({ post }: PostCardProps) {
         </div>
       )}
 
-      <div className="mt-4 flex items-center justify-between border-t border-beige/60 px-5 py-3">
+      <div className="mt-4 flex items-center justify-between border-t border-beige px-5 py-3">
         <div className="flex items-center gap-1">
           <EngagementButton
             active={post.likedByMe}
@@ -128,7 +128,7 @@ export function PostCard({ post }: PostCardProps) {
             type="button"
             onClick={() => setCommentsOpen((open) => !open)}
             aria-label="Comment on post"
-            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-stone transition-colors duration-150 hover:text-clay"
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm text-stone transition-colors duration-150 hover:bg-sand/70 hover:text-clay"
           >
             <Icon icon={MessageCircle} size="sm" />
             <span>{post.commentsCount}</span>
@@ -137,7 +137,7 @@ export function PostCard({ post }: PostCardProps) {
             type="button"
             onClick={handleShare}
             aria-label="Share post"
-            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-stone transition-colors duration-150 hover:text-clay"
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm text-stone transition-colors duration-150 hover:bg-sand/70 hover:text-clay"
           >
             <Icon icon={Share2} size="sm" />
             <span>{shareCount}</span>

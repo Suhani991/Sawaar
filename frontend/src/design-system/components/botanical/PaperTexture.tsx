@@ -8,7 +8,7 @@ interface PaperTextureProps {
 }
 
 /** A subtle paper-grain overlay via `feTurbulence` — position `absolute inset-0` inside a `relative` section. */
-export function PaperTexture({ className, opacity = 0.035 }: PaperTextureProps) {
+export function PaperTexture({ className, opacity = 0.042 }: PaperTextureProps) {
   const filterId = useId();
 
   return (
